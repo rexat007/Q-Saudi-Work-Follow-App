@@ -163,6 +163,10 @@ const LAYER_ICONS: Record<ProjectSetupLayer, React.ComponentType<any>> = {
 };
 
 
+const setupAddButtonClass='inline-flex h-11 items-center gap-1.5 rounded-xl border border-dashed border-stone-600 px-3 text-sm font-bold text-amber-400 hover:bg-stone-800';
+const setupEditButtonClass='inline-flex h-11 items-center justify-center gap-1.5 self-start rounded-xl border border-stone-700 px-4 text-sm font-bold text-stone-200 hover:bg-stone-800 hover:text-amber-400';
+const materialUnitLabelKey=(unit?:string)=>unit==='M3'?'materials.labels.txt_6688ac':unit==='TRIP'?'entityResolution.labels.unit_trip_load':'entityResolution.labels.unit_ton_weight';
+
 export interface ServerReadinessBlocker {
   code: string;
   message: string;
@@ -4583,15 +4587,15 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
               <div className="space-y-6 text-xs text-stone-300">
                 {isOperationallyMutable&&<GlobalRegistryEnrollment key={`${project.projectId}:MATERIAL:${renderedContext.generation}`} projectId={project.projectId} kind="MATERIAL" isCurrent={()=>projectContext.isCurrent(renderedContext,project.projectId)} onChanged={async()=>{const snapshot=await projectCanonicalRefreshService.refresh(project.projectId);if(projectContext.isCurrent(renderedContext,project.projectId))applyCanonicalSnapshot(project.projectId,snapshot,renderedContext.generation);}}/>}
                 {/* Materials list management card */}
-                <div className="bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
-                  <div className="flex justify-between items-center border-b border-stone-800 pb-2">
-                    <h3 className="font-black text-white text-[13px]">{t('projects.batch4.layer_materials')}</h3>
+                <div className="bg-stone-950 border border-stone-800 p-4 sm:p-5 rounded-2xl space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="m-0 text-base font-bold text-stone-50">{t('projects.batch4.layer_materials')}</h3>
                     {isOperationallyMutable && (
                       <button
                         onClick={() => setIsAddingMaterial(true)}
-                        className="text-amber-500 font-bold hover:underline flex items-center gap-1"
+                        className={setupAddButtonClass}
                       >
-                        <Plus className="w-3.5 h-3.5" />
+                        <Plus className="w-4 h-4" aria-hidden="true" />
                         <span>{t('projects.batch4.add_material')}</span>
                       </button>
                     )}
@@ -4660,46 +4664,33 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                   )}
 
                   {materials.length === 0 ? (
-                    <p className="text-center text-stone-500 py-6">{t('projects.batch4.no_project_materials')}</p>
+                    <p className="m-0 rounded-xl border border-dashed border-stone-800 p-6 text-center text-sm text-stone-400">{t('projects.batch4.no_project_materials')}</p>
                   ) : (
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-start">
-                        <thead>
-                          <tr className="border-b border-stone-800/80 text-stone-500 font-black">
-                            <th className="pb-2">{t('projects.batch4.material_id')}</th>
-                            <th className="pb-2">{t('projects.batch4.name')}</th>
-                            <th className="pb-2">{t('projects.batch4.code')}</th>
-                            <th className="pb-2">{t('materials.labels.txt_252118')}</th>
-                            <th className="pb-2">{t('projects.batch4.default_density')}</th>
-                            <th className="pb-2 text-center">{t('admin_console.col_actions')}</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {materials.map((m) => (
-                            <tr key={m.materialId} className="border-b border-stone-850 text-stone-300 font-semibold">
-                              <td className="py-2.5 font-mono">{m.materialId}</td>
-                              <td className="py-2.5">{m.nameAr || (m as any).name}</td>
-                              <td className="py-2.5 font-mono">{m.code}</td>
-                              <td className="py-2.5">{m.unitOfMeasure}</td>
-                              <td className="py-2.5 font-mono">{m.standardDensityTonPerM3 || 1.6} {t('projects.batch4.ton_per_cubic_meter')}</td>
-                              <td className="py-2.5 text-center">
-                                {isOperationallyMutable && authContext.role === 'SUPER_ADMIN' && (
-                                  <button
-                                    type="button"
-                                    onClick={() => setEditingMaterial(m)}
-                                    className="p-1 px-2 text-stone-400 hover:text-amber-500 hover:bg-stone-800 rounded transition-colors inline-flex items-center gap-1 text-[11px]"
-                                    title={t('materials.labels.editMaterial')}
-                                  >
-                                    <Edit3 className="w-3.5 h-3.5" />
-                                    <span>{t('shared.actions.edit')}</span>
-                                  </button>
-                                )}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                    <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3">
+                      {materials.map((m) => (
+                        <li key={m.materialId} className="flex flex-col gap-3 rounded-2xl border border-stone-800 bg-stone-900 p-4">
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="m-0 min-w-0 text-base font-bold text-stone-50">{m.nameAr || (m as any).name}</p>
+                            {m.code && <span dir="ltr" className="shrink-0 rounded-full bg-stone-800 px-2.5 py-0.5 text-xs font-semibold text-stone-300">{m.code}</span>}
+                          </div>
+                          <dl className="m-0 grid grid-cols-2 gap-2 text-sm">
+                            <div><dt className="text-xs text-stone-400">{t('materials.labels.txt_252118')}</dt><dd className="m-0 font-semibold text-stone-200">{t(materialUnitLabelKey(m.unitOfMeasure))}</dd></div>
+                            <div><dt className="text-xs text-stone-400">{t('projects.batch4.default_density')}</dt><dd className="m-0 font-semibold text-stone-200">{m.standardDensityTonPerM3 || 1.6} {t('projects.batch4.ton_per_cubic_meter')}</dd></div>
+                          </dl>
+                          {isOperationallyMutable && authContext.role === 'SUPER_ADMIN' && (
+                            <button
+                              type="button"
+                              onClick={() => setEditingMaterial(m)}
+                              className={setupEditButtonClass}
+                              title={t('materials.labels.editMaterial')}
+                            >
+                              <Edit3 className="w-4 h-4" aria-hidden="true" />
+                              <span>{t('shared.actions.edit')}</span>
+                            </button>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
                   )}
                 </div>
               </div>
@@ -4710,15 +4701,15 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
               <div className="space-y-6 text-xs text-stone-300">
                 {isOperationallyMutable&&<GlobalRegistryEnrollment key={`${project.projectId}:CARRIER:${renderedContext.generation}`} projectId={project.projectId} kind="CARRIER" isCurrent={()=>projectContext.isCurrent(renderedContext,project.projectId)} onChanged={async()=>{const snapshot=await projectCanonicalRefreshService.refresh(project.projectId);if(projectContext.isCurrent(renderedContext,project.projectId))applyCanonicalSnapshot(project.projectId,snapshot,renderedContext.generation);}}/>}
                 {/* Carriers checklist */}
-                <div className="bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
-                  <div className="flex justify-between items-center border-b border-stone-800 pb-2">
-                    <h3 className="font-black text-white text-[13px]">{t('projects.batch4.project_approved_carriers')}</h3>
+                <div className="bg-stone-950 border border-stone-800 p-4 sm:p-5 rounded-2xl space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="m-0 text-base font-bold text-stone-50">{t('projects.batch4.project_approved_carriers')}</h3>
                     {isOperationallyMutable && (
                       <button
                         onClick={() => setIsCarrierEditorOpen(true)}
-                        className="text-amber-500 font-bold hover:underline flex items-center gap-1"
+                        className={setupAddButtonClass}
                       >
-                        <Plus className="w-3.5 h-3.5" />
+                        <Plus className="w-4 h-4" aria-hidden="true" />
                         <span>{t('projects.labels.add_carrier')}</span>
                       </button>
                     )}
@@ -4786,45 +4777,30 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                   )}
 
                   {carriers.length === 0 ? (
-                    <p className="text-center text-stone-500 py-6">{t('projects.batch4.no_project_carriers')}</p>
+                    <p className="m-0 rounded-xl border border-dashed border-stone-800 p-6 text-center text-sm text-stone-400">{t('projects.batch4.no_project_carriers')}</p>
                   ) : (
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-start">
-                        <thead>
-                          <tr className="border-b border-stone-800/80 text-stone-500 font-black">
-                            <th className="pb-2">{t('projects.batch4.carrier_id')}</th>
-                            <th className="pb-2">{t('projects.batch4.company_name')}</th>
-                            <th className="pb-2">{t('projects.batch4.commercial_registration')}</th>
-                            <th className="pb-2">{t('projects.batch4.tga_permit_number')}</th>
-                            <th className="pb-2">{t('admin_console.col_email')}</th>
-                            <th className="pb-2 text-center">{t('trips.labels.txt_1309b3')}</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {carriers.map((c) => (
-                            <tr key={c.carrierId} className="border-b border-stone-850 text-stone-300 font-semibold">
-                              <td className="py-2.5 font-mono">{c.carrierId}</td>
-                              <td className="py-2.5">{c.name}</td>
-                              <td className="py-2.5 font-mono">{c.commercialRegistrationNo}</td>
-                              <td className="py-2.5 font-mono">{c.transportLicenseNo || '—'}</td>
-                              <td className="py-2.5 truncate font-mono">{c.contactPerson?.email || '—'}</td>
-                              <td className="py-2.5 text-center">
-                                {isOperationallyMutable && authContext.role === 'SUPER_ADMIN' && (
-                                  <button
-                                    type="button"
-                                    onClick={() => setEditingCarrier(c)}
-                                    className="p-1 px-2 text-stone-400 hover:text-amber-500 hover:bg-stone-800 rounded transition-colors inline-flex items-center gap-1 text-[11px]"
-                                  >
-                                    <Edit3 className="w-3.5 h-3.5" />
-                                    <span>{t('shared.actions.edit')}</span>
-                                  </button>
-                                )}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                    <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3">
+                      {carriers.map((c) => (
+                        <li key={c.carrierId} className="flex flex-col gap-3 rounded-2xl border border-stone-800 bg-stone-900 p-4">
+                          <p className="m-0 text-base font-bold text-stone-50">{c.name}</p>
+                          <dl className="m-0 grid grid-cols-2 gap-2 text-sm">
+                            <div><dt className="text-xs text-stone-400">{t('projects.batch4.commercial_registration')}</dt><dd dir="ltr" className="m-0 text-start font-semibold text-stone-200">{c.commercialRegistrationNo || '—'}</dd></div>
+                            <div><dt className="text-xs text-stone-400">{t('projects.batch4.tga_permit_number')}</dt><dd dir="ltr" className="m-0 text-start font-semibold text-stone-200">{c.transportLicenseNo || '—'}</dd></div>
+                            <div className="col-span-2 min-w-0"><dt className="text-xs text-stone-400">{t('admin_console.col_email')}</dt><dd dir="ltr" className="m-0 truncate text-start text-stone-300">{c.contactPerson?.email || '—'}</dd></div>
+                          </dl>
+                          {isOperationallyMutable && authContext.role === 'SUPER_ADMIN' && (
+                            <button
+                              type="button"
+                              onClick={() => setEditingCarrier(c)}
+                              className={setupEditButtonClass}
+                            >
+                              <Edit3 className="w-4 h-4" aria-hidden="true" />
+                              <span>{t('shared.actions.edit')}</span>
+                            </button>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
                   )}
                 </div>
               </div>
