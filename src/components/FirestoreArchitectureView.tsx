@@ -732,7 +732,7 @@ export default function FirestoreArchitectureView() {
 
             {/* Console Log Display */}
             {simulationLog.length > 0 && (
-              <div className="theme-fixed bg-stone-950 text-stone-200 rounded-xl p-4 font-mono text-xs space-y-1.5 overflow-x-auto border border-stone-800 max-h-72 overflow-y-auto">
+              <div className="bg-stone-950 text-stone-200 rounded-xl p-4 font-mono text-xs space-y-1.5 overflow-x-auto border border-stone-800 max-h-72 overflow-y-auto">
                 {simulationLog.map((log, index) => (
                   <div 
                     key={index}

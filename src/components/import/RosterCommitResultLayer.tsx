@@ -64,7 +64,7 @@ export const RosterCommitResultLayer: React.FC<RosterCommitResultLayerProps> = (
   const panelContent = (
     <div className={`bg-stone-900 border border-stone-800 rounded-2xl w-full overflow-hidden flex flex-col ${embeddedInWorkflowHost ? 'flex-1 min-h-0' : 'max-w-4xl shadow-2xl max-h-[90vh]'}`}>
       {/* Header */}
-      <div className="p-5 border-b border-stone-800 theme-fixed bg-stone-950 flex justify-between items-center shrink-0">
+      <div className="p-5 border-b border-stone-800 bg-stone-950 flex justify-between items-center shrink-0">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500">
             <Database className="w-4 h-4" />
@@ -110,7 +110,7 @@ export const RosterCommitResultLayer: React.FC<RosterCommitResultLayerProps> = (
           </div>
 
           {/* Stats Summary Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 theme-fixed bg-stone-950 p-4 rounded-xl border border-stone-850 text-center font-bold">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-stone-950 p-4 rounded-xl border border-stone-850 text-center font-bold">
             <div>
               <span className="block text-stone-500 text-[10px]">{t('entityResolution.labels.total_records')}</span>
               <span className="text-base font-mono text-white">{totalRows}</span>
@@ -153,7 +153,7 @@ export const RosterCommitResultLayer: React.FC<RosterCommitResultLayerProps> = (
                 <AlertTriangle className="w-4 h-4 text-amber-500" />
                 <span>{t('entityResolution.labels.execution_issues_count', { count: issues.length })}</span>
               </h5>
-              <div className="max-h-[180px] overflow-y-auto border border-stone-800 rounded-xl theme-fixed bg-stone-950 p-3 space-y-2 text-[11px] font-mono">
+              <div className="max-h-[180px] overflow-y-auto border border-stone-800 rounded-xl bg-stone-950 p-3 space-y-2 text-[11px] font-mono">
                 {issues.map((iss, idx) => (
                   <div
                     key={iss.issueId || idx}
@@ -173,7 +173,7 @@ export const RosterCommitResultLayer: React.FC<RosterCommitResultLayerProps> = (
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 border-t border-stone-800 theme-fixed bg-stone-950 flex justify-between items-center shrink-0">
+        <div className="p-4 border-t border-stone-800 bg-stone-950 flex justify-between items-center shrink-0">
           <div className="text-[11px] font-bold text-stone-400">
             <span>{t('entityResolution.labels.import_completed')}</span>
           </div>

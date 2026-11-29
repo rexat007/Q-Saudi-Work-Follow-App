@@ -84,7 +84,7 @@ function TripEntryWorkspace({project,authContext,onManageRoster}:Props){
  }
  let delayStatus='UNKNOWN';try{if(trip)delayStatus=String(profileTripRow(trip).delayStatus);}catch{/* Invalid canonical facts are explained by the action panel; never synthesize metrics. */}
  const canManage=Boolean(onManageRoster&&tripEntryTarget(authContext,project,'FLEET'));
- return <section dir={direction} className="min-w-0 space-y-5 rounded-2xl border border-stone-700 theme-fixed bg-stone-950 p-4 sm:p-6 text-stone-100 leading-relaxed" aria-label={t('ui1.title')}>
+ return <section dir={direction} className="min-w-0 space-y-5 rounded-2xl border border-stone-700 bg-stone-950 p-4 sm:p-6 text-stone-100 leading-relaxed" aria-label={t('ui1.title')}>
   <header className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-xl font-bold">{t('ui1.title')}</h2><p className="text-sm text-stone-300">{project.nameAr} · {t('ui1.help')}</p><p className="text-sm text-stone-300">{t('rb2.project_status')}: {project.status==='ACTIVE'?t('setup.status.ACTIVE'):<bdi dir="ltr">{project.status}</bdi>}</p></div>
    {canManage?<button className={tripEntryAction} type="button" onClick={onManageRoster}>{t('op.manage_roster')}</button>:<p className="text-sm text-stone-400">{t('ui1.manage_handoff')}</p>}
   </header>

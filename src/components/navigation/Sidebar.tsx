@@ -84,7 +84,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <aside 
       id="main-sidebar"
-      className={`hidden lg:flex flex-col theme-fixed bg-[#0b0e12] border-white/10 shrink-0 select-none transition-all duration-300 z-20 ${
+      className={`hidden lg:flex flex-col bg-stone-950 border-white/10 shrink-0 select-none transition-all duration-300 z-20 ${
         isCollapsed ? 'w-20' : 'w-64'
       } ${
         isRtl ? 'border-l' : 'border-r'
@@ -92,14 +92,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       {/* Sidebar Header with branding & collapse toggle */}
-      <div className="p-4 border-b border-white/10 flex items-center justify-between theme-fixed bg-[#11141a]">
+      <div className="p-4 border-b border-white/10 flex items-center justify-between bg-stone-900">
         <div className={`flex items-center gap-2 overflow-hidden transition-all duration-300 ${isCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'}`}>
-          <div className="w-8 h-8 theme-fixed bg-[#10b981] text-[#0f1115] flex items-center justify-center font-black font-display text-base shadow-md">
+          <div className="w-8 h-8 bg-emerald-500 text-stone-950 flex items-center justify-center font-black font-display text-base shadow-md">
             Q
           </div>
           <div className="min-w-0">
             <h2 className="text-xs font-black font-display tracking-tight text-white uppercase truncate">Q-Saudi Core</h2>
-            <span className="text-[9px] text-[#10b981] font-mono tracking-wider block">INDUSTRIAL_FSM</span>
+            <span className="text-[9px] text-emerald-500 font-mono tracking-wider block">INDUSTRIAL_FSM</span>
           </div>
         </div>
 
@@ -119,7 +119,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Role Profile Switcher */}
-      <div className={`p-3 border-b border-white/10 theme-fixed bg-[#12161e] ${isCollapsed ? 'flex justify-center' : ''}`}>
+      <div className={`p-3 border-b border-white/10 bg-stone-900 ${isCollapsed ? 'flex justify-center' : ''}`}>
         {isCollapsed ? (
           <div 
             className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shadow-xs ${roleProfile.badgeColor}`}
@@ -131,7 +131,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono text-white/40 flex items-center gap-1">
-                <UserCheck className="w-3.5 h-3.5 text-[#10b981]" />
+                <UserCheck className="w-3.5 h-3.5 text-emerald-500" />
                 <span>{t('sidebar.role_profile')}</span>
               </span>
               <span className={`text-[8px] font-mono font-bold px-1.5 py-0.2 rounded ${roleProfile.badgeColor}`}>
@@ -146,7 +146,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onChangeRole(newRole);
               }}
               disabled={Boolean(user)}
-              className="w-full theme-fixed bg-[#0b0e12] border border-white/10 rounded px-2 py-1 text-[11px] font-bold font-mono text-white focus:outline-hidden focus:border-[#10b981] disabled:opacity-55 disabled:cursor-not-allowed"
+              className="w-full bg-stone-950 border border-white/10 rounded px-2 py-1 text-[11px] font-bold font-mono text-white focus:outline-hidden focus:border-emerald-500 disabled:opacity-55 disabled:cursor-not-allowed"
             >
               <option value="SUPER_ADMIN">SUPER_ADMIN ({t('navigation.roles.super_admin_label')})</option>
               <option value="PROJECT_ADMIN">PROJECT_ADMIN ({t('navigation.roles.project_admin_label')})</option>
@@ -188,7 +188,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   isCollapsed ? 'justify-center p-2.5' : 'justify-between px-3 py-2 text-xs'
                 } ${
                   isSelected
-                    ? 'bg-[#10b981]/10 text-[#10b981] border-[#10b981]/30 font-bold'
+                    ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30 font-bold'
                     : 'bg-transparent text-white/60 hover:text-white border-transparent hover:bg-white/5'
                 }`}
                 title={isCollapsed ? tabTitle : undefined}
@@ -200,7 +200,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
                 {!isCollapsed && badgeText && (
                   <span className={`px-1.5 py-0.2 rounded text-[9px] font-mono font-bold shrink-0 ${
-                    isSelected ? 'theme-fixed bg-[#10b981] text-[#0f1115]' : 'bg-white/10 text-white/60'
+                    isSelected ? 'bg-emerald-500 text-stone-950' : 'bg-white/10 text-white/60'
                   }`}>
                     {badgeText}
                   </span>
@@ -263,7 +263,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         setSelectedProjectId(e.target.value);
                         handleSelectTab('WIZARD'); // Go to project setup tab to view workspace
                       }}
-                      className="w-full theme-fixed bg-[#0f1115] border border-white/10 rounded px-2 py-1.5 text-xs font-bold font-mono text-white focus:outline-hidden focus:border-[#10b981] mb-2"
+                      className="w-full bg-stone-950 border border-white/10 rounded px-2 py-1.5 text-xs font-bold font-mono text-white focus:outline-hidden focus:border-emerald-500 mb-2"
                     >
                       <option value="" disabled>{t('sidebar.select_project')}</option>
                       {projects.map((p) => (
@@ -276,7 +276,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     {/* Active Selected Project Workspace Sub-Tree */}
                     {selectedProject && (
                       <div className="space-y-1 border-l border-white/10 pl-2 ml-1 rtl:border-l-0 rtl:border-r rtl:pl-0 rtl:pr-2 rtl:mr-1 rtl:ml-0 mt-2">
-                        <div className="px-1.5 py-1 text-[10px] text-[#10b981] font-mono tracking-widest font-black uppercase truncate bg-[#10b981]/5 border border-[#10b981]/15 mb-1 text-center">
+                        <div className="px-1.5 py-1 text-[10px] text-emerald-500 font-mono tracking-widest font-black uppercase truncate bg-emerald-500/5 border border-emerald-500/15 mb-1 text-center">
                           #{selectedProject.projectCode || selectedProject.projectId}
                         </div>
                       </div>
@@ -295,7 +295,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               type="button"
               id="sidebar-btn-system-tools"
               onClick={onOpenSystemTools}
-              className={`w-full flex items-center rounded-lg theme-fixed bg-[#151921] border border-[#10b981]/20 text-[#10b981] font-mono font-bold hover:bg-[#10b981]/10 transition-colors ${
+              className={`w-full flex items-center rounded-lg bg-stone-900 border border-emerald-500/20 text-emerald-500 font-mono font-bold hover:bg-emerald-500/10 transition-colors ${
                 isCollapsed ? 'justify-center p-2.5' : 'justify-between px-3 py-2 text-xs'
               }`}
               title={isCollapsed ? t('navigation.labels.system_tools') : undefined}
@@ -305,7 +305,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 {!isCollapsed && <span>{t("navigation.labels.system_tools")}</span>}
               </div>
               {!isCollapsed && (
-                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-[#10b981]/20 text-[#10b981]">
+                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-500">
                   {authorizedTools.length}
                 </span>
               )}
@@ -316,7 +316,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Sidebar Footer */}
       {!isCollapsed && (
-        <div className="p-3 border-t border-white/5 theme-fixed bg-[#090b0e] text-[10px] font-mono text-white/30 text-center">
+        <div className="p-3 border-t border-white/5 bg-stone-950 text-[10px] font-mono text-white/30 text-center">
           <div>SSOT_ACTIVE</div>
           <div className="text-[8px] text-white/20 mt-0.5">VITE_PROD_DEPLOYED</div>
         </div>

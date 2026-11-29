@@ -136,14 +136,14 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
   // 1. UNAUTHENTICATED: Dedicated Authentication Gateway
   if (status === 'UNAUTHENTICATED') {
     return (
-      <div className="min-h-screen theme-fixed bg-[#0f1115] text-[#f8fafc] flex flex-col justify-between p-4 sm:p-6 font-sans select-none" dir={direction}>
+      <div className="min-h-screen bg-stone-950 text-stone-50 flex flex-col justify-between p-4 sm:p-6 font-sans select-none" dir={direction}>
         <header className="max-w-4xl mx-auto w-full flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#10b981]/10 border border-[#10b981]/30 flex items-center justify-center">
-              <Lock className="w-5 h-5 text-[#10b981]" />
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center">
+              <Lock className="w-5 h-5 text-emerald-500" />
             </div>
             <div>
-              <h1 className="text-sm font-mono font-bold text-[#f8fafc] tracking-wider uppercase">
+              <h1 className="text-sm font-mono font-bold text-stone-50 tracking-wider uppercase">
                 {t('auth.gate.brand_title')} // Q-SAUDI WORK FOLLOW
               </h1>
               <p className="text-xs text-white/40 font-mono">
@@ -154,9 +154,9 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
         </header>
 
         <main className="max-w-md mx-auto w-full my-auto py-8">
-          <div className="theme-fixed bg-[#15181e] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+          <div className="bg-stone-900 border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
             <div className="text-center space-y-3">
-              <div className="w-16 h-16 bg-[#10b981]/10 text-[#10b981] flex items-center justify-center rounded-2xl border border-[#10b981]/20 mx-auto">
+              <div className="w-16 h-16 bg-emerald-500/10 text-emerald-500 flex items-center justify-center rounded-2xl border border-emerald-500/20 mx-auto">
                 <ShieldCheck className="w-8 h-8" />
               </div>
               <h2 className="text-xl font-black text-white tracking-wide">
@@ -192,7 +192,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
             <button
               onClick={handleSignIn}
               disabled={isSigningIn}
-              className="w-full flex items-center justify-center gap-3 px-5 py-3 rounded-xl theme-fixed bg-[#10b981] hover:bg-[#10b981]/90 active:scale-[0.98] text-[#0f1115] font-bold text-sm transition-all shadow-lg shadow-[#10b981]/20 min-h-[44px] cursor-pointer"
+              className="w-full flex items-center justify-center gap-3 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-500/90 active:scale-[0.98] text-stone-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/20 min-h-[44px] cursor-pointer"
             >
               {isSigningIn ? (
                 <RefreshCw className="w-5 h-5 animate-spin" />
@@ -216,14 +216,14 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
   // 2. NO_PROFILE: Account Request Experience
   if (status === 'NO_PROFILE') {
     return (
-      <div className="min-h-screen theme-fixed bg-[#0f1115] text-[#f8fafc] flex flex-col justify-between p-4 sm:p-6 font-sans" dir={direction}>
+      <div className="min-h-screen bg-stone-950 text-stone-50 flex flex-col justify-between p-4 sm:p-6 font-sans" dir={direction}>
         <header className="max-w-4xl mx-auto w-full flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#10b981]/10 border border-[#10b981]/30 flex items-center justify-center">
-              <User className="w-5 h-5 text-[#10b981]" />
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center">
+              <User className="w-5 h-5 text-emerald-500" />
             </div>
             <div>
-              <h1 className="text-sm font-mono font-bold text-[#f8fafc] tracking-wider uppercase">
+              <h1 className="text-sm font-mono font-bold text-stone-50 tracking-wider uppercase">
                 {t('auth.gate.brand_title')} // Q-SAUDI WORK FOLLOW
               </h1>
               <p className="text-xs text-white/40 font-mono">
@@ -241,9 +241,9 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
         </header>
 
         <main className="max-w-lg mx-auto w-full my-auto py-6">
-          <div className="theme-fixed bg-[#15181e] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5">
+          <div className="bg-stone-900 border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5">
             <div className="text-center space-y-2">
-              <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#10b981]/10 text-[#10b981] border border-[#10b981]/20">
+              <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
                 {t('auth.gate.new_user_badge')}
               </span>
               <h2 className="text-xl font-bold text-white tracking-wide">
@@ -260,10 +260,10 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
 
             {/* Owner Bootstrap Panel */}
             {userEmail?.toLowerCase() === 'saudiali044@gmail.com' && (
-              <div className="bg-[#10b981]/5 border border-[#10b981]/20 rounded-xl p-5 space-y-4">
+              <div className="bg-emerald-500/5 border border-emerald-500/20 rounded-xl p-5 space-y-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 bg-[#10b981]/10 rounded-lg border border-[#10b981]/30">
-                    <ShieldCheck className="w-5 h-5 text-[#10b981]" />
+                  <div className="p-2 bg-emerald-500/10 rounded-lg border border-emerald-500/30">
+                    <ShieldCheck className="w-5 h-5 text-emerald-500" />
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-white">
@@ -280,7 +280,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
                 </p>
 
                 {bootstrapSuccess ? (
-                  <div className="flex items-center gap-2 text-[#10b981] font-bold text-xs bg-[#10b981]/10 p-3 rounded-lg border border-[#10b981]/25">
+                  <div className="flex items-center gap-2 text-emerald-500 font-bold text-xs bg-emerald-500/10 p-3 rounded-lg border border-emerald-500/25">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>{t('auth.bootstrap.success_message')}</span>
                   </div>
@@ -289,7 +289,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
                     type="button"
                     onClick={handleBootstrap}
                     disabled={isBootstrapping}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl theme-fixed bg-[#10b981] hover:bg-[#10b981]/90 active:scale-[0.98] text-[#0f1115] font-black text-xs transition-all shadow-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-500/90 active:scale-[0.98] text-stone-950 font-black text-xs transition-all shadow-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isBootstrapping ? (
                       <RefreshCw className="w-4 h-4 animate-spin" />
@@ -327,7 +327,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
               {/* Full Name */}
               <div>
                 <label className="block text-stone-300 mb-1.5 font-bold flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5 text-[#10b981]" />
+                  <User className="w-3.5 h-3.5 text-emerald-500" />
                   {t('auth.fields.full_name')} <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -343,7 +343,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
               {/* Requested Role */}
               <div>
                 <label className="block text-stone-300 mb-1.5 font-bold flex items-center gap-1.5">
-                  <Briefcase className="w-3.5 h-3.5 text-[#10b981]" />
+                  <Briefcase className="w-3.5 h-3.5 text-emerald-500" />
                   {t('auth.fields.requested_role')} <span className="text-rose-500">*</span>
                 </label>
                 <select
@@ -365,7 +365,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
               {/* Reason for Request */}
               <div>
                 <label className="block text-stone-300 mb-1.5 font-bold flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5 text-[#10b981]" />
+                  <FileText className="w-3.5 h-3.5 text-emerald-500" />
                   {t('auth.fields.request_reason')}
                 </label>
                 <textarea
@@ -382,7 +382,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl theme-fixed bg-[#10b981] hover:bg-[#10b981]/90 active:scale-[0.98] text-[#0f1115] font-bold transition-all shadow-lg shadow-[#10b981]/15 min-h-[44px] cursor-pointer"
+                  className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-500/90 active:scale-[0.98] text-stone-950 font-bold transition-all shadow-lg shadow-emerald-500/15 min-h-[44px] cursor-pointer"
                 >
                   {isSubmitting ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />
@@ -444,14 +444,14 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
   const { userProfile } = useAuth();
 
   return (
-    <div className="min-h-screen theme-fixed bg-[#0f1115] text-[#f8fafc] flex flex-col justify-between p-4 sm:p-6 font-sans" dir={direction}>
+    <div className="min-h-screen bg-stone-950 text-stone-50 flex flex-col justify-between p-4 sm:p-6 font-sans" dir={direction}>
       <header className="max-w-4xl mx-auto w-full flex items-center justify-between border-b border-white/10 pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#10b981]/10 border border-[#10b981]/30 flex items-center justify-center">
-            <Lock className="w-5 h-5 text-[#10b981]" />
+          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center">
+            <Lock className="w-5 h-5 text-emerald-500" />
           </div>
           <div>
-            <h1 className="text-sm font-mono font-bold text-[#f8fafc] tracking-wider uppercase">
+            <h1 className="text-sm font-mono font-bold text-stone-50 tracking-wider uppercase">
               {t('auth.gate.brand_title')} // Q-SAUDI WORK FOLLOW
             </h1>
             <p className="text-xs text-white/40 font-mono">
@@ -470,7 +470,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
       </header>
 
       <main className="max-w-xl mx-auto w-full my-auto py-8">
-        <div className="theme-fixed bg-[#15181e] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+        <div className="bg-stone-900 border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
           <div className="flex flex-col items-center text-center space-y-3">
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
               {details.icon}
@@ -486,10 +486,10 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
             </p>
           </div>
 
-          <div className="theme-fixed bg-[#0f1115] border border-white/5 rounded-xl p-4 space-y-2 text-xs font-mono">
+          <div className="bg-stone-950 border border-white/5 rounded-xl p-4 space-y-2 text-xs font-mono">
             <div className="flex justify-between items-center text-white/60">
               <span>{t('auth.labels.email_label')}</span>
-              <strong className="text-[#10b981]">{userEmail || t('shared.labels.unspecified')}</strong>
+              <strong className="text-emerald-500">{userEmail || t('shared.labels.unspecified')}</strong>
             </div>
             {userName && (
               <div className="flex justify-between items-center text-white/60">
@@ -523,7 +523,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
             {onRefresh && (
               <button
                 onClick={onRefresh}
-                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl theme-fixed bg-[#10b981] hover:bg-[#10b981]/90 active:scale-[0.98] text-[#0f1115] font-bold text-xs transition-all shadow-lg shadow-[#10b981]/20 min-h-[44px] cursor-pointer"
+                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-500/90 active:scale-[0.98] text-stone-950 font-bold text-xs transition-all shadow-lg shadow-emerald-500/20 min-h-[44px] cursor-pointer"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>{t('auth.actions.check_status')}</span>

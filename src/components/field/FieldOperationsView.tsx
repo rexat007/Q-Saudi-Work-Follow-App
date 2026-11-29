@@ -56,7 +56,7 @@ export const FieldOperationsView: React.FC<FieldOperationsViewProps> = ({
   // Fail-closed guard: missing or unauthenticated context must never manufacture operational authority
   if (!authContext) {
     return (
-      <div className="border border-stone-800 theme-fixed bg-stone-950 rounded-2xl p-12 text-center max-w-xl mx-auto space-y-6 shadow-xl" dir={isRTL ? 'rtl' : 'ltr'}>
+      <div className="border border-stone-800 bg-stone-950 rounded-2xl p-12 text-center max-w-xl mx-auto space-y-6 shadow-xl" dir={isRTL ? 'rtl' : 'ltr'}>
         <div className="w-16 h-16 bg-stone-900 border border-stone-800 text-stone-500 rounded-full flex items-center justify-center mx-auto">
           <ShieldAlert className="w-8 h-8 text-rose-500" />
         </div>
@@ -75,7 +75,7 @@ export const FieldOperationsView: React.FC<FieldOperationsViewProps> = ({
 
   if (!projects || projects.length === 0) {
     return (
-      <div className="border border-stone-800 theme-fixed bg-stone-950 rounded-2xl p-12 text-center max-w-xl mx-auto space-y-6 shadow-xl" dir={isRTL ? 'rtl' : 'ltr'}>
+      <div className="border border-stone-800 bg-stone-950 rounded-2xl p-12 text-center max-w-xl mx-auto space-y-6 shadow-xl" dir={isRTL ? 'rtl' : 'ltr'}>
         <div className="w-16 h-16 bg-stone-900 border border-stone-800 text-stone-500 rounded-full flex items-center justify-center mx-auto">
           <Scale className="w-8 h-8 text-amber-500" />
         </div>

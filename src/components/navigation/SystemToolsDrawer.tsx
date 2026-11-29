@@ -63,16 +63,16 @@ export const SystemToolsDrawer: React.FC<SystemToolsDrawerProps> = ({
 
   const getToolIcon = (iconName: string) => {
     switch (iconName) {
-      case 'ShieldCheck': return <ShieldCheck className="w-5 h-5 text-[#10b981]" />;
-      case 'FileSpreadsheet': return <FileSpreadsheet className="w-5 h-5 text-[#10b981]" />;
-      case 'Truck': return <Truck className="w-5 h-5 text-[#10b981]" />;
+      case 'ShieldCheck': return <ShieldCheck className="w-5 h-5 text-emerald-500" />;
+      case 'FileSpreadsheet': return <FileSpreadsheet className="w-5 h-5 text-emerald-500" />;
+      case 'Truck': return <Truck className="w-5 h-5 text-emerald-500" />;
       case 'AlertOctagon': return <AlertOctagon className="w-5 h-5 text-rose-400" />;
       case 'ShieldAlert': return <ShieldAlert className="w-5 h-5 text-amber-400" />;
       case 'Calculator': return <Calculator className="w-5 h-5 text-blue-400" />;
       case 'Database': return <Database className="w-5 h-5 text-emerald-400" />;
-      case 'Share2': return <Share2 className="w-5 h-5 text-[#10b981]" />;
+      case 'Share2': return <Share2 className="w-5 h-5 text-emerald-500" />;
       case 'BookOpen': return <BookOpen className="w-5 h-5 text-indigo-400" />;
-      default: return <Boxes className="w-5 h-5 text-[#10b981]" />;
+      default: return <Boxes className="w-5 h-5 text-emerald-500" />;
     }
   };
 
@@ -92,37 +92,37 @@ export const SystemToolsDrawer: React.FC<SystemToolsDrawerProps> = ({
         }}
         className={`w-full min-h-[52px] text-right flex items-center gap-3 p-3 rounded-lg transition-all border ${
           isSelected
-            ? 'theme-fixed bg-[#10b981] text-[#0f1115] border-[#10b981] shadow-md font-bold'
-            : 'theme-fixed bg-[#1a1d23] hover:bg-white/10 text-[#f8fafc] border-white/10 hover:border-[#10b981]/50'
-        } focus:outline-none focus:ring-2 focus:ring-[#10b981] active:scale-[0.98]`}
+            ? 'bg-emerald-500 text-stone-950 border-emerald-500 shadow-md font-bold'
+            : 'bg-stone-900 hover:bg-white/10 text-stone-50 border-white/10 hover:border-emerald-500/50'
+        } focus:outline-none focus:ring-2 focus:ring-emerald-500 active:scale-[0.98]`}
       >
         <div className={`w-9 h-9 shrink-0 flex items-center justify-center rounded-lg border ${
           isSelected 
-            ? 'bg-black/20 text-[#0f1115] border-black/30' 
-            : 'bg-[#10b981]/15 text-[#10b981] border-[#10b981]/30'
+            ? 'bg-black/20 text-stone-950 border-black/30' 
+            : 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30'
         }`}>
           {getToolIcon(tool.icon)}
         </div>
         <div className="flex-1 min-w-0 text-start">
           <div className="flex items-center justify-between gap-2 mb-0.5">
-            <span className={`text-xs font-bold truncate font-mono ${isSelected ? 'text-[#0f1115]' : 'text-slate-100'}`}>
+            <span className={`text-xs font-bold truncate font-mono ${isSelected ? 'text-stone-950' : 'text-slate-100'}`}>
               {toolTitle}
             </span>
             {toolBadge && (
               <span className={`text-[10px] font-bold px-2 py-0.5 rounded shrink-0 font-mono ${
                 isSelected 
-                  ? 'bg-stone-900 text-[#10b981] border border-[#10b981]/40' 
+                  ? 'bg-stone-900 text-emerald-500 border border-emerald-500/40' 
                   : 'bg-slate-800 text-slate-200 border border-slate-700'
               }`}>
                 {toolBadge}
               </span>
             )}
           </div>
-          <p className={`text-[11px] leading-relaxed line-clamp-1 ${isSelected ? 'text-[#0f1115]/90 font-medium' : 'text-slate-400'}`}>
+          <p className={`text-[11px] leading-relaxed line-clamp-1 ${isSelected ? 'text-stone-950/90 font-medium' : 'text-slate-400'}`}>
             {toolDesc}
           </p>
         </div>
-        <div className={`shrink-0 self-center ${isSelected ? 'text-[#0f1115]' : 'text-[#10b981]'}`}>
+        <div className={`shrink-0 self-center ${isSelected ? 'text-stone-950' : 'text-emerald-500'}`}>
           {isRtl ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
         </div>
       </button>
@@ -135,15 +135,15 @@ export const SystemToolsDrawer: React.FC<SystemToolsDrawerProps> = ({
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* Drawer Panel */}
-      <div className="relative w-full max-w-md sm:max-w-lg theme-fixed bg-[#0f1115] text-[#f8fafc] h-full shadow-2xl flex flex-col border-s border-white/10 z-10 font-mono">
+      <div className="relative w-full max-w-md sm:max-w-lg bg-stone-950 text-stone-50 h-full shadow-2xl flex flex-col border-s border-white/10 z-10 font-mono">
         {/* Header */}
-        <div className="p-5 border-b-2 border-[#10b981] theme-fixed bg-[#14171c] text-[#f8fafc] flex items-center justify-between">
+        <div className="p-5 border-b-2 border-emerald-500 bg-stone-900 text-stone-50 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-[#10b981]/15 border border-[#10b981]/40 flex items-center justify-center text-[#10b981] rounded-lg">
+            <div className="w-10 h-10 bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-500 rounded-lg">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-black font-display uppercase tracking-wider text-[#f8fafc]">
+              <h2 className="text-base font-black font-display uppercase tracking-wider text-stone-50">
                 {t('navigation.labels.system_tools')}
               </h2>
               <p className="text-xs text-emerald-400/80 font-mono">{t('navigation.system_tools.subtitle')}</p>
@@ -151,7 +151,7 @@ export const SystemToolsDrawer: React.FC<SystemToolsDrawerProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-lg text-white/60 hover:text-[#f8fafc] hover:bg-white/10 border border-white/10 transition-colors focus:ring-2 focus:ring-[#10b981]"
+            className="p-2 rounded-lg text-white/60 hover:text-stone-50 hover:bg-white/10 border border-white/10 transition-colors focus:ring-2 focus:ring-emerald-500"
             title={t('shared.actions.close')}
           >
             <X className="w-5 h-5" />
@@ -159,7 +159,7 @@ export const SystemToolsDrawer: React.FC<SystemToolsDrawerProps> = ({
         </div>
 
         {/* Search Input */}
-        <div className="p-4 border-b border-white/10 theme-fixed bg-[#15181e]">
+        <div className="p-4 border-b border-white/10 bg-stone-900">
           <div className="relative">
             <Search className={`w-4 h-4 text-white/50 absolute top-3 ${isRtl ? 'right-3' : 'left-3'}`} />
             <input
@@ -167,7 +167,7 @@ export const SystemToolsDrawer: React.FC<SystemToolsDrawerProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t('navigation.system_tools.search_placeholder')}
-              className={`w-full text-xs theme-fixed bg-[#0f1115] border border-white/15 text-[#f8fafc] placeholder:text-white/40 rounded-lg py-2.5 px-3 focus:outline-none focus:border-[#10b981] ${isRtl ? 'pr-9' : 'pl-9'}`}
+              className={`w-full text-xs bg-stone-950 border border-white/15 text-stone-50 placeholder:text-white/40 rounded-lg py-2.5 px-3 focus:outline-none focus:border-emerald-500 ${isRtl ? 'pr-9' : 'pl-9'}`}
             />
           </div>
         </div>
@@ -245,12 +245,12 @@ export const SystemToolsDrawer: React.FC<SystemToolsDrawerProps> = ({
         </div>
 
         {/* Footer info */}
-        <div className="p-4 border-t border-white/10 theme-fixed bg-[#14171c] flex items-center justify-between text-[11px] font-mono text-white/50">
+        <div className="p-4 border-t border-white/10 bg-stone-900 flex items-center justify-between text-[11px] font-mono text-white/50">
           <div className="flex items-center gap-1.5">
-            <Lock className="w-3.5 h-3.5 text-[#10b981]" />
-            <span>{t('navigation.system_tools.role_label')}: <strong className="text-[#f8fafc]">{currentRole}</strong></span>
+            <Lock className="w-3.5 h-3.5 text-emerald-500" />
+            <span>{t('navigation.system_tools.role_label')}: <strong className="text-stone-50">{currentRole}</strong></span>
           </div>
-          <span className="font-mono text-[10px] bg-[#10b981]/20 text-[#10b981] border border-[#10b981]/30 px-2.5 py-1 rounded-lg font-bold">
+          <span className="font-mono text-[10px] bg-emerald-500/20 text-emerald-500 border border-emerald-500/30 px-2.5 py-1 rounded-lg font-bold">
             {prodTools.length} {t('navigation.system_tools.production_tools_count')}
           </span>
         </div>
