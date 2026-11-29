@@ -810,7 +810,7 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
       {batch&&canonicalRelationshipContext?.importResolution&&<section className="space-y-3">{Object.values(reviewGroups).flat().map(group=><details key={group.normalizedSourceKey} open={group.status!=='AUTO_RESOLVED'}><summary>{group.sourceValue}</summary><CanonicalResolutionDecision receipts={contextualReceipts} receiptScope={batch.importBatchId} canMutate={effectiveRole==='PROJECT_ADMIN'||effectiveRole==='SUPER_ADMIN'} projectId={projectId} context={canonicalRelationshipContext} group={group} carrierId={batch.rows.find(row=>group.rowNumbers.includes(row.rowNumber))?.entityResolutions?.carrier?.matchedId} isCurrent={isImportCurrent} disabled={isProcessing||isCreatingEntity} onSelect={id=>handleGroupResolutionDecision(group.entityType,group.normalizedSourceKey,'SELECT_ALTERNATE',{selectedEntityId:id})} onCreate={()=>setActiveCreateGroupKey(group.normalizedSourceKey)} onVerified={(fresh,id,prerequisite)=>applyVerifiedChoice(group,fresh,id,prerequisite)}/>{activeCreateGroupKey===group.normalizedSourceKey&&<ContextualCanonicalCreation key={`${projectId}:${batch.importBatchId}:${group.normalizedSourceKey}`} projectId={projectId} batch={batch} group={group} context={canonicalRelationshipContext} receipts={contextualReceipts} canMutate={effectiveRole==='PROJECT_ADMIN'||effectiveRole==='SUPER_ADMIN'} isCurrent={isImportCurrent} onClose={()=>setActiveCreateGroupKey(null)} onVerified={(fresh,id,prerequisite)=>applyVerifiedChoice(group,fresh,id,prerequisite)}/>}</details>)}</section>}
 
       {/* Top Banner: Mode & Title */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+      <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-4">
             <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl border border-emerald-100 flex items-center justify-center">
@@ -818,7 +818,7 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-xl font-bold text-slate-900">{t('entityResolution.labels.sheets_import_title')}</h2>
+                <h2 className="text-xl font-bold text-stone-900">{t('entityResolution.labels.sheets_import_title')}</h2>
                 <span className="px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-800 rounded-full">
                   BLOCK 33
                 </span>
@@ -829,7 +829,7 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                   </span>
                 )}
               </div>
-              <p className="text-sm text-slate-600 mt-1">
+              <p className="text-sm text-stone-600 mt-1">
                 {t('entityResolution.labels.sheets_import_description')}
               </p>
             </div>
@@ -841,7 +841,7 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
               className={`px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${
                 activeTab === 'IMPORT'
                   ? 'bg-emerald-600 text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
               }`}
             >
               {t('entityResolution.labels.import_spreadsheets')}
@@ -853,8 +853,8 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
               }}
               className={`px-4 py-2 text-sm font-semibold rounded-lg flex items-center gap-1.5 transition-colors ${
                 activeTab === 'TESTS'
-                  ? 'bg-slate-900 text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  ? 'bg-stone-900 text-white shadow-sm'
+                  : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
               }`}
             >
               <PlayCircle className="w-4 h-4" />
@@ -866,11 +866,11 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
 
       {activeTab === 'TESTS' ? (
         /* Automated Tests View */
-        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-sm space-y-4">
+          <div className="flex items-center justify-between border-b border-stone-100 pb-4">
             <div>
-              <h3 className="text-lg font-bold text-slate-900">{t('entityResolution.labels.block33_test_suite')}</h3>
-              <p className="text-sm text-slate-500">
+              <h3 className="text-lg font-bold text-stone-900">{t('entityResolution.labels.block33_test_suite')}</h3>
+              <p className="text-sm text-stone-500">
                 {t('entityResolution.labels.block33_test_description')}
               </p>
             </div>
@@ -885,7 +885,7 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
           </div>
 
           {isRunningTests && (
-            <div className="py-12 text-center text-slate-500">
+            <div className="py-12 text-center text-stone-500">
               <RefreshCw className="w-8 h-8 animate-spin mx-auto text-emerald-600 mb-2" />
               <p>{t('entityResolution.labels.running_block33_tests')}</p>
             </div>
@@ -893,44 +893,44 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
 
           {testReport && !isRunningTests && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div className="flex items-center justify-between bg-stone-50 p-4 rounded-xl border border-stone-200">
                 <div className="flex items-center gap-3">
                   <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-white ${
-                      testReport.allPassed ? 'bg-emerald-600' : 'bg-red-600'
+                      testReport.allPassed ? 'bg-emerald-600' : 'bg-rose-600'
                     }`}
                   >
                     {testReport.passed}/{testReport.total}
                   </div>
                   <div>
-                    <h4 className="font-bold text-slate-900">
+                    <h4 className="font-bold text-stone-900">
                       {testReport.allPassed ? t('entityResolution.labels.all_checks_passed') : t('entityResolution.labels.some_checks_failed')}
                     </h4>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-stone-500">
                       {t('entityResolution.labels.block33_tests_executed', { count: testReport.total })}</p>
                   </div>
                 </div>
                 <span
                   className={`px-3 py-1 text-xs font-bold rounded-full ${
-                    testReport.allPassed ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'
+                    testReport.allPassed ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
                   }`}
                 >
                   {testReport.allPassed ? t('operations.passed_100') : t('legacyMigration.status.failed_2')}
                 </span>
               </div>
 
-              <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+              <div className="divide-y divide-stone-100 border border-stone-200 rounded-xl overflow-hidden">
                 {testReport.results.map((testCase) => (
-                  <div key={testCase.id} className="p-4 hover:bg-slate-50 flex items-start justify-between gap-4">
+                  <div key={testCase.id} className="p-4 hover:bg-stone-50 flex items-start justify-between gap-4">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold bg-slate-100 text-slate-800 px-2 py-0.5 rounded">
+                        <span className="font-mono text-xs font-bold bg-stone-100 text-stone-800 px-2 py-0.5 rounded">
                           {testCase.id}
                         </span>
-                        <span className="text-sm font-semibold text-slate-900">{batch4DiagnosticText(t, testCase.id, 'name', testCase.name)}</span>
+                        <span className="text-sm font-semibold text-stone-900">{batch4DiagnosticText(t, testCase.id, 'name', testCase.name)}</span>
                       </div>
-                      <p className="text-xs text-slate-600">{testCase.notes}</p>
-                      <div className="text-xs font-mono text-slate-500 bg-slate-50 p-2 rounded mt-1">
+                      <p className="text-xs text-stone-600">{testCase.notes}</p>
+                      <div className="text-xs font-mono text-stone-500 bg-stone-50 p-2 rounded mt-1">
                         <div>{t('legacyMigration.labels.expected')} {testCase.expected}</div>
                         <div>{t('legacyMigration.labels.actual')} {testCase.actual}</div>
                       </div>
@@ -942,7 +942,7 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                           {t('legacyMigration.status.success_3')}
                         </span>
                       ) : (
-                        <span className="flex items-center gap-1 text-xs font-bold text-red-700 bg-red-50 px-2.5 py-1 rounded-full border border-red-200">
+                        <span className="flex items-center gap-1 text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full border border-rose-200">
                           <XCircle className="w-3.5 h-3.5" />
                           {t('legacyMigration.status.failed_2')}
                         </span>
@@ -958,30 +958,30 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
         /* Main Import View */
         <div className="space-y-6">
           {/* Step 1 & 2: Spreadsheet Selection & Sheet Tabs */}
-          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-sm space-y-6">
+            <div className="flex items-center justify-between border-b border-stone-100 pb-4">
               <div className="flex items-center gap-2">
                 <span className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 font-bold text-sm flex items-center justify-center">
                   1
                 </span>
-                <h3 className="font-bold text-slate-900">{t('entityResolution.labels.select_spreadsheet_tab')}</h3>
+                <h3 className="font-bold text-stone-900">{t('entityResolution.labels.select_spreadsheet_tab')}</h3>
               </div>
 
               <div className="flex items-center gap-2">
                 <div className="relative">
-                  <Search className="w-4 h-4 absolute right-3 top-2.5 text-slate-400" />
+                  <Search className="w-4 h-4 absolute right-3 top-2.5 text-stone-400" />
                   <input
                     type="text"
                     placeholder={t('entityResolution.labels.search_spreadsheets')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pr-9 pl-3 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 w-48 md:w-64"
+                    className="pr-9 pl-3 py-1.5 text-sm border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 w-48 md:w-64"
                   />
                 </div>
                 <button
                   onClick={loadSpreadsheets}
                   disabled={isLoadingSpreadsheets || !isOnline}
-                  className="p-2 border border-slate-200 text-slate-600 hover:bg-slate-50 rounded-lg transition disabled:opacity-50"
+                  className="p-2 border border-stone-200 text-stone-600 hover:bg-stone-50 rounded-lg transition disabled:opacity-50"
                   title={t('entityResolution.labels.refresh_list')}
                 >
                   <RefreshCw className={`w-4 h-4 ${isLoadingSpreadsheets ? 'animate-spin' : ''}`} />
@@ -1007,7 +1007,7 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                     className={`cursor-pointer p-4 rounded-xl border transition-all text-right ${
                       isSelected
                         ? 'border-emerald-600 bg-emerald-50/40 ring-2 ring-emerald-500/20 shadow-sm'
-                        : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50/60'
+                        : 'border-stone-200 hover:border-stone-300 hover:bg-stone-50/60'
                     }`}
                   >
                     <div className="flex items-start justify-between">
@@ -1020,17 +1020,17 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="text-slate-400 hover:text-slate-600 p-1 rounded"
+                          className="text-stone-400 hover:text-stone-600 p-1 rounded"
                           title={t('entityResolution.labels.open_google_sheets')}
                         >
                           <ExternalLink className="w-4 h-4" />
                         </a>
                       )}
                     </div>
-                    <h4 className="font-bold text-slate-900 text-sm mt-3 line-clamp-1">{s.name}</h4>
-                    <p className="text-xs font-mono text-slate-400 mt-0.5 truncate">{t('shared.labels.identifier')} {s.id}</p>
+                    <h4 className="font-bold text-stone-900 text-sm mt-3 line-clamp-1">{s.name}</h4>
+                    <p className="text-xs font-mono text-stone-400 mt-0.5 truncate">{t('shared.labels.identifier')} {s.id}</p>
 
-                    <div className="flex items-center justify-between text-xs text-slate-500 mt-3 pt-3 border-t border-slate-100">
+                    <div className="flex items-center justify-between text-xs text-stone-500 mt-3 pt-3 border-t border-stone-100">
                       <span>{s.sheets?.length || 1} {t('entityResolution.labels.worksheet_tabs')}</span>
                       <span className="flex items-center gap-1">
                         <Clock className="w-3 h-3" />
@@ -1044,8 +1044,8 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
 
             {/* Sheet Tabs Selection */}
             {selectedSpreadsheet && selectedSpreadsheet.sheets && selectedSpreadsheet.sheets.length > 0 && (
-              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-                <label className="block text-xs font-bold text-slate-700">
+              <div className="bg-stone-50 p-4 rounded-xl border border-stone-200 space-y-3">
+                <label className="block text-xs font-bold text-stone-700">
                   {t('entityResolution.labels.select_worksheet')}
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -1056,7 +1056,7 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                       className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all ${
                         selectedSheetTab === tab.title
                           ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                          : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-100'
                       }`}
                     >
                       {tab.title} {tab.rowCount ? t('entityResolution.labels.row_count', { count: tab.rowCount }) : ''}
@@ -1068,7 +1068,7 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
 
             {/* Action to Process Sheet */}
             <div className="flex items-center justify-between pt-2">
-              <div className="text-xs text-slate-500 flex items-center gap-2">
+              <div className="text-xs text-stone-500 flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 <span>{t('entityResolution.labels.eight_checks_before_commit')}</span>
               </div>
@@ -1093,7 +1093,7 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
             </div>
 
             {processError && (
-              <div className="p-4 bg-red-50 border border-red-200 text-red-800 rounded-xl text-sm flex items-center gap-2">
+              <div className="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-sm flex items-center gap-2">
                 <XCircle className="w-4 h-4 flex-shrink-0" />
                 <span>{presentBatch4Message(processError, t)}</span>
               </div>
@@ -1102,17 +1102,17 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
 
           {/* Step 3: Visual Pipeline Stepper & Review Table */}
           {batch && (
-            <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-6">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-sm space-y-6">
+              <div className="flex items-center justify-between border-b border-stone-100 pb-4">
                 <div className="flex items-center gap-2">
                   <span className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 font-bold text-sm flex items-center justify-center">
                     2
                   </span>
-                  <h3 className="font-bold text-slate-900">{t('entityResolution.labels.shipment_human_review')}</h3>
+                  <h3 className="font-bold text-stone-900">{t('entityResolution.labels.shipment_human_review')}</h3>
                 </div>
 
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="font-mono bg-slate-100 px-2 py-1 rounded text-slate-600">
+                  <span className="font-mono bg-stone-100 px-2 py-1 rounded text-stone-600">
                     {t('entityResolution.labels.batch_identifier')} {batch.importBatchId}
                   </span>
                   <span className="font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
@@ -1122,8 +1122,8 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
               </div>
 
               {/* 10-Stage Visual Stepper */}
-              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                <div className="text-xs font-bold text-slate-500 mb-3 flex items-center justify-between">
+              <div className="bg-stone-50 p-4 rounded-xl border border-stone-200">
+                <div className="text-xs font-bold text-stone-500 mb-3 flex items-center justify-between">
                   <span>{t('entityResolution.labels.ten_stage_pipeline')}</span>
                   <span className="text-emerald-700 font-bold">{t('entityResolution.labels.current_stage')} {batch.currentStage}</span>
                 </div>
@@ -1140,10 +1140,10 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                             ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm ring-2 ring-emerald-400/20'
                             : isPassed
                             ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                            : 'bg-white text-slate-400 border-slate-200'
+                            : 'bg-white text-stone-400 border-stone-200'
                         }`}
                       >
-                        <div className="text-[10px] text-slate-400 font-sans">{t('entityResolution.labels.stage_unit')} {idx + 1}</div>
+                        <div className="text-[10px] text-stone-400 font-sans">{t('entityResolution.labels.stage_unit')} {idx + 1}</div>
                         <div>{stg}</div>
                       </div>
                     );
@@ -1153,9 +1153,9 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
 
               {/* Stats Counters */}
               <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-                <div className="p-3 rounded-xl border border-slate-200 bg-slate-50">
-                  <div className="text-xs text-slate-500">{t('legacyMigration.labels.txt_37ac91')}</div>
-                  <div className="text-xl font-bold text-slate-900 mt-1">{batch.totalRows}</div>
+                <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
+                  <div className="text-xs text-stone-500">{t('legacyMigration.labels.txt_37ac91')}</div>
+                  <div className="text-xl font-bold text-stone-900 mt-1">{batch.totalRows}</div>
                 </div>
                 <div className="p-3 rounded-xl border border-emerald-200 bg-emerald-50">
                   <div className="text-xs text-emerald-700 font-semibold">{t('entityResolution.labels.valid_rows')}</div>
@@ -1165,13 +1165,13 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                   <div className="text-xs text-amber-700 font-semibold">{t('entityResolution.labels.nonblocking_warnings')}</div>
                   <div className="text-xl font-bold text-amber-800 mt-1">{batch.warningRows}</div>
                 </div>
-                <div className="p-3 rounded-xl border border-red-200 bg-red-50">
-                  <div className="text-xs text-red-700 font-semibold">{t('entityResolution.labels.blocking_errors')}</div>
-                  <div className="text-xl font-bold text-red-800 mt-1">{batch.errorRows}</div>
+                <div className="p-3 rounded-xl border border-rose-200 bg-rose-50">
+                  <div className="text-xs text-rose-700 font-semibold">{t('entityResolution.labels.blocking_errors')}</div>
+                  <div className="text-xl font-bold text-rose-800 mt-1">{batch.errorRows}</div>
                 </div>
-                <div className="p-3 rounded-xl border border-indigo-200 bg-indigo-50">
-                  <div className="text-xs text-indigo-700 font-semibold">{t('entityResolution.labels.duplicate_records')}</div>
-                  <div className="text-xl font-bold text-indigo-800 mt-1">{batch.rows.filter((r) => r.duplicateInfo?.isDuplicate).length}</div>
+                <div className="p-3 rounded-xl border border-amber-200 bg-amber-50">
+                  <div className="text-xs text-amber-700 font-semibold">{t('entityResolution.labels.duplicate_records')}</div>
+                  <div className="text-xl font-bold text-amber-800 mt-1">{batch.rows.filter((r) => r.duplicateInfo?.isDuplicate).length}</div>
                 </div>
               </div>
 
@@ -1219,19 +1219,19 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
 
                           return (
                             <tr key={row.rowNumber} className="hover:bg-amber-50/50 transition-colors">
-                              <td className="p-3 text-center font-mono font-bold text-slate-700">
+                              <td className="p-3 text-center font-mono font-bold text-stone-700">
                                 {row.rowNumber}
                               </td>
 
                               <td className="p-3">
                                 <div className="flex flex-col gap-1 items-start">
                                   {hasBlocking || isError ? (
-                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-800 inline-flex items-center gap-1">
-                                      <XCircle className="w-3 h-3 text-red-600" /> {t('entityResolution.labels.blocking_error')}
+                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 inline-flex items-center gap-1">
+                                      <XCircle className="w-3 h-3 text-rose-600" /> {t('entityResolution.labels.blocking_error')}
                                     </span>
                                   ) : isDuplicate ? (
-                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 inline-flex items-center gap-1">
-                                      <AlertTriangle className="w-3 h-3 text-blue-600" /> {t('entityResolution.labels.duplicate_row')}
+                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 inline-flex items-center gap-1">
+                                      <AlertTriangle className="w-3 h-3 text-amber-600" /> {t('entityResolution.labels.duplicate_row')}
                                     </span>
                                   ) : isWarning ? (
                                     <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 inline-flex items-center gap-1">
@@ -1242,27 +1242,27 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                               </td>
 
                               <td className="p-3">
-                                <div className="font-bold text-slate-900">
+                                <div className="font-bold text-stone-900">
                                   {canonical.carrier || `${t('legacyMigration.labels.carrier_2')}: ${t('shared.labels.unspecified')}`} | {canonical.materialType || `${t('legacyMigration.labels.material_2')}: ${t('shared.labels.unspecified')}`}
                                 </div>
-                                <div className="text-[11px] text-slate-600 mt-0.5 font-mono">
+                                <div className="text-[11px] text-stone-600 mt-0.5 font-mono">
                                   {t('operations.ticket')} {canonical.ticketId || '—'} {`| ${t('operations.truck_plate')}:`} {canonical.truckNo || '—'} {`| ${t('entityResolution.labels.driver_name')}:`} {canonical.driverName || '—'}
                                 </div>
                               </td>
 
                               <td className="p-3 max-w-md">
                                 {row.validationIssues && row.validationIssues.length > 0 ? (
-                                  <div className="text-red-800 text-[11px] font-bold space-y-0.5">
+                                  <div className="text-rose-800 text-[11px] font-bold space-y-0.5">
                                     {row.validationIssues.map((e, idx) => (
                                       <div key={idx}>• {presentBatch4Message(e.messageAr || e.message, t)}</div>
                                     ))}
                                   </div>
                                 ) : isDuplicate ? (
-                                  <div className="text-blue-800 text-[11px] font-bold">
+                                  <div className="text-amber-800 text-[11px] font-bold">
                                     {row.duplicateInfo?.reason || t('entityResolution.labels.duplicate_shipment_detected')}
                                   </div>
                                 ) : (
-                                  <span className="text-slate-500 text-[11px]">{t('entityResolution.labels.review_decision_required')}</span>
+                                  <span className="text-stone-500 text-[11px]">{t('entityResolution.labels.review_decision_required')}</span>
                                 )}
                               </td>
 
@@ -1281,10 +1281,10 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
 
                                   <button
                                     onClick={() => handleRowAction(row.rowNumber, 'REJECT_ROW')}
-                                    className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-800 text-[11px] font-bold transition-colors flex items-center gap-1 cursor-pointer"
+                                    className="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-rose-100 text-stone-700 hover:text-rose-800 text-[11px] font-bold transition-colors flex items-center gap-1 cursor-pointer"
                                     title={t('entityResolution.labels.exclude_row')}
                                   >
-                                    <X className="w-3.5 h-3.5 text-red-600" />
+                                    <X className="w-3.5 h-3.5 text-rose-600" />
                                     <span>{t('legacyMigration.labels.exclude_record')}</span>
                                   </button>
                                 </div>
@@ -1299,13 +1299,13 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
               </div>
 
               {/* Collapsible Full Batch Reference Table Control */}
-              <div className="pt-2 border-t border-slate-200">
+              <div className="pt-2 border-t border-stone-200">
                 <div className="flex items-center justify-between">
                   <button
                     onClick={() => setShowFullBatchTable(!showFullBatchTable)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors flex items-center gap-2 cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold transition-colors flex items-center gap-2 cursor-pointer"
                   >
-                    <Eye className="w-4 h-4 text-slate-600" />
+                    <Eye className="w-4 h-4 text-stone-600" />
                     <span>
                       {showFullBatchTable
                         ? t('entityResolution.labels.hide_full_batch_table')
@@ -1317,11 +1317,11 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                 {showFullBatchTable && (
                   <div className="mt-4 space-y-4">
                     {/* Filter Tabs */}
-              <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
+              <div className="flex items-center gap-2 border-b border-stone-100 pb-2">
                 <button
                   onClick={() => setFilterTab('ALL')}
                   className={`px-3 py-1.5 text-xs font-bold rounded-lg ${
-                    filterTab === 'ALL' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
+                    filterTab === 'ALL' ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100'
                   }`}
                 >
                   {t('admin_console.filter_all')} ({batch.rows.length})
@@ -1329,7 +1329,7 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                 <button
                   onClick={() => setFilterTab('VALID')}
                   className={`px-3 py-1.5 text-xs font-bold rounded-lg ${
-                    filterTab === 'VALID' ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+                    filterTab === 'VALID' ? 'bg-emerald-600 text-white' : 'text-stone-600 hover:bg-stone-100'
                   }`}
                 >
                   {t('entityResolution.labels.valid_rows')} ({batch.validRows})
@@ -1337,7 +1337,7 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                 <button
                   onClick={() => setFilterTab('WARNING')}
                   className={`px-3 py-1.5 text-xs font-bold rounded-lg ${
-                    filterTab === 'WARNING' ? 'bg-amber-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+                    filterTab === 'WARNING' ? 'bg-amber-600 text-white' : 'text-stone-600 hover:bg-stone-100'
                   }`}
                 >
                   {t('entityResolution.labels.warnings')} ({batch.warningRows})
@@ -1345,7 +1345,7 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                 <button
                   onClick={() => setFilterTab('ERROR')}
                   className={`px-3 py-1.5 text-xs font-bold rounded-lg ${
-                    filterTab === 'ERROR' ? 'bg-red-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+                    filterTab === 'ERROR' ? 'bg-rose-600 text-white' : 'text-stone-600 hover:bg-stone-100'
                   }`}
                 >
                   {t('entityResolution.labels.blocking_errors')} ({batch.errorRows})
@@ -1353,9 +1353,9 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
               </div>
 
               {/* Review Table */}
-              <div className="border border-slate-200 rounded-xl overflow-x-auto">
+              <div className="border border-stone-200 rounded-xl overflow-x-auto">
                 <table className="w-full text-right text-xs">
-                  <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
+                  <thead className="bg-stone-50 border-b border-stone-200 text-stone-600 font-bold">
                     <tr>
                       <th className="p-3">#</th>
                       <th className="p-3">{t('field_operations.ticket_number_label')}</th>
@@ -1367,7 +1367,7 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                       <th className="p-3 text-center">{t('entityResolution.labels.review_action')}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-stone-100">
                     {filteredRows.map((row) => {
                       const canonical = row.canonical || {};
                       const hasBlocking = row.validationIssues.some((i) => i.blocking);
@@ -1377,22 +1377,22 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
 
                       return (
                         <React.Fragment key={row.rowNumber}>
-                          <tr className={`hover:bg-slate-50/80 transition-colors ${
-                            isRejected ? 'bg-slate-100 opacity-60' : hasBlocking ? 'bg-red-50/30' : hasWarnings ? 'bg-amber-50/30' : ''
+                          <tr className={`hover:bg-stone-50/80 transition-colors ${
+                            isRejected ? 'bg-stone-100 opacity-60' : hasBlocking ? 'bg-rose-50/30' : hasWarnings ? 'bg-amber-50/30' : ''
                           }`}>
-                            <td className="p-3 font-mono text-slate-400 font-bold">{row.rowNumber}</td>
-                            <td className="p-3 font-mono font-bold text-slate-900">{canonical.ticketId || '—'}</td>
-                            <td className="p-3 font-semibold text-slate-800">{canonical.truckNo || '—'}</td>
+                            <td className="p-3 font-mono text-stone-400 font-bold">{row.rowNumber}</td>
+                            <td className="p-3 font-mono font-bold text-stone-900">{canonical.ticketId || '—'}</td>
+                            <td className="p-3 font-semibold text-stone-800">{canonical.truckNo || '—'}</td>
                             <td className="p-3">
-                              <div className="font-semibold text-slate-900">{canonical.carrier || t('shared.labels.unspecified')}</div>
-                              <div className="text-slate-400 text-[11px]">{canonical.driverName || t('entityResolution.labels.no_driver')}</div>
+                              <div className="font-semibold text-stone-900">{canonical.carrier || t('shared.labels.unspecified')}</div>
+                              <div className="text-stone-400 text-[11px]">{canonical.driverName || t('entityResolution.labels.no_driver')}</div>
                             </td>
-                            <td className="p-3 font-medium text-slate-700">{canonical.materialType || '—'}</td>
+                            <td className="p-3 font-medium text-stone-700">{canonical.materialType || '—'}</td>
                             <td className="p-3 font-mono">
-                              <div className="text-slate-500">
+                              <div className="text-stone-500">
                                 {`${t('field_operations.tare_weight_ticket')}:`} {canonical.tareWeight ?? '—'} {`| ${t('operations.gross')}`} {canonical.grossWeight ?? '—'}
                               </div>
-                              <div className="font-bold text-slate-900">
+                              <div className="font-bold text-stone-900">
                                 {t('operations.net_weight')} {canonical.netWeight ?? '—'} {t('shared.units.kg')}
                                 {canonical.destNetWeight ? t('entityResolution.labels.destination_weight_suffix', { weight: canonical.destNetWeight }) : ''}
                               </div>
@@ -1403,15 +1403,15 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                                   <CheckCircle2 className="w-3 h-3" /> {t('entityResolution.labels.committed_status')}
                                 </span>
                               ) : row.status === 'REJECTED' ? (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 text-stone-700">
                                   <X className="w-3 h-3" /> {t('entityResolution.labels.row_excluded')}
                                 </span>
                               ) : hasBlocking ? (
                                 <div className="space-y-1">
-                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-800">
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">
                                     <XCircle className="w-3 h-3" /> {t('entityResolution.labels.blocking_error')}
                                   </span>
-                                  <div className="text-[10px] text-red-600">
+                                  <div className="text-[10px] text-rose-600">
                                     {presentBatch4Message(row.validationIssues.find((i) => i.blocking)?.messageAr || '', t)}
                                   </div>
                                 </div>
@@ -1445,13 +1445,13 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                                   {row.status !== 'REJECTED' ? (
                                     <button
                                       onClick={() => handleRowAction(row.rowNumber, 'REJECT_ROW')}
-                                      className="p-1 text-red-700 hover:bg-red-50 rounded border border-red-200 cursor-pointer"
+                                      className="p-1 text-rose-700 hover:bg-rose-50 rounded border border-rose-200 cursor-pointer"
                                       title={t('entityResolution.labels.exclude_this_row')}
                                     >
                                       <X className="w-3.5 h-3.5" />
                                     </button>
                                   ) : (
-                                     <span className="text-[10px] text-slate-400 font-bold">{t('entityResolution.labels.row_excluded')}</span>
+                                     <span className="text-[10px] text-stone-400 font-bold">{t('entityResolution.labels.row_excluded')}</span>
                                    )}
                                 </div>
                               )}
@@ -1495,21 +1495,21 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                 : null;
 
             return (
-              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-5">
-                <div className="border-b border-slate-200 pb-3">
-                  <h4 className="font-black text-slate-900 text-sm flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-5">
+                <div className="border-b border-stone-200 pb-3">
+                  <h4 className="font-black text-stone-900 text-sm flex items-center gap-2">
                     <ShieldCheck className="w-5 h-5 text-emerald-600" />
                     <span>{t('entityResolution.labels.precommit_breakdown')}</span>
                   </h4>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-stone-500 mt-0.5">
                     {t('entityResolution.labels.precommit_breakdown_description')}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 text-center">
-                  <div className="p-2.5 rounded-xl bg-white border border-slate-200">
-                    <div className="text-[10px] font-bold text-slate-500">{t('entityResolution.labels.batch_total')}</div>
-                    <div className="text-sm font-black text-slate-900 font-mono mt-0.5">{batch.totalRows}</div>
+                  <div className="p-2.5 rounded-xl bg-white border border-stone-200">
+                    <div className="text-[10px] font-bold text-stone-500">{t('entityResolution.labels.batch_total')}</div>
+                    <div className="text-sm font-black text-stone-900 font-mono mt-0.5">{batch.totalRows}</div>
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
@@ -1522,19 +1522,19 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                     <div className="text-sm font-black text-amber-900 font-mono mt-0.5">{pendingWarningCount}</div>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-red-50 border border-red-200">
-                    <div className="text-[10px] font-bold text-red-800">{t('entityResolution.labels.blocking_errors')}</div>
-                    <div className="text-sm font-black text-red-900 font-mono mt-0.5">{blockingErrorCount}</div>
+                  <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200">
+                    <div className="text-[10px] font-bold text-rose-800">{t('entityResolution.labels.blocking_errors')}</div>
+                    <div className="text-sm font-black text-rose-900 font-mono mt-0.5">{blockingErrorCount}</div>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-slate-100 border border-slate-200">
-                    <div className="text-[10px] font-bold text-slate-600">{t('entityResolution.labels.excluded_rows')}</div>
-                    <div className="text-sm font-black text-slate-700 font-mono mt-0.5">{rejectedCount}</div>
+                  <div className="p-2.5 rounded-xl bg-stone-100 border border-stone-200">
+                    <div className="text-[10px] font-bold text-stone-600">{t('entityResolution.labels.excluded_rows')}</div>
+                    <div className="text-sm font-black text-stone-700 font-mono mt-0.5">{rejectedCount}</div>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-blue-50 border border-blue-200">
-                    <div className="text-[10px] font-bold text-blue-800">{t('entityResolution.labels.pending_entities')}</div>
-                    <div className="text-sm font-black text-blue-900 font-mono mt-0.5">{unresolvedGroups.length}</div>
+                  <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                    <div className="text-[10px] font-bold text-amber-800">{t('entityResolution.labels.pending_entities')}</div>
+                    <div className="text-sm font-black text-amber-900 font-mono mt-0.5">{unresolvedGroups.length}</div>
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-amber-100/60 border border-amber-300">
@@ -1548,20 +1548,20 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                   </div>
                 </div>
 
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-3 border-t border-slate-200">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-3 border-t border-stone-200">
                   <div className="space-y-1.5 max-w-xl">
                     <label className="flex items-center gap-2.5 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={confirmWarnings}
                         onChange={(e) => setConfirmWarnings(e.target.checked)}
-                        className="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer"
+                        className="w-4 h-4 text-emerald-600 rounded border-stone-300 focus:ring-emerald-500 cursor-pointer"
                       />
-                      <span className="text-xs font-black text-slate-900">
+                      <span className="text-xs font-black text-stone-900">
                         {t('entityResolution.labels.allow_warnings_commit')}
                       </span>
                     </label>
-                    <p className="text-[11px] text-slate-500 pr-6">
+                    <p className="text-[11px] text-stone-500 pr-6">
                       {t('entityResolution.labels.fatal_excluded_never_committed')}
                     </p>
                   </div>
@@ -1586,7 +1586,7 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                     </button>
 
                     {cannotCommitReason && (
-                      <span className="text-[11px] text-red-700 font-bold max-w-xs text-left">
+                      <span className="text-[11px] text-rose-700 font-bold max-w-xs text-left">
                         {presentBatch4Message(cannotCommitReason, t)}
                       </span>
                     )}
@@ -1601,13 +1601,13 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                     className={`p-4 rounded-xl border text-sm flex items-start gap-3 ${
                       commitResult.success
                         ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                        : 'bg-red-50 border-red-200 text-red-800'
+                        : 'bg-rose-50 border-rose-200 text-rose-800'
                     }`}
                   >
                     {commitResult.success ? (
                       <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
                     ) : (
-                      <XCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                      <XCircle className="w-5 h-5 text-rose-600 flex-shrink-0 mt-0.5" />
                     )}
                     <div>
                       <div className="font-bold">
@@ -1615,7 +1615,7 @@ const GoogleSheetsImportContent: React.FC<GoogleSheetsImportSectionProps> = ({
                           ? t('entityResolution.messages.shipments_committed_count', { count: commitResult.committedRows })
                           : t('entityResolution.messages.shipment_approval_failed')}
                       </div>
-                      <div className="text-xs text-slate-600 mt-1 font-mono">
+                      <div className="text-xs text-stone-600 mt-1 font-mono">
                         {t('weighbridge.labels.txt_24fc12')} {commitResult.operationId} {t('entityResolution.labels.batch_identifier')} {commitResult.importBatchId}
                       </div>
                     </div>
