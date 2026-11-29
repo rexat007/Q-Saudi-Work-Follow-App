@@ -77,21 +77,21 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* Drawer Panel */}
-      <div className="relative w-[85vw] max-w-xs sm:max-w-sm theme-fixed bg-[#0f1115] text-[#f8fafc] h-full shadow-2xl flex flex-col border-e border-white/10 z-10 font-mono">
+      <div className="relative w-[85vw] max-w-xs sm:max-w-sm bg-stone-950 text-stone-50 h-full shadow-2xl flex flex-col border-e border-white/10 z-10 font-mono">
         {/* Header */}
-        <div className="p-4 border-b-2 border-[#10b981] theme-fixed bg-[#14171c] text-[#f8fafc] flex items-center justify-between">
+        <div className="p-4 border-b-2 border-emerald-500 bg-stone-900 text-stone-50 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 theme-fixed bg-[#10b981] text-[#0f1115] flex items-center justify-center font-black font-display text-lg shadow-sm">
+            <div className="w-9 h-9 bg-emerald-500 text-stone-950 flex items-center justify-center font-black font-display text-lg shadow-sm">
               Q
             </div>
             <div>
-              <h2 className="text-sm font-black font-display uppercase tracking-wider text-[#f8fafc]">Q Saudi Work Follow</h2>
-              <span className="text-[10px] text-[#10b981] font-mono tracking-widest uppercase">INDUSTRIAL_CORE</span>
+              <h2 className="text-sm font-black font-display uppercase tracking-wider text-stone-50">Q Saudi Work Follow</h2>
+              <span className="text-[10px] text-emerald-500 font-mono tracking-widest uppercase">INDUSTRIAL_CORE</span>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded text-white/60 hover:text-[#f8fafc] hover:bg-white/10 border border-white/10 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+            className="p-2 rounded text-white/60 hover:text-stone-50 hover:bg-white/10 border border-white/10 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
             title={t('navigation.mobile.close_menu')}
           >
             <X className="w-5 h-5" />
@@ -99,10 +99,10 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
         </div>
 
         {/* User / Role Profile Header Card */}
-        <div className="p-4 border-b border-white/10 theme-fixed bg-[#15181e]">
+        <div className="p-4 border-b border-white/10 bg-stone-900">
           <div className="flex items-center justify-between mb-2">
-            <div className="flex items-center gap-1.5 text-xs font-bold font-mono text-[#f8fafc]">
-              <UserCheck className="w-4 h-4 text-[#10b981]" />
+            <div className="flex items-center gap-1.5 text-xs font-bold font-mono text-stone-50">
+              <UserCheck className="w-4 h-4 text-emerald-500" />
               <span>{t('navigation.mobile.switch_role')}:</span>
             </div>
             <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${roleProfile.badgeColor}`}>
@@ -118,7 +118,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
               const defTab = navigationService.getDefaultTabForRole(newRole);
               onSelectTab(defTab);
             }}
-            className="w-full theme-fixed bg-[#0f1115] border border-white/15 rounded px-3 py-2 text-xs font-bold font-mono text-[#f8fafc] focus:outline-hidden focus:border-[#10b981] min-h-[44px]"
+            className="w-full bg-stone-950 border border-white/15 rounded px-3 py-2 text-xs font-bold font-mono text-stone-50 focus:outline-hidden focus:border-emerald-500 min-h-[44px]"
           >
             <option value="SUPER_ADMIN">SUPER_ADMIN ({t('navigation.roles.super_admin_label')})</option>
             <option value="PROJECT_ADMIN">PROJECT_ADMIN ({t('navigation.roles.project_admin_label')})</option>
@@ -158,17 +158,17 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
                     }}
                     className={`w-full min-h-[44px] flex items-center justify-between p-3 rounded text-right transition-all border ${
                       isSelected
-                        ? 'theme-fixed bg-[#10b981] text-[#0f1115] border-[#10b981] shadow-sm font-bold'
-                        : 'theme-fixed bg-[#1a1d23] hover:bg-white/5 text-[#f8fafc] border-white/10 hover:border-[#10b981]/40'
+                        ? 'bg-emerald-500 text-stone-950 border-emerald-500 shadow-sm font-bold'
+                        : 'bg-stone-900 hover:bg-white/5 text-stone-50 border-white/10 hover:border-emerald-500/40'
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <div className={`p-2 rounded ${isSelected ? 'bg-black/20 text-[#0f1115]' : 'bg-white/5 text-[#10b981]'}`}>
+                      <div className={`p-2 rounded ${isSelected ? 'bg-black/20 text-stone-950' : 'bg-white/5 text-emerald-500'}`}>
                         {getTabIcon(tab.icon)}
                       </div>
                       <div>
                         <div className="text-xs font-bold font-mono">{tabTitle}</div>
-                        <div className={`text-[10px] font-mono ${isSelected ? 'text-[#0f1115]/80' : 'text-white/50'}`}>
+                        <div className={`text-[10px] font-mono ${isSelected ? 'text-stone-950/80' : 'text-white/50'}`}>
                           {tab.id}
                         </div>
                       </div>
@@ -176,7 +176,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
 
                     {badgeText && (
                       <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
-                        isSelected ? 'bg-black text-[#10b981]' : 'bg-white/10 text-[#f8fafc]'
+                        isSelected ? 'bg-black text-emerald-500' : 'bg-white/10 text-stone-50'
                       }`}>
                         {badgeText}
                       </span>
@@ -200,10 +200,10 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
                   onClose();
                   onOpenSystemTools();
                 }}
-                className="w-full min-h-[44px] flex items-center justify-between p-3 rounded theme-fixed bg-[#1a1d23] border border-[#10b981]/40 text-[#10b981] font-mono font-bold text-xs hover:bg-[#10b981]/10 transition-colors"
+                className="w-full min-h-[44px] flex items-center justify-between p-3 rounded bg-stone-900 border border-emerald-500/40 text-emerald-500 font-mono font-bold text-xs hover:bg-emerald-500/10 transition-colors"
               >
                 <div className="flex items-center gap-2.5">
-                  <Sparkles className="w-4 h-4 text-[#10b981]" />
+                  <Sparkles className="w-4 h-4 text-emerald-500" />
                   <span>{t('navigation.labels.system_tools')} ({authorizedTools.length})</span>
                 </div>
                 {isRtl ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
@@ -213,7 +213,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
         </div>
 
         {/* Bottom Utility Controls */}
-        <div className="p-4 border-t border-white/10 theme-fixed bg-[#14171c] space-y-2.5">
+        <div className="p-4 border-t border-white/10 bg-stone-900 space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <ThemeToggle />
             <LanguageSwitcher />
@@ -226,13 +226,13 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
               }}
               className={`flex-1 min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded text-xs font-mono font-bold border ${
                 isOnline 
-                  ? 'theme-fixed bg-[#1a1d23] border-[#10b981]/40 text-[#10b981]' 
-                  : 'theme-fixed bg-[#1a1d23] border-amber-500 text-amber-400'
+                  ? 'bg-stone-900 border-emerald-500/40 text-emerald-500' 
+                  : 'bg-stone-900 border-amber-500 text-amber-400'
               }`}
             >
-              {isOnline ? <Wifi className="w-4 h-4 text-[#10b981]" /> : <WifiOff className="w-4 h-4 text-amber-400" />}
+              {isOnline ? <Wifi className="w-4 h-4 text-emerald-500" /> : <WifiOff className="w-4 h-4 text-amber-400" />}
               <span>{isOnline ? t('shared.status.online') : t('shared.status.offline')}</span>
-              <span className="font-mono text-[10px] bg-[#10b981]/20 text-[#10b981] px-1.5 py-0.5 rounded">
+              <span className="font-mono text-[10px] bg-emerald-500/20 text-emerald-500 px-1.5 py-0.5 rounded">
                 {pendingOutboxCount}
               </span>
             </button>

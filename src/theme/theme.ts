@@ -6,7 +6,7 @@ export function storedTheme(): Theme {
     const value = localStorage.getItem(KEY);
     if (value === 'light' || value === 'dark') return value;
   } catch { /* storage unavailable */ }
-  return 'light';
+  return 'dark';
 }
 
 export function applyTheme(theme: Theme): void {
