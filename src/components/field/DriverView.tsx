@@ -30,7 +30,7 @@ export const DriverView: React.FC<DriverViewProps> = ({ authContext }) => {
     try {
       if (isOnline && authContext?.assignedProjectIds && authContext.assignedProjectIds.length > 0) {
         for (const pId of authContext.assignedProjectIds) {
-          const remoteTrips = await tripRepository.listByProject(pId).catch(() => []);
+          const remoteTrips = await tripRepository.listActiveByProject(pId).catch(() => []);
           if (remoteTrips && remoteTrips.length > 0) {
             await indexedDBService.putMany('trips', remoteTrips.map(operationalTripProjection),authContext.userId).catch(() => {});
           }
@@ -61,7 +61,7 @@ export const DriverView: React.FC<DriverViewProps> = ({ authContext }) => {
       // Realtime bounded to assigned projects
       authContext.assignedProjectIds.forEach(pId => {
         if (!pId || pId === 'ALL') return;
-        const unsub = tripRepository.subscribeByProject(pId, (data) => {
+        const unsub = tripRepository.subscribeActiveByProject(pId, (data) => {
           if (!isMounted) return;
           const projected = data.map(operationalTripProjection);
           void indexedDBService.putMany('trips', projected,authContext.userId).catch(() => {});

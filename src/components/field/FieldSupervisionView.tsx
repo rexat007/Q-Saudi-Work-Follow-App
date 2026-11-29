@@ -24,6 +24,14 @@ import {exceptionRepository} from '../../repositories/exception.repository';
 import {sendExceptionDecision} from '../../services/exceptionCommandClient.service';
 import type {TripExceptionEntity} from '../../types/entities';
 
+const isToday = (value: unknown): boolean => {
+  const v: any = value;
+  const date = v?.toDate ? v.toDate() : typeof v?.seconds === 'number' ? new Date(v.seconds * 1000) : v ? new Date(v) : null;
+  if (!date || Number.isNaN(date.getTime())) return false;
+  const now = new Date();
+  return date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth() && date.getDate() === now.getDate();
+};
+
 export interface FieldSupervisionViewProps {
   authContext: AuthUserContext;
   onNotification?: (notif: { type: 'SUCCESS' | 'ERROR' | 'SECURITY'; message: string }) => void;
@@ -86,12 +94,17 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
         }
 
         // Realtime bounded to targetProjectId
-        const unsub = tripRepository.subscribeByProject(targetProjectId, (data) => {
-          if (isMounted) setTrips(data);
+        // Two bounded listeners instead of every trip in the project:
+        // active trips + the most recent completed trips (for "completed today").
+        let activeRows: any[] = [], completedRows: any[] = [];
+        const publish = (changed: any[]) => {
+          if (!isMounted) return;
+          setTrips([...activeRows, ...completedRows]);
           // Background cache hydration
-          void indexedDBService.putMany('trips', data,authContext.userId).catch(() => {});
-        });
-        unsubs.push(unsub);
+          void indexedDBService.putMany('trips', changed,authContext.userId).catch(() => {});
+        };
+        unsubs.push(tripRepository.subscribeActiveByProject(targetProjectId, (data) => { activeRows = data; publish(data); }));
+        unsubs.push(tripRepository.subscribeRecentCompletedByProject(targetProjectId, (data) => { completedRows = data; publish(data); }));
 
       } catch (err) {
         console.warn('FieldSupervisionView: Error setting up realtime trips:', err);
@@ -131,7 +144,7 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
   const loadingQueueCount = useMemo(() => trips.filter(t => t.status === 'LOADED').length, [trips]);
   const inTransitCount = useMemo(() => trips.filter(t => t.status === 'LOADED' || t.status === 'IN_TRANSIT').length, [trips]);
   const unloadingQueueCount = useMemo(() => trips.filter(t => t.status === 'UNLOADING' || t.status === 'ARRIVED' || t.status === 'AT_DESTINATION').length, [trips]);
-  const completedTodayCount = useMemo(() => trips.filter(t => t.status === 'COMPLETED').length, [trips]);
+  const completedTodayCount = useMemo(() => trips.filter(t => t.status === 'COMPLETED' && isToday(t.updatedAt)).length, [trips]);
 
   // Role Guard
   const allowedRoles = ['SUPERVISOR', 'SITE_SUPERVISOR', 'PROJECT_ADMIN', 'SUPER_ADMIN'];

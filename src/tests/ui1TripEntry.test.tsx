@@ -6,7 +6,7 @@ const f=vi.hoisted(()=>({fleet:vi.fn(),pricing:vi.fn(),pending:vi.fn(),send:vi.f
 vi.mock('../i18n',()=>({useI18n:()=>({t:(key:string)=>key,direction:'rtl',isRTL:true})}));
 vi.mock('../services/projectReadTransport',()=>({canonicalProjectRead:f.fleet}));
 vi.mock('../repositories/pricingRule.repository',()=>({pricingRuleRepository:{listByProject:f.pricing}}));
-vi.mock('../repositories/trip.repository',()=>({tripRepository:{subscribeByProject:(_p:string,cb:Function)=>{cb(f.trips);return()=>{};}}}));
+vi.mock('../repositories/trip.repository',()=>({tripRepository:{subscribeActiveByProject:(_p:string,cb:Function)=>{cb(f.trips);return()=>{};}}}));
 vi.mock('../services/durableTripCommandClient.service',()=>({durableTripCommand:f.send,pendingTripOperations:f.pending,recoverTripOperation:f.recover}));
 vi.mock('../services/offline/outbox.service',()=>({outboxService:{subscribe:(fn:()=>void)=>{f.notify=fn;return()=>{};},getOperations:async()=>[]}}));
 vi.mock('../components/field/LoadingOperatorView',()=>({LoadingOperatorView:()=> <div>LEGACY_LOADING</div>}));

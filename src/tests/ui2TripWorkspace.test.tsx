@@ -5,7 +5,7 @@ vi.mock('../i18n',()=>({useI18n:()=>({t:(k:string)=>k,direction:'rtl'})}));
 vi.mock('../services/durableTripCommandClient.service',()=>({durableTripCommand:f.send,pendingTripOperations:f.pending,recoverTripOperation:f.recover}));
 vi.mock('../services/projectReadTransport',()=>({canonicalProjectRead:f.fleet}));
 vi.mock('../services/offline/outbox.service',()=>({outboxService:{getOperations:async()=>[],subscribe:(fn:()=>void)=>{f.notify=fn;return()=>{};}}}));
-vi.mock('../repositories/trip.repository',()=>({tripRepository:{subscribeByProject:(_p:string,cb:Function,fail:Function)=>{f.cb=cb as any;f.fail=fail as any;cb([trip]);return()=>{};}}}));
+vi.mock('../repositories/trip.repository',()=>({tripRepository:{subscribeActiveByProject:(_p:string,cb:Function,fail:Function)=>{f.cb=cb as any;f.fail=fail as any;cb([trip]);return()=>{};}}}));
 vi.mock('../repositories/pricingRule.repository',()=>({pricingRuleRepository:{listByProject:async()=>[]}}));
 import {AdaptiveOperationsView} from '../components/field/AdaptiveOperationsView';
 const c:any={schemaVersion:1,loadingMeasurementMode:'NONE',unloadingMeasurementMode:'NONE',driverIntakeMode:'MIXED',routeConfiguration:{loadingLocation:'A',unloadingLocation:'B'},shiftConfiguration:{mode:'NONE'},capacityEstimationPolicy:{mode:'NONE'}};

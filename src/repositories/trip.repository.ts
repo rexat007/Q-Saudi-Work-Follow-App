@@ -16,11 +16,19 @@ import {
   limit,
   Transaction,
   documentId,
-  startAfter
+  startAfter,
+  type QueryConstraint
 } from 'firebase/firestore';
 import { db, auth } from '../firebase/config';
 import { handleFirestoreError, OperationType } from '../firebase/errors';
 import { TripEntity, TripStatus } from '../types/entities';
+
+/** Trip statuses that still need field work. Includes legacy status names
+ * still used by field screens (LOADED, ARRIVED, UNLOADING). Max 30 values for `in`. */
+export const ACTIVE_TRIP_STATUSES = [
+  'DRAFT', 'DISPATCHED', 'AT_ORIGIN', 'LOADING', 'LOADED', 'WEIGHED_ORIGIN',
+  'IN_TRANSIT', 'ARRIVED', 'AT_DESTINATION', 'UNLOADING', 'WEIGHED_DESTINATION', 'OFFLOADED',
+] as const;
 
 export class TripRepository {
   /** Complete bounded report read; reaching the safety bound is an error, never
@@ -130,6 +138,65 @@ export class TripRepository {
       if ((error as any)?.code === 'PERSISTENCE_BOUNDARY_INVALID') throw error;
       handleFirestoreError(error, OperationType.GET, path);
     }
+  }
+
+  /** Active trips only (bounded by status), instead of every trip in the project. */
+  async listActiveByProject(projectId: string): Promise<TripEntity[]> {
+    const path = this.getPath(projectId);
+    if (!auth.currentUser) return [];
+    try {
+      const snap = await getDocs(query(collection(db, 'projects', projectId, 'trips'), where('status', 'in', [...ACTIVE_TRIP_STATUSES])));
+      return snap.docs.map(d => decodeTrip<TripEntity>(d.data(), d.id, projectId));
+    } catch (error) {
+      if ((error as any)?.code === 'PERSISTENCE_BOUNDARY_INVALID') throw error;
+      handleFirestoreError(error, OperationType.LIST, path);
+    }
+  }
+
+  /** Realtime listener on active trips only. Completed/cancelled history is not re-read. */
+  subscribeActiveByProject(
+    projectId: string,
+    onData: (trips: TripEntity[]) => void,
+    onError?: (error: Error) => void
+  ) {
+    return this.subscribeQuery(projectId, [where('status', 'in', [...ACTIVE_TRIP_STATUSES])], onData, onError);
+  }
+
+  /** Realtime listener on the most recently updated completed trips (bounded).
+   * Uses composite index trips(status ASC, updatedAt DESC) from firestore.indexes.json. */
+  subscribeRecentCompletedByProject(
+    projectId: string,
+    onData: (trips: TripEntity[]) => void,
+    onError?: (error: Error) => void,
+    maxRows = 200
+  ) {
+    return this.subscribeQuery(projectId, [where('status', '==', 'COMPLETED'), orderBy('updatedAt', 'desc'), limit(maxRows)], onData, onError);
+  }
+
+  private subscribeQuery(
+    projectId: string,
+    constraints: QueryConstraint[],
+    onData: (trips: TripEntity[]) => void,
+    onError?: (error: Error) => void
+  ) {
+    const principal = auth.currentUser?.uid;
+    if (!principal) {
+      onError?.(new Error('UNAUTHENTICATED'));
+      return () => {};
+    }
+    const path = this.getPath(projectId);
+    return onSnapshot(
+      query(collection(db, 'projects', projectId, 'trips'), ...constraints),
+      (snapshot) => {
+        if (auth.currentUser?.uid !== principal) return;
+        onData(snapshot.docs.map(d => decodeTrip<TripEntity>(d.data(), d.id, projectId)));
+      },
+      (error) => {
+        if (auth.currentUser?.uid !== principal) return;
+        if (onError) onError(error);
+        else handleFirestoreError(error, OperationType.LIST, path);
+      }
+    );
   }
 
   subscribeByProject(
