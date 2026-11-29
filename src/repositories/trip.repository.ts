@@ -30,9 +30,27 @@ export const ACTIVE_TRIP_STATUSES = [
   'IN_TRANSIT', 'ARRIVED', 'AT_DESTINATION', 'UNLOADING', 'WEIGHED_DESTINATION', 'OFFLOADED',
 ] as const;
 
+export const REPORT_CACHE_TTL_MS = 5 * 60 * 1000;
+const reportReadCache = new Map<string, { at: number; trips: TripEntity[] }>();
+
 export class TripRepository {
   /** Complete bounded report read; reaching the safety bound is an error, never
    * an apparently complete truncated export. Each page remains Rules-authorized. */
+  /** Report read reused for REPORT_CACHE_TTL_MS so opening a report, switching report
+   * type or navigating back does not re-read every trip from the server. `force`
+   * (the "reload source" button) always reads fresh. Keyed by principal + project. */
+  async listCompleteByProjectCached(projectId: string, options: { force?: boolean } = {}): Promise<{ trips: TripEntity[]; readAt: string }> {
+    const principal = auth.currentUser?.uid;
+    if (!principal) throw new Error('UNAUTHENTICATED');
+    const key = `${principal}:${projectId}`, hit = reportReadCache.get(key);
+    if (!options.force && hit && Date.now() - hit.at < REPORT_CACHE_TTL_MS) return { trips: hit.trips, readAt: new Date(hit.at).toISOString() };
+    const at = Date.now(), trips = await this.listCompleteByProject(projectId);
+    if (auth.currentUser?.uid !== principal) throw new Error('AUTH_CONTEXT_CHANGED');
+    for (const k of reportReadCache.keys()) if (!k.startsWith(`${principal}:`)) reportReadCache.delete(k);
+    reportReadCache.set(key, { at, trips });
+    return { trips, readAt: new Date(at).toISOString() };
+  }
+
   async listCompleteByProject(projectId: string, maxRows = 50000): Promise<TripEntity[]> {
     const principal = auth.currentUser?.uid;
     if (!principal) throw new Error('UNAUTHENTICATED');

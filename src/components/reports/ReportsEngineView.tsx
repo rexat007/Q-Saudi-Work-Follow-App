@@ -151,6 +151,7 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
 
   const [readRevision,setReadRevision]=useState(0),[sourceReadAt,setSourceReadAt]=useState<string|null>(null);
   const readGeneration=useRef(0);
+  const lastTripReadRevision=useRef(0);
   const dataScope=JSON.stringify([readRevision,userProfile?.userId,userProfile?.role,userProfile?.status,[...(userProfile?.assignedProjectIds||[])].sort(),filters.projectId,selectedReportType]);
   const [loadedScope,setLoadedScope]=useState<string|null>(null);
   const currentDataScope=useRef(dataScope);currentDataScope.current=dataScope;
@@ -198,7 +199,10 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
           return;
         }
 
-        const tripResults = await Promise.all(targetIds.map(pId => tripRepository.listCompleteByProject(pId)));
+        const force = readRevision !== lastTripReadRevision.current; lastTripReadRevision.current = readRevision;
+        const tripReads = await Promise.all(targetIds.map(pId => tripRepository.listCompleteByProjectCached(pId, { force })));
+        const tripResults = tripReads.map(r => r.trips);
+        const oldestReadAt = tripReads.map(r => r.readAt).sort()[0];
         if (!current()) return;
         const tripsMap: Record<string, TripRecord[]> = {};
         tripResults.forEach((trips, idx) => {
@@ -219,7 +223,7 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
         // Publish a complete successful generation only after all required reads.
         if (!current()) return;
         setTripsByProject(tripsMap);
-        setLoadedScope(dataScope);setSourceReadAt(new Date().toISOString());
+        setLoadedScope(dataScope);setSourceReadAt(oldestReadAt || new Date().toISOString());
         setIsDataLoading(false);
       } catch (err) {
         console.error('Failed to load report data:', err);

@@ -10,7 +10,7 @@ import {operationConfig} from './helpers/operationalProfileFixture';
 const f=vi.hoisted(()=>({uid:'A' as string|null,role:'SUPER_ADMIN',status:'ACTIVE',authority:'AVAILABLE',projects:['P1','P2'],profileKey:'',profile:null as any,read:vi.fn(),refresh:vi.fn(),list:vi.fn()}));
 vi.mock('../firebase/authContext',()=>({useAuth:()=>{const key=JSON.stringify([f.uid,f.role,f.status,f.projects]);if(key!==f.profileKey){f.profileKey=key;f.profile=f.uid?{userId:f.uid,role:f.role,status:f.status,isActive:f.status==='ACTIVE',assignedProjectIds:f.projects}:null;}return {user:f.uid?{uid:f.uid}:null,userProfile:f.profile,isAuthReady:true,isProfileLoading:false,profileAuthority:f.authority};}}));
 vi.mock('../firebase/config',()=>({auth:{get currentUser(){return f.uid?{uid:f.uid}:null;}},db:{}}));
-vi.mock('../repositories/trip.repository',()=>({tripRepository:{listCompleteByProject:(id:string)=>f.read(id)}}));
+vi.mock('../repositories/trip.repository',()=>({tripRepository:{listCompleteByProject:(id:string)=>f.read(id),listCompleteByProjectCached:async(id:string)=>({trips:await f.read(id),readAt:new Date().toISOString()})}}));
 vi.mock('../repositories/project.repository',()=>({projectRepository:{listAll:(...args:any[])=>f.list(...args)}}));
 vi.mock('../repositories/exception.repository',()=>({exceptionRepository:{listByProject:vi.fn(async()=>[])}}));
 vi.mock('../services/workspace.service',()=>({clientWorkspaceService:{refreshOperationalReports:(id:string)=>f.refresh(id)}}));
