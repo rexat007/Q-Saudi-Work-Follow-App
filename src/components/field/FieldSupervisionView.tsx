@@ -133,7 +133,7 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
     if(!targetProjectId||!isOnline||isSimulatedOffline||!['SUPERVISOR','SITE_SUPERVISOR','PROJECT_ADMIN','SUPER_ADMIN'].includes(authContext.role)){
       setExceptionSnapshot({scope:exceptionScope,rows:[],error:true,loading:false});return;
     }
-    const unsubscribe=exceptionRepository.subscribeByProject(targetProjectId,rows=>{
+    const unsubscribe=exceptionRepository.subscribeOpenByProject(targetProjectId,rows=>{
       if(active)setExceptionSnapshot({scope:exceptionScope,rows:rows.filter(e=>e.projectId===targetProjectId),error:false,loading:false});
     },()=>{if(active)setExceptionSnapshot({scope:exceptionScope,rows:[],error:true,loading:false});});
     return ()=>{active=false;unsubscribe();};

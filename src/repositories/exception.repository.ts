@@ -107,10 +107,21 @@ export class ExceptionRepository {
     );
   }
 
+  /** Open exceptions only (OPEN, UNDER_REVIEW) instead of the project's whole exception history.
+   * Uses collection-group index exceptions(projectId ASC, status ASC) from firestore.indexes.json. */
+  subscribeOpenByProject(
+    projectId: string,
+    onData: (exceptions: TripExceptionEntity[]) => void,
+    onError?: (error: Error) => void
+  ) {
+    return this.subscribeByProject(projectId, onData, onError, ['OPEN', 'UNDER_REVIEW']);
+  }
+
   subscribeByProject(
     projectId: string, 
     onData: (exceptions: TripExceptionEntity[]) => void,
-    onError?: (error: Error) => void
+    onError?: (error: Error) => void,
+    statuses?: TripExceptionEntity['status'][]
   ) {
     const principal=auth.currentUser?.uid;
     if (!principal) {
@@ -118,10 +129,9 @@ export class ExceptionRepository {
       return () => {};
     }
     const path = `projects/${projectId}/exceptions`;
-    const q = query(
-      collectionGroup(db, 'exceptions'),
-      where('projectId', '==', projectId)
-    );
+    const q = statuses?.length
+      ? query(collectionGroup(db, 'exceptions'), where('projectId', '==', projectId), where('status', 'in', statuses))
+      : query(collectionGroup(db, 'exceptions'), where('projectId', '==', projectId));
     return onSnapshot(
       q,
       (snapshot) => {
