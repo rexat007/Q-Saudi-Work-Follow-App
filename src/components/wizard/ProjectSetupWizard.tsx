@@ -71,6 +71,7 @@ import {
   Lock, 
   Unlock, 
   AlertTriangle,
+  ChevronDown,
   CheckCircle2,
   HelpCircle,
   FileText,
@@ -1286,6 +1287,14 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
   }, [editingProjectId, activeSetupLayer, projectScopeKey]);
 
   const [statusFilter, setStatusFilter] = useState<ProjectFilter>('all');
+  const [isLargeScreen, setIsLargeScreen] = useState(() => typeof window === 'undefined' || typeof window.matchMedia !== 'function' || window.matchMedia('(min-width: 1024px)').matches);
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const query = window.matchMedia('(min-width: 1024px)');
+    const update = () => setIsLargeScreen(query.matches);
+    query.addEventListener?.('change', update);
+    return () => query.removeEventListener?.('change', update);
+  }, []);
 
   // Filtered setup projects
   const setupProjects = useMemo(() => {
@@ -4051,6 +4060,10 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
     }
   };
 
+  // One numbering everywhere: the layers this user can actually see.
+  const visibleSetupLayers = PROJECT_SETUP_LAYERS.filter(layer => layer.id !== 'ACCESS' || canPresentProjectAction(authContext, project?.projectId || ''));
+  const visibleLayerIndex = Math.max(0, visibleSetupLayers.findIndex(l => l.id === activeSetupLayer));
+
   return (
     <div className="w-full max-w-7xl mx-auto px-4 py-6 space-y-6" dir={isRTL ? 'rtl' : 'ltr'}>
       {/* 1. Welcoming Dashboard & Staged List */}
@@ -4262,9 +4275,14 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
               </div>
             )}
 
-            {/* Layer Selector Stack */}
-            <div className="space-y-1.5">
-              {PROJECT_SETUP_LAYERS.filter(layer=>layer.id!=='ACCESS'||canPresentProjectAction(authContext,project?.projectId||'')).map((layer) => {
+            {/* Layer Selector Stack: a one-line summary on phones that opens the full list. */}
+            <details open={isLargeScreen || undefined} className="group">
+            <summary className="lg:hidden flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 rounded-xl border border-stone-800 bg-stone-950 px-3 text-sm font-bold text-stone-100">
+              <span>{t('ui3.position',{current:visibleLayerIndex+1,total:visibleSetupLayers.length})} · {batch4LayerLabel(t, activeSetupLayer, '')}</span>
+              <ChevronDown className="h-4 w-4 text-stone-400 transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <div className="space-y-1 mt-2 lg:mt-0">
+              {visibleSetupLayers.map((layer, layerIndex) => {
                 const isActive = activeSetupLayer === layer.id;
                 const Icon = LAYER_ICONS[layer.id];
                 const waiting=Boolean(editingProjectId&&(isProjectDataLoading||loadedProjectId!==editingProjectId)&&['ROSTER','PRICING','REVIEW_ACTIVATION'].includes(layer.id));
@@ -4277,22 +4295,24 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                     aria-describedby={`ui3-layer-${layer.id}`}
                     data-setup-state={stepState}
                     onClick={() => attemptProjectSetupLayerNavigation(layer.id)}
-                    className={`w-full min-h-11 p-3 rounded-xl text-start flex items-center gap-3 transition-all ${
+                    className={`w-full min-h-12 px-3 py-2 rounded-xl text-start flex items-center gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
                       isActive 
-                        ? 'bg-amber-600/10 border border-amber-500/20 text-white font-bold' 
-                        : 'hover:bg-stone-850 text-stone-400 border border-transparent'
+                        ? 'bg-stone-800 text-stone-50 font-bold' 
+                        : 'hover:bg-stone-800/60 text-stone-300'
                     }`}
                   >
-                    <Icon className={`w-5 h-5 shrink-0 ${isActive ? 'text-amber-500' : 'text-stone-500'}`} />
-                    <div className="space-y-0.5">
-                      <span className="text-sm font-semibold block">{batch4LayerLabel(t, layer.id, layer.labelAr)}</span>
-                      <span className="block text-[10px] text-stone-400 font-mono">{t('projects.batch4.layer')} {layer.ordinal} • {layer.id}</span>
-                      <span id={`ui3-layer-${layer.id}`} className="block text-xs leading-relaxed text-stone-300">{t(`ui3.nav.${stepState}`)}</span>
-                    </div>
+                    <span aria-hidden="true" className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${isActive ? 'bg-amber-500 text-stone-950' : stepState==='blocked' ? 'border border-stone-700 text-stone-500' : 'bg-stone-800 text-stone-300'}`}>{layerIndex + 1}</span>
+                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-amber-400' : 'text-stone-500'}`} aria-hidden="true" />
+                    <span className="min-w-0 flex-1">
+                      <span className="text-sm block">{batch4LayerLabel(t, layer.id, layer.labelAr)}</span>
+                      {/* State text stays for screen readers; shown only when it tells the user something (loading / blocked). */}
+                      <span id={`ui3-layer-${layer.id}`} className={stepState==='pending'||stepState==='blocked' ? 'block text-xs text-amber-300' : 'sr-only'}>{t(`ui3.nav.${stepState}`)}</span>
+                    </span>
                   </button>
                 );
               })}
             </div>
+            </details>
 
             {navigationError && (
               <div className="p-3 bg-amber-950/40 border border-amber-800 rounded-xl text-amber-400 text-[10px] font-bold flex items-center gap-2 mt-2">
@@ -4307,9 +4327,9 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
             {/* Panel Phase Header */}
             <div className="border-b border-stone-800 pb-4 flex justify-between items-center">
               <div>
-                <h2 className="text-base font-black text-white flex items-center gap-2">
-                  <span className="w-6 h-6 bg-amber-600/15 text-amber-500 text-xs font-mono font-black rounded-lg flex items-center justify-center">
-                    {PROJECT_SETUP_LAYERS.findIndex(l => l.id === activeSetupLayer) + 1}
+                <h2 className="m-0 text-lg font-extrabold text-stone-50 flex items-center gap-2.5">
+                  <span className="w-8 h-8 bg-amber-500 text-stone-950 text-sm font-extrabold rounded-full flex items-center justify-center">
+                    {visibleLayerIndex + 1}
                   </span>
                   <span>
                     {activeSetupLayer === 'FOUNDATION' && t('projects.batch4.layer_foundation')}
@@ -5229,6 +5249,26 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
               </div>
             )}
 
+            {/* Previous / next stage: navigation only, each stage keeps its own save buttons. */}
+            <nav aria-label={t('projects.wizard.stage_nav')} className="sticky bottom-16 lg:bottom-0 z-10 -mx-6 -mb-6 mt-6 flex items-center justify-between gap-2 rounded-b-3xl border-t border-stone-800 bg-stone-900/95 px-6 py-3 backdrop-blur">
+              <button
+                type="button"
+                disabled={visibleLayerIndex === 0}
+                onClick={() => attemptProjectSetupLayerNavigation(visibleSetupLayers[visibleLayerIndex - 1].id)}
+                className="h-11 px-4 rounded-xl border border-stone-700 text-sm font-bold text-stone-200 hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              >
+                {t('projects.wizard.previous_stage')}
+              </button>
+              <span className="text-xs text-stone-400">{t('ui3.position',{current:visibleLayerIndex+1,total:visibleSetupLayers.length})}</span>
+              <button
+                type="button"
+                disabled={visibleLayerIndex >= visibleSetupLayers.length - 1}
+                onClick={() => attemptProjectSetupLayerNavigation(visibleSetupLayers[visibleLayerIndex + 1].id)}
+                className="h-11 px-4 rounded-xl bg-amber-500 text-sm font-extrabold text-stone-950 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              >
+                {t('projects.wizard.next_stage')}
+              </button>
+            </nav>
           </div>
         </div>
       )}
