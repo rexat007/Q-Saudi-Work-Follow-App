@@ -58,11 +58,12 @@ import { OfflineIndicator } from './components/offline/OfflineIndicator';
 import { OutboxDrawer } from './components/offline/OutboxDrawer';
 import { SystemToolsDrawer } from './components/navigation/SystemToolsDrawer';
 import { MobileNavDrawer } from './components/navigation/MobileNavDrawer';
+import { MobileBottomNav } from './components/navigation/MobileBottomNav';
+import { SyncIndicator } from './components/common/ui';
 import { UnauthorizedBanner } from './components/navigation/UnauthorizedBanner';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { outboxService } from './services/offline/outbox.service';
 import { conflictResolutionService } from './services/offline/conflictResolution.service';
-import { Wifi, Inbox } from 'lucide-react';
 import { useI18n } from './i18n';
 import { LanguageSwitcher } from './components/i18n/LanguageSwitcher';
 import { ThemeToggle } from './components/common/ThemeToggle';
@@ -376,122 +377,76 @@ export default function App() {
   }
 
   return (
-    <ProfileContinuity blocked={profileUnavailable} onRetry={refreshUserProfile}><div className="min-h-screen bg-stone-950 text-stone-50 font-sans flex flex-col antialiased selection:bg-emerald-500 selection:text-stone-950" dir={direction}>
-      {/* Top Application Header */}
-      <header className="bg-stone-950 border-b-2 border-white/10 sticky top-0 z-30 shadow-2xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* Left: Brand & Mobile Menu Toggle */}
-            <div className="flex items-center gap-3">
-              {/* Mobile Menu Hamburger */}
-              <button
-                id="btn-mobile-nav-toggle"
-                onClick={() => setIsMobileNavOpen(true)}
-                className="lg:hidden p-2 rounded text-white/70 hover:text-white hover:bg-white/5 border border-white/10 min-w-[44px] min-h-[44px] flex items-center justify-center font-mono"
-                title={t('navigation.mobile.main_menu')}
-              >
-                <Menu className="w-5 h-5 text-emerald-500" />
-              </button>
-
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-emerald-500 text-stone-950 flex items-center justify-center font-black font-display text-xl shadow-md tracking-tighter">
-                  Q
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h1 className="text-base sm:text-lg font-black font-display tracking-tight text-stone-50 uppercase">
-                      Q Saudi Work Follow
-                    </h1>
-                    <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30 uppercase tracking-widest">
-                      INDUSTRIAL_CORE
-                    </span>
-                  </div>
-                  <span className="label text-[10px] tracking-widest text-emerald-500 font-mono uppercase block">
-                    {t('navigation.labels.enterprise_architecture')}
-                  </span>
-                </div>
-              </div>
+    <ProfileContinuity blocked={profileUnavailable} onRetry={refreshUserProfile}><div className="min-h-screen bg-stone-950 text-stone-50 font-sans flex flex-col antialiased selection:bg-amber-500 selection:text-stone-950" dir={direction}>
+      {/* Top Application Header: one short row (vision doc). Theme/language live in the drawer on phones. */}
+      <header className="bg-stone-950 border-b border-stone-800 sticky top-0 z-30">
+        <div className="px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              id="btn-mobile-nav-toggle"
+              onClick={() => setIsMobileNavOpen(true)}
+              className="lg:hidden rounded-xl text-stone-300 hover:text-stone-50 hover:bg-stone-800 min-w-[44px] min-h-[44px] flex items-center justify-center"
+              title={t('navigation.mobile.main_menu')}
+              aria-label={t('navigation.mobile.main_menu')}
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+            <div className="w-8 h-8 rounded-xl bg-amber-500 text-stone-950 flex items-center justify-center font-extrabold text-base shrink-0">
+              Q
             </div>
+            <h1 className="m-0 text-base font-bold text-stone-50 truncate">{t('navigation.app_name')}</h1>
+          </div>
 
-            {/* Right: Telemetry Status, Role Switcher, Language, Outbox & Auth */}
-            <div className="flex flex-wrap min-w-0 max-w-full items-center gap-2">
-              {/* Telemetry Status Pill */}
-              <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded bg-stone-900 border border-white/10 text-[11px] font-mono">
-                <span className="text-white/40">STATUS:</span>
-                <span className="text-emerald-500 font-bold flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  STABLE_AUTH
-                </span>
+          <div className="flex min-w-0 items-center gap-2">
+            {/* Role simulator only before sign-in; a signed-in user's role is fixed by their profile. */}
+            {!user && (
+              <div className="hidden md:flex min-w-0 items-center bg-stone-900 rounded-xl px-2 h-9 border border-stone-800">
+                <UserCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <select
+                  id="header-role-selector"
+                  value={presentationRole}
+                  onChange={(e) => handleRoleChange(e.target.value as UserRole)}
+                  className="min-w-0 max-w-[220px] bg-transparent text-stone-50 font-bold text-xs focus:outline-hidden cursor-pointer"
+                  title={t('navigation.labels.switch_active_role')}
+                >
+                  {SYSTEM_ROLES.map((role) => (
+                    <option key={role} value={role} className="bg-stone-900 text-stone-50">
+                      {t(`navigation.roles.${role.toLowerCase()}_label`)}
+                    </option>
+                  ))}
+                </select>
               </div>
+            )}
 
-              {/* Active Role Selector / Simulator */}
-              <div className={`relative flex min-w-0 max-w-full items-center bg-stone-900 rounded px-1 py-0.5 border ${userProfile ? 'border-emerald-500/30 opacity-75' : 'border-white/10'}`}>
-                <div className="flex min-w-0 max-w-full items-center gap-1.5 px-2 py-1">
-                  {userProfile ? (
-                    <Lock className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                  ) : (
-                    <UserCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                  )}
-                  <select
-                    id="header-role-selector"
-                    value={presentationRole}
-                    onChange={(e) => handleRoleChange(e.target.value as UserRole)}
-                    className="min-w-0 max-w-[220px] sm:max-w-[320px] bg-transparent text-stone-50 font-bold font-mono text-xs focus:outline-hidden cursor-pointer disabled:cursor-not-allowed"
-                    title={t('navigation.labels.switch_active_role')}
-                    disabled={Boolean(user)}
-                  >
-                    {SYSTEM_ROLES.map((role) => (
-                      <option key={role} value={role} className="bg-stone-900 text-stone-50 font-mono">
-                        {role} ({t(`navigation.roles.${role.toLowerCase()}_label`)})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* Language Switcher */}
+            <div className="hidden lg:flex items-center gap-2">
               <ThemeToggle />
               <LanguageSwitcher />
-
-              {/* Outbox & Network Status Pill */}
-              <button
-                id="header-outbox-btn"
-                onClick={() => setIsOutboxOpen(true)}
-                className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-mono font-bold transition-all border ${
-                  isOnline 
-                    ? 'bg-stone-900 hover:bg-white/5 border-emerald-500/40 text-emerald-500' 
-                    : 'bg-stone-900 hover:bg-white/5 border-amber-500 text-amber-400 animate-pulse'
-                }`}
-                title={t("navigation.status.txt_4c0b8d")}
-              >
-                {isOnline ? <Wifi className="w-3.5 h-3.5 text-emerald-500" /> : <WifiOff className="w-3.5 h-3.5 text-amber-400" />}
-                <Inbox className="w-3 h-3 text-white/50" />
-                <span className={`px-1.5 py-0.2 rounded text-[10px] font-mono font-bold ${
-                  pendingCount > 0 ? 'bg-emerald-500 text-stone-950' : 'bg-white/10 text-stone-50'
-                }`}>
-                  {pendingCount}
-                </span>
-              </button>
-
-              {/* Conflict Alert Pill */}
-              {conflictCount > 0 && (
-                <button
-                  id="header-conflicts-btn"
-                  onClick={() => setIsOutboxOpen(true)}
-                  className="flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-mono font-bold bg-purple-950/60 hover:bg-purple-900/80 border border-purple-500/50 text-purple-300 shadow-sm animate-pulse transition-all"
-                  title={t("navigation.labels.txt_10324c")}
-                >
-                  <ShieldAlert className="w-3.5 h-3.5 text-purple-400" />
-                  <span>{conflictCount} {t('navigation.labels.conflicts_count')}</span>
-                </button>
-              )}
-
-              {/* PWA Install Button */}
               <PWAInstallButton />
-
-              {/* Firebase Authentication Button */}
-              <AuthButton />
             </div>
+
+            {/* Connection + outbox: always visible, it is what field users check first. */}
+            <button
+              id="header-outbox-btn"
+              onClick={() => setIsOutboxOpen(true)}
+              className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              title={t("navigation.status.txt_4c0b8d")}
+            >
+              <SyncIndicator state={isOnline ? 'online' : 'offline'} pendingCount={pendingCount} />
+            </button>
+
+            {conflictCount > 0 && (
+              <button
+                id="header-conflicts-btn"
+                onClick={() => setIsOutboxOpen(true)}
+                className="flex items-center gap-1 h-9 px-2.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-300 hover:bg-rose-500/25"
+                title={t("navigation.labels.txt_10324c")}
+              >
+                <ShieldAlert className="w-3.5 h-3.5" />
+                <span>{conflictCount} {t('navigation.labels.conflicts_count')}</span>
+              </button>
+            )}
+
+            <AuthButton />
           </div>
         </div>
       </header>
@@ -513,35 +468,6 @@ export default function App() {
 
         {/* Content Wrapper */}
         <div className="flex-1 flex flex-col min-w-0 bg-stone-950">
-          {/* Sub-Header: Active Profile & Isolation Scope Ribbon */}
-          <div className="bg-stone-900 text-white/60 py-1.5 px-4 text-[11px] font-mono border-b border-white/10">
-            <div className="w-full flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap min-w-0 max-w-full items-center gap-3">
-                <span className="flex min-w-0 items-center gap-1 text-white/60">
-                  <Lock className="w-3 h-3 text-emerald-500" />
-                  <span className="text-white/40">USER:</span>
-                  <strong className="text-stone-50 font-bold">{activeAuthContext?.displayName || t('auth.fallback.unregistered_user')}</strong>
-                </span>
-                <span className="text-white/20">•</span>
-                <span className="text-white/60">
-                  <span className="text-white/40">SCOPE:</span>{' '}
-                  <strong className="text-emerald-500 font-mono font-bold">
-                    {roleProfile.assignedProjectIds.join(', ')}
-                  </strong>
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3 text-white/60">
-                <span className="flex items-center gap-1">
-                  <ShieldCheck className="w-3 h-3 text-emerald-500" />
-                  <span>SSOT // MULTI-TENANT ISOLATION</span>
-                </span>
-                <span className="hidden md:inline text-white/20">•</span>
-                <span className="hidden md:inline text-white/50">SERVER-AUTHORITATIVE CORE</span>
-              </div>
-            </div>
-          </div>
-
           {/* Main Content Area with Strict Route Guards & Industrial Dot Matrix */}
           <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-6 industrial-dot-matrix overflow-y-auto">
             {/* Route Guard Enforcement: If activeTab is forbidden for currentRole */}
@@ -969,23 +895,12 @@ export default function App() {
             )}
           </main>
 
-      {/* Industrial Production Footer */}
-      <footer className="bg-stone-950 border-t border-white/10 mt-auto py-4 font-mono text-xs text-white/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="font-black font-display text-stone-50">Q Saudi Work Follow</span>
-            <span className="text-white/20">•</span>
-            <span className="text-emerald-500">2024 System Infrastructure</span>
-          </div>
-          <div className="flex items-center gap-3 text-[11px] text-white/40">
-            <span>Firestore SSOT</span>
-            <span>|</span>
-            <span>Sheets Projection</span>
-            <span>|</span>
-            <span>IndexedDB Offline-First</span>
-          </div>
-        </div>
-      </footer>
+      <MobileBottomNav
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        currentRole={presentationRole}
+        onOpenMore={() => setIsMobileNavOpen(true)}
+      />
 
         </div>
       </div>

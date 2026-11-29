@@ -17,7 +17,7 @@ export const OfflineIndicator: React.FC<OfflineIndicatorProps> = ({ pendingCount
 
   return (
     <div 
-      className="fixed bottom-4 left-4 z-50 flex items-center gap-3 rounded-xl bg-stone-900/95 text-white px-4 py-2.5 shadow-xl border border-amber-500/40 backdrop-blur-md transition-all text-xs font-medium"
+      className="fixed bottom-20 lg:bottom-4 left-4 z-50 flex items-center gap-3 rounded-xl bg-stone-900/95 text-white px-4 py-2.5 shadow-xl border border-amber-500/40 backdrop-blur-md transition-all text-xs font-medium"
       dir={direction}
     >
       <div className="flex items-center gap-2">

@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* One typeface for the whole app (UX vision): Cairo for text and numbers, Space Mono only for codes. */
+@theme {
+  --font-sans: 'Cairo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
 @layer base {
   :root {
     --bg: #F8F7F4;
@@ -20,7 +25,7 @@
   body {
     background-color: var(--bg);
     color: var(--ink);
-    font-family: 'Oswald', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     margin: 0;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
@@ -38,7 +43,7 @@
 
   /* Display & Monospace Typography */
   .font-display {
-    font-family: 'Oswald', 'Cairo', sans-serif;
+    font-family: 'Cairo', sans-serif;
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
@@ -48,7 +53,7 @@
   }
 
   h1, h2, h3, h4, .font-mono-header {
-    font-family: 'Oswald', 'Cairo', sans-serif;
+    font-family: 'Cairo', sans-serif;
     letter-spacing: 0.02em;
     text-transform: uppercase;
   }
@@ -110,7 +115,7 @@
   font-weight: 700;
   cursor: pointer;
   text-transform: uppercase;
-  font-family: 'Oswald', 'Space Mono', sans-serif;
+  font-family: 'Cairo', sans-serif;
   letter-spacing: 0.05em;
   transition: all 0.15s ease;
 }
