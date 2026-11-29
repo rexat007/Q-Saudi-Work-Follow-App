@@ -63,12 +63,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const getTabIcon = (iconName: string, className = "w-4 h-4") => {
     switch (iconName) {
-      case 'Scale': return <Scale className={`${className} text-amber-500`} />;
-      case 'Building2': return <Building2 className={`${className} text-indigo-500`} />;
-      case 'Boxes': return <Boxes className={`${className} text-amber-500`} />;
-      case 'LayoutDashboard': return <LayoutDashboard className={`${className} text-emerald-500`} />;
-      case 'FileText': return <FileText className={`${className} text-blue-500`} />;
-      default: return <Boxes className={`${className} text-stone-500`} />;
+      case 'Scale': return <Scale className={`${className}`} />;
+      case 'Building2': return <Building2 className={`${className}`} />;
+      case 'Boxes': return <Boxes className={`${className}`} />;
+      case 'LayoutDashboard': return <LayoutDashboard className={`${className}`} />;
+      case 'FileText': return <FileText className={`${className}`} />;
+      default: return <Boxes className={`${className}`} />;
     }
   };
 
@@ -94,13 +94,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Sidebar Header with branding & collapse toggle */}
       <div className="p-4 border-b border-white/10 flex items-center justify-between bg-stone-900">
         <div className={`flex items-center gap-2 overflow-hidden transition-all duration-300 ${isCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'}`}>
-          <div className="w-8 h-8 bg-emerald-500 text-stone-950 flex items-center justify-center font-black font-display text-base shadow-md">
+          <div className="w-8 h-8 rounded-xl bg-amber-500 text-stone-950 flex items-center justify-center font-extrabold text-base">
             Q
           </div>
-          <div className="min-w-0">
-            <h2 className="text-xs font-black font-display tracking-tight text-white uppercase truncate">Q-Saudi Core</h2>
-            <span className="text-[9px] text-emerald-500 font-mono tracking-wider block">INDUSTRIAL_FSM</span>
-          </div>
+          <h2 className="m-0 min-w-0 text-sm font-bold text-stone-50 truncate">{t('navigation.app_name')}</h2>
         </div>
 
         <button
@@ -134,11 +131,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <UserCheck className="w-3.5 h-3.5 text-emerald-500" />
                 <span>{t('sidebar.role_profile')}</span>
               </span>
-              <span className={`text-[8px] font-mono font-bold px-1.5 py-0.2 rounded ${roleProfile.badgeColor}`}>
-                {currentRole}
+              <span className="text-xs font-bold text-amber-300">
+                {t(`navigation.roles.${currentRole.toLowerCase()}_label`)}
               </span>
             </div>
-            <select
+            {!user && <select
               id="sidebar-role-selector"
               value={currentRole}
               onChange={(e) => {
@@ -157,8 +154,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <option value="FINANCE_AUDITOR">FINANCE_AUDITOR ({t('navigation.roles.finance_auditor_label')})</option>
               <option value="DRIVER">DRIVER ({t('navigation.roles.driver_label')})</option>
               <option value="VIEWER">VIEWER ({t('navigation.roles.viewer_label')})</option>
-            </select>
-            <div className="text-[10px] font-mono text-white/50 leading-snug truncate" title={displayName}>
+            </select>}
+            <div className="text-xs text-stone-400 leading-snug truncate" title={displayName}>
               {displayName}
             </div>
           </div>
@@ -178,18 +175,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {authorizedPrimaryTabs.map((tab) => {
             const isSelected = activeTab === tab.id;
             const tabTitle = t(`navigation.tabs.${tab.id.toLowerCase()}`);
-            const badgeText = tab.badgeAr ? t(`navigation.badges.${tab.id.toLowerCase()}`) : undefined;
             return (
               <button
                 key={tab.id}
                 id={`sidebar-tab-${tab.id.toLowerCase().replace(/_/g, '-')}`}
                 onClick={() => handleSelectTab(tab.id)}
-                className={`w-full flex items-center rounded-lg transition-all border font-mono group relative ${
-                  isCollapsed ? 'justify-center p-2.5' : 'justify-between px-3 py-2 text-xs'
+                aria-current={isSelected ? 'page' : undefined}
+                className={`w-full flex items-center rounded-xl transition-colors group relative min-h-11 ${
+                  isCollapsed ? 'justify-center p-2.5' : 'justify-between px-3 py-2 text-sm'
                 } ${
                   isSelected
-                    ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30 font-bold'
-                    : 'bg-transparent text-white/60 hover:text-white border-transparent hover:bg-white/5'
+                    ? 'bg-stone-800 text-amber-400 font-bold'
+                    : 'bg-transparent text-stone-300 hover:text-stone-50 hover:bg-stone-800/60'
                 }`}
                 title={isCollapsed ? tabTitle : undefined}
               >
@@ -197,14 +194,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   {getTabIcon(tab.icon, "w-4 h-4 shrink-0 transition-transform group-hover:scale-105")}
                   {!isCollapsed && <span className="truncate">{tabTitle}</span>}
                 </div>
-
-                {!isCollapsed && badgeText && (
-                  <span className={`px-1.5 py-0.2 rounded text-[9px] font-mono font-bold shrink-0 ${
-                    isSelected ? 'bg-emerald-500 text-stone-950' : 'bg-white/10 text-white/60'
-                  }`}>
-                    {badgeText}
-                  </span>
-                )}
               </button>
             );
           })}
