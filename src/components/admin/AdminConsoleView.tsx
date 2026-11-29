@@ -851,13 +851,13 @@ function AdminAccountWorkspace({isCurrent}:{isCurrent:()=>boolean}) {
                                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
                                       <span className="text-amber-400 block mb-1">{t('admin_console.before_data')}</span>
-                                      <pre className="overflow-x-auto max-h-[150px] p-2 bg-stone-950 rounded-lg text-stone-300">
+                                      <pre className="overflow-x-auto max-h-[150px] p-2 theme-fixed bg-stone-950 rounded-lg text-stone-300">
                                         {JSON.stringify(log.changes?.before, null, 2) || 'null'}
                                       </pre>
                                     </div>
                                     <div>
                                       <span className="text-emerald-400 block mb-1">{t('admin_console.after_data')}</span>
-                                      <pre className="overflow-x-auto max-h-[150px] p-2 bg-stone-950 rounded-lg text-stone-300">
+                                      <pre className="overflow-x-auto max-h-[150px] p-2 theme-fixed bg-stone-950 rounded-lg text-stone-300">
                                         {JSON.stringify(log.changes?.after, null, 2) || 'null'}
                                       </pre>
                                     </div>

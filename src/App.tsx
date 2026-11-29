@@ -65,6 +65,7 @@ import { conflictResolutionService } from './services/offline/conflictResolution
 import { Wifi, Inbox } from 'lucide-react';
 import { useI18n } from './i18n';
 import { LanguageSwitcher } from './components/i18n/LanguageSwitcher';
+import { ThemeToggle } from './components/common/ThemeToggle';
 import { 
   NavTabId, 
   navigationService, 
@@ -333,8 +334,8 @@ export default function App() {
   // Separate authentication and account verification from main application shell
     if (!isAuthReady || (user && isProfileLoading && !userProfile)) {
     return (
-      <div className="min-h-screen bg-[#0f1115] text-[#f8fafc] flex flex-col items-center justify-center p-4 font-sans" dir={direction}>
-        <div className="bg-[#15181e] border border-white/10 rounded-2xl p-8 shadow-2xl flex flex-col items-center space-y-4 max-w-sm w-full text-center">
+      <div className="min-h-screen theme-fixed bg-[#0f1115] text-[#f8fafc] flex flex-col items-center justify-center p-4 font-sans" dir={direction}>
+        <div className="theme-fixed bg-[#15181e] border border-white/10 rounded-2xl p-8 shadow-2xl flex flex-col items-center space-y-4 max-w-sm w-full text-center">
           <div className="w-12 h-12 rounded-xl bg-[#10b981]/10 border border-[#10b981]/30 flex items-center justify-center">
             <Loader2 className="w-6 h-6 text-[#10b981] animate-spin" />
           </div>
@@ -375,9 +376,9 @@ export default function App() {
   }
 
   return (
-    <ProfileContinuity blocked={profileUnavailable} onRetry={refreshUserProfile}><div className="min-h-screen bg-[#0f1115] text-[#f8fafc] font-sans flex flex-col antialiased selection:bg-[#10b981] selection:text-[#0f1115]" dir={direction}>
+    <ProfileContinuity blocked={profileUnavailable} onRetry={refreshUserProfile}><div className="min-h-screen theme-fixed bg-[#0f1115] text-[#f8fafc] font-sans flex flex-col antialiased selection:bg-[#10b981] selection:text-[#0f1115]" dir={direction}>
       {/* Top Application Header */}
-      <header className="bg-[#0f1115] border-b-2 border-white/10 sticky top-0 z-30 shadow-2xl">
+      <header className="theme-fixed bg-[#0f1115] border-b-2 border-white/10 sticky top-0 z-30 shadow-2xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Left: Brand & Mobile Menu Toggle */}
@@ -393,7 +394,7 @@ export default function App() {
               </button>
 
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-[#10b981] text-[#0f1115] flex items-center justify-center font-black font-display text-xl shadow-md tracking-tighter">
+                <div className="w-10 h-10 theme-fixed bg-[#10b981] text-[#0f1115] flex items-center justify-center font-black font-display text-xl shadow-md tracking-tighter">
                   Q
                 </div>
                 <div>
@@ -415,16 +416,16 @@ export default function App() {
             {/* Right: Telemetry Status, Role Switcher, Language, Outbox & Auth */}
             <div className="flex flex-wrap min-w-0 max-w-full items-center gap-2">
               {/* Telemetry Status Pill */}
-              <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#1a1d23] border border-white/10 text-[11px] font-mono">
+              <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded theme-fixed bg-[#1a1d23] border border-white/10 text-[11px] font-mono">
                 <span className="text-white/40">STATUS:</span>
                 <span className="text-[#10b981] font-bold flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse"></span>
+                  <span className="w-1.5 h-1.5 rounded-full theme-fixed bg-[#10b981] animate-pulse"></span>
                   STABLE_AUTH
                 </span>
               </div>
 
               {/* Active Role Selector / Simulator */}
-              <div className={`relative flex min-w-0 max-w-full items-center bg-[#1a1d23] rounded px-1 py-0.5 border ${userProfile ? 'border-[#10b981]/30 opacity-75' : 'border-white/10'}`}>
+              <div className={`relative flex min-w-0 max-w-full items-center theme-fixed bg-[#1a1d23] rounded px-1 py-0.5 border ${userProfile ? 'border-[#10b981]/30 opacity-75' : 'border-white/10'}`}>
                 <div className="flex min-w-0 max-w-full items-center gap-1.5 px-2 py-1">
                   {userProfile ? (
                     <Lock className="w-3.5 h-3.5 text-[#10b981] shrink-0" />
@@ -440,7 +441,7 @@ export default function App() {
                     disabled={Boolean(user)}
                   >
                     {SYSTEM_ROLES.map((role) => (
-                      <option key={role} value={role} className="bg-[#1a1d23] text-[#f8fafc] font-mono">
+                      <option key={role} value={role} className="theme-fixed bg-[#1a1d23] text-[#f8fafc] font-mono">
                         {role} ({t(`navigation.roles.${role.toLowerCase()}_label`)})
                       </option>
                     ))}
@@ -449,6 +450,7 @@ export default function App() {
               </div>
 
               {/* Language Switcher */}
+              <ThemeToggle />
               <LanguageSwitcher />
 
               {/* Outbox & Network Status Pill */}
@@ -457,15 +459,15 @@ export default function App() {
                 onClick={() => setIsOutboxOpen(true)}
                 className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-mono font-bold transition-all border ${
                   isOnline 
-                    ? 'bg-[#1a1d23] hover:bg-white/5 border-[#10b981]/40 text-[#10b981]' 
-                    : 'bg-[#1a1d23] hover:bg-white/5 border-amber-500 text-amber-400 animate-pulse'
+                    ? 'theme-fixed bg-[#1a1d23] hover:bg-white/5 border-[#10b981]/40 text-[#10b981]' 
+                    : 'theme-fixed bg-[#1a1d23] hover:bg-white/5 border-amber-500 text-amber-400 animate-pulse'
                 }`}
                 title={t("navigation.status.txt_4c0b8d")}
               >
                 {isOnline ? <Wifi className="w-3.5 h-3.5 text-[#10b981]" /> : <WifiOff className="w-3.5 h-3.5 text-amber-400" />}
                 <Inbox className="w-3 h-3 text-white/50" />
                 <span className={`px-1.5 py-0.2 rounded text-[10px] font-mono font-bold ${
-                  pendingCount > 0 ? 'bg-[#10b981] text-[#0f1115]' : 'bg-white/10 text-[#f8fafc]'
+                  pendingCount > 0 ? 'theme-fixed bg-[#10b981] text-[#0f1115]' : 'bg-white/10 text-[#f8fafc]'
                 }`}>
                   {pendingCount}
                 </span>
@@ -510,9 +512,9 @@ export default function App() {
         />
 
         {/* Content Wrapper */}
-        <div className="flex-1 flex flex-col min-w-0 bg-[#0f1115]">
+        <div className="flex-1 flex flex-col min-w-0 theme-fixed bg-[#0f1115]">
           {/* Sub-Header: Active Profile & Isolation Scope Ribbon */}
-          <div className="bg-[#14171c] text-white/60 py-1.5 px-4 text-[11px] font-mono border-b border-white/10">
+          <div className="theme-fixed bg-[#14171c] text-white/60 py-1.5 px-4 text-[11px] font-mono border-b border-white/10">
             <div className="w-full flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap min-w-0 max-w-full items-center gap-3">
                 <span className="flex min-w-0 items-center gap-1 text-white/60">
@@ -968,7 +970,7 @@ export default function App() {
           </main>
 
       {/* Industrial Production Footer */}
-      <footer className="bg-[#0c0e12] border-t border-white/10 mt-auto py-4 font-mono text-xs text-white/50">
+      <footer className="theme-fixed bg-[#0c0e12] border-t border-white/10 mt-auto py-4 font-mono text-xs text-white/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="font-black font-display text-[#f8fafc]">Q Saudi Work Follow</span>

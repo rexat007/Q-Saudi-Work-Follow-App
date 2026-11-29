@@ -869,6 +869,8 @@ export const enTranslations: TranslationDictionary = {
   "shared.units.ton": "ton",
   "shared.units.sar": "SAR",
   "navigation.language": "Language",
+  "navigation.theme_dark": "Dark mode",
+  "navigation.theme_light": "Light mode",
   "navigation.language.ar": "Arabic",
   "navigation.language.en": "English",
   "navigation.language.ur": "Urdu",

@@ -640,7 +640,7 @@ export const PricingEngineView: React.FC = () => {
                 <p className="text-[11px] text-stone-400 mb-3">
                   {t('batch4.pricing.snapshot_description')}
                 </p>
-                <pre className="text-[11px] font-mono bg-stone-950 p-3 rounded-xl border border-stone-800 text-amber-300 overflow-x-auto">
+                <pre className="text-[11px] font-mono theme-fixed bg-stone-950 p-3 rounded-xl border border-stone-800 text-amber-300 overflow-x-auto">
 {JSON.stringify(interactiveSettlement.snapshot, null, 2)}
                 </pre>
               </div>

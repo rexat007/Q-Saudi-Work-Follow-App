@@ -21,7 +21,7 @@ interface Props {
   isCurrent: () => boolean;
   apply: (snapshot: ProjectCanonicalRefreshSnapshot) => void;
 }
-const control = 'w-full min-h-11 rounded-lg border border-stone-700 bg-stone-950 px-3 py-2 text-sm text-white disabled:opacity-50';
+const control = 'w-full min-h-11 rounded-lg border border-stone-700 theme-fixed bg-stone-950 px-3 py-2 text-sm text-white disabled:opacity-50';
 
 export function FleetSetupWorkspace({ projectId, mutable, revision, isCurrent, apply, cleanupAllowed=false, canonicalContext }: Props) {
   const { t, direction } = useI18n();

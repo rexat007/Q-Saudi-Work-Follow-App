@@ -164,7 +164,7 @@ export const RosterFinalReviewLayer: React.FC<RosterFinalReviewLayerProps> = ({
   const panelContent = (
     <div className={`bg-stone-900 border border-stone-800 rounded-2xl w-full overflow-hidden flex flex-col ${embeddedInWorkflowHost ? 'flex-1 min-h-0' : 'max-w-5xl shadow-2xl max-h-[90vh]'}`}>
       {/* Header */}
-      <div className="p-5 border-b border-stone-800 bg-stone-950 flex justify-between items-center shrink-0">
+      <div className="p-5 border-b border-stone-800 theme-fixed bg-stone-950 flex justify-between items-center shrink-0">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500">
             <ShieldCheck className="w-4 h-4" />
@@ -224,7 +224,7 @@ export const RosterFinalReviewLayer: React.FC<RosterFinalReviewLayerProps> = ({
           )}
 
           {/* Overall Stats Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 bg-stone-950 p-3.5 rounded-xl border border-stone-850 text-center font-bold">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 theme-fixed bg-stone-950 p-3.5 rounded-xl border border-stone-850 text-center font-bold">
             <div>
               <span className="block text-stone-500 text-[10px]">{t('entityResolution.labels.total_records')}</span>
               <span className="text-sm font-mono text-white">{totalRows}</span>
@@ -372,7 +372,7 @@ export const RosterFinalReviewLayer: React.FC<RosterFinalReviewLayerProps> = ({
               </span>
             </div>
 
-            <div className="overflow-x-auto max-h-[260px] overflow-y-auto border border-stone-850 rounded-xl bg-stone-950">
+            <div className="overflow-x-auto max-h-[260px] overflow-y-auto border border-stone-850 rounded-xl theme-fixed bg-stone-950">
               <table className="w-full text-right text-xs">
                 <thead className="sticky top-0 bg-stone-900 border-b border-stone-800 text-stone-400 font-bold text-[11px]">
                   <tr>
@@ -457,7 +457,7 @@ export const RosterFinalReviewLayer: React.FC<RosterFinalReviewLayerProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 border-t border-stone-800 bg-stone-950 flex justify-between items-center shrink-0">
+        <div className="p-4 border-t border-stone-800 theme-fixed bg-stone-950 flex justify-between items-center shrink-0">
           <div className="text-[11px] font-bold">
             {canCommit ? (
               <span className="text-emerald-400 flex items-center gap-1.5">

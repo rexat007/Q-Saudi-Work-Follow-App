@@ -59,7 +59,7 @@ export function OperationalConfigurationForm({project,canEdit,onSaved}:{project:
      }
    }finally{setBusy(false);}
  }
- return <section className="bg-stone-950 border border-stone-800 rounded-2xl p-5 space-y-4"><h3 className="font-bold">{t('op.configuration')}</h3><p>{t('op.configuration_help')}</p>
+ return <section className="theme-fixed bg-stone-950 border border-stone-800 rounded-2xl p-5 space-y-4"><h3 className="font-bold">{t('op.configuration')}</h3><p>{t('op.configuration_help')}</p>
  <div className="grid sm:grid-cols-2 gap-4">{select('loading_question',config.loadingMeasurementMode,['WEIGHBRIDGE','NONE'],v=>setConfig({...config,loadingMeasurementMode:v as any}))}{select('unloading_question',config.unloadingMeasurementMode,['WEIGHBRIDGE','NONE'],v=>setConfig({...config,unloadingMeasurementMode:v as any}))}
  {select('intake_question',config.driverIntakeMode,['PRELOADED_ROSTER','ON_FIRST_OPERATION','MIXED'],v=>setConfig({...config,driverIntakeMode:v as any}))}
  {(['loadingLocation','unloadingLocation','distanceKm','expectedTravelMinutes','toleranceMinutes'] as const).map(k=><label key={k}>{t(`op.${k}`)}<input disabled={!canEdit||busy} className="block bg-stone-900 border rounded p-2 w-full" type={k.endsWith('Location')?'text':'number'} min="0" value={route[k]??''} onChange={e=>{const next={...route};if(k.endsWith('Location'))(next as any)[k]=e.target.value;else if(e.target.value==='')delete next[k];else (next as any)[k]=Number(e.target.value);setConfig({...config,routeConfiguration:next});}}/></label>)}
@@ -76,7 +76,7 @@ export function OperationalConfigurationForm({project,canEdit,onSaved}:{project:
    <div className="bg-stone-900 border border-amber-600/40 rounded-xl p-4 space-y-3" role="region" aria-label={t('op.review_title')}>
      <h4 className="font-bold text-amber-400">{t('op.review_title')}</h4>
      <p className="text-sm text-stone-300">{t('op.review_help')}</p>
-     <div className="flex flex-wrap items-center gap-3 text-sm bg-stone-950 p-3 rounded border border-stone-800">
+     <div className="flex flex-wrap items-center gap-3 text-sm theme-fixed bg-stone-950 p-3 rounded border border-stone-800">
        <span>{t('op.current_profile')}: <strong>{assessment.currentProfile?t(`op.profile.${assessment.currentProfile}`):t('op.NONE')}</strong></span>
        <span>→</span>
        <span>{t('op.proposed_profile')}: <strong>{t(`op.profile.${assessment.proposedProfile}`)}</strong></span>

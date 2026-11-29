@@ -64,7 +64,7 @@ export const OperationsDashboardView: React.FC<OperationsDashboardViewProps> = (
   const contextCurrent=useCallback(()=>owner.current===captured,[captured]);
   if(!authContext){
     return (
-      <div data-ui7-access="unavailable" className="border border-stone-800 bg-[#0f1115] rounded-2xl p-12 text-center max-w-xl mx-auto space-y-6 shadow-xl my-12" dir={isRTL ? 'rtl' : 'ltr'}>
+      <div data-ui7-access="unavailable" className="border border-stone-800 theme-fixed bg-[#0f1115] rounded-2xl p-12 text-center max-w-xl mx-auto space-y-6 shadow-xl my-12" dir={isRTL ? 'rtl' : 'ltr'}>
         <div className="w-16 h-16 bg-stone-900 border border-stone-800 text-stone-500 rounded-full flex items-center justify-center mx-auto">
           <ShieldAlert className="w-8 h-8 text-rose-500" />
         </div>

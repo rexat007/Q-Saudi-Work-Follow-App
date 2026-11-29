@@ -21,6 +21,7 @@ import { NavTabId, PRIMARY_AREAS, navigationService } from '../../services/navig
 import { UserRole } from '../../types/common';
 import { useI18n } from '../../i18n';
 import { LanguageSwitcher } from '../i18n/LanguageSwitcher';
+import { ThemeToggle } from '../common/ThemeToggle';
 import { useAuth } from '../../firebase/authContext';
 
 interface MobileNavDrawerProps {
@@ -76,11 +77,11 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* Drawer Panel */}
-      <div className="relative w-[85vw] max-w-xs sm:max-w-sm bg-[#0f1115] text-[#f8fafc] h-full shadow-2xl flex flex-col border-e border-white/10 z-10 font-mono">
+      <div className="relative w-[85vw] max-w-xs sm:max-w-sm theme-fixed bg-[#0f1115] text-[#f8fafc] h-full shadow-2xl flex flex-col border-e border-white/10 z-10 font-mono">
         {/* Header */}
-        <div className="p-4 border-b-2 border-[#10b981] bg-[#14171c] text-[#f8fafc] flex items-center justify-between">
+        <div className="p-4 border-b-2 border-[#10b981] theme-fixed bg-[#14171c] text-[#f8fafc] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-[#10b981] text-[#0f1115] flex items-center justify-center font-black font-display text-lg shadow-sm">
+            <div className="w-9 h-9 theme-fixed bg-[#10b981] text-[#0f1115] flex items-center justify-center font-black font-display text-lg shadow-sm">
               Q
             </div>
             <div>
@@ -98,7 +99,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
         </div>
 
         {/* User / Role Profile Header Card */}
-        <div className="p-4 border-b border-white/10 bg-[#15181e]">
+        <div className="p-4 border-b border-white/10 theme-fixed bg-[#15181e]">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-1.5 text-xs font-bold font-mono text-[#f8fafc]">
               <UserCheck className="w-4 h-4 text-[#10b981]" />
@@ -117,7 +118,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
               const defTab = navigationService.getDefaultTabForRole(newRole);
               onSelectTab(defTab);
             }}
-            className="w-full bg-[#0f1115] border border-white/15 rounded px-3 py-2 text-xs font-bold font-mono text-[#f8fafc] focus:outline-hidden focus:border-[#10b981] min-h-[44px]"
+            className="w-full theme-fixed bg-[#0f1115] border border-white/15 rounded px-3 py-2 text-xs font-bold font-mono text-[#f8fafc] focus:outline-hidden focus:border-[#10b981] min-h-[44px]"
           >
             <option value="SUPER_ADMIN">SUPER_ADMIN ({t('navigation.roles.super_admin_label')})</option>
             <option value="PROJECT_ADMIN">PROJECT_ADMIN ({t('navigation.roles.project_admin_label')})</option>
@@ -157,8 +158,8 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
                     }}
                     className={`w-full min-h-[44px] flex items-center justify-between p-3 rounded text-right transition-all border ${
                       isSelected
-                        ? 'bg-[#10b981] text-[#0f1115] border-[#10b981] shadow-sm font-bold'
-                        : 'bg-[#1a1d23] hover:bg-white/5 text-[#f8fafc] border-white/10 hover:border-[#10b981]/40'
+                        ? 'theme-fixed bg-[#10b981] text-[#0f1115] border-[#10b981] shadow-sm font-bold'
+                        : 'theme-fixed bg-[#1a1d23] hover:bg-white/5 text-[#f8fafc] border-white/10 hover:border-[#10b981]/40'
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -199,7 +200,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
                   onClose();
                   onOpenSystemTools();
                 }}
-                className="w-full min-h-[44px] flex items-center justify-between p-3 rounded bg-[#1a1d23] border border-[#10b981]/40 text-[#10b981] font-mono font-bold text-xs hover:bg-[#10b981]/10 transition-colors"
+                className="w-full min-h-[44px] flex items-center justify-between p-3 rounded theme-fixed bg-[#1a1d23] border border-[#10b981]/40 text-[#10b981] font-mono font-bold text-xs hover:bg-[#10b981]/10 transition-colors"
               >
                 <div className="flex items-center gap-2.5">
                   <Sparkles className="w-4 h-4 text-[#10b981]" />
@@ -212,8 +213,9 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
         </div>
 
         {/* Bottom Utility Controls */}
-        <div className="p-4 border-t border-white/10 bg-[#14171c] space-y-2.5">
+        <div className="p-4 border-t border-white/10 theme-fixed bg-[#14171c] space-y-2.5">
           <div className="flex items-center justify-between gap-2">
+            <ThemeToggle />
             <LanguageSwitcher />
 
             <button
@@ -224,8 +226,8 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
               }}
               className={`flex-1 min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded text-xs font-mono font-bold border ${
                 isOnline 
-                  ? 'bg-[#1a1d23] border-[#10b981]/40 text-[#10b981]' 
-                  : 'bg-[#1a1d23] border-amber-500 text-amber-400'
+                  ? 'theme-fixed bg-[#1a1d23] border-[#10b981]/40 text-[#10b981]' 
+                  : 'theme-fixed bg-[#1a1d23] border-amber-500 text-amber-400'
               }`}
             >
               {isOnline ? <Wifi className="w-4 h-4 text-[#10b981]" /> : <WifiOff className="w-4 h-4 text-amber-400" />}
