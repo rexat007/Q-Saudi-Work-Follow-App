@@ -394,7 +394,7 @@ export default function App() {
             <div className="w-8 h-8 rounded-xl bg-amber-500 text-stone-950 flex items-center justify-center font-extrabold text-base shrink-0">
               Q
             </div>
-            <h1 className="m-0 text-base font-bold text-stone-50 truncate">{t('navigation.app_name')}</h1>
+            <h1 className="m-0 hidden sm:block text-base font-bold text-stone-50 truncate">{t('navigation.app_name')}</h1>
           </div>
 
           <div className="flex min-w-0 items-center gap-2">
