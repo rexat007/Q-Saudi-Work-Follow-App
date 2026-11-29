@@ -127,8 +127,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         ) : (
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono text-white/40 flex items-center gap-1">
-                <UserCheck className="w-3.5 h-3.5 text-emerald-500" />
+              <span className="text-xs text-stone-500 flex items-center gap-1">
+                <UserCheck className="w-3.5 h-3.5 text-amber-400" />
                 <span>{t('sidebar.role_profile')}</span>
               </span>
               <span className="text-xs font-bold text-amber-300">
@@ -167,7 +167,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Navigation Core Tabs */}
         <div className="space-y-1">
           {!isCollapsed && (
-            <div className="text-[9px] font-mono font-bold uppercase tracking-wider text-white/30 mb-2 px-2">
+            <div className="text-xs font-semibold text-stone-500 mb-2 px-2">
               {t('sidebar.operational_suite')}
             </div>
           )}
@@ -204,7 +204,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="pt-2 border-t border-white/5 space-y-1">
             {!isCollapsed && (
               <div className="flex items-center justify-between px-2 mb-2">
-                <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-white/30">
+                <span className="text-xs font-semibold text-stone-500">
                   {t('sidebar.project_workspace')}
                 </span>
                 <button
@@ -229,7 +229,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     handleSelectTab('WIZARD');
                     setSelectedProjectId(''); // Reset project selection to trigger dashboard creation mode
                   }}
-                  className="w-full flex items-center justify-start gap-2 p-2 rounded-lg bg-amber-600/10 hover:bg-amber-600/20 text-amber-500 text-[11px] font-bold border border-amber-600/20 transition-all cursor-pointer"
+                  className="w-full min-h-11 flex items-center justify-start gap-2 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 text-sm font-bold transition-colors cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5 shrink-0" />
                   <span>{t("navigation.labels.provision_new_project")}</span>
@@ -242,7 +242,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </div>
                 ) : (
                   <div className="space-y-1.5 mt-2">
-                    <label className="text-[9px] font-mono text-white/40 block px-1">
+                    <label className="text-xs text-stone-500 block px-1">
                       {t('sidebar.active_logistics_scope')}
                     </label>
                     <select
@@ -252,12 +252,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         setSelectedProjectId(e.target.value);
                         handleSelectTab('WIZARD'); // Go to project setup tab to view workspace
                       }}
-                      className="w-full bg-stone-950 border border-white/10 rounded px-2 py-1.5 text-xs font-bold font-mono text-white focus:outline-hidden focus:border-emerald-500 mb-2"
+                      className="w-full h-11 bg-stone-950 border border-stone-700 rounded-xl px-2 text-sm font-semibold text-stone-100 focus:outline-hidden focus:border-amber-500 mb-2"
                     >
                       <option value="" disabled>{t('sidebar.select_project')}</option>
                       {projects.map((p) => (
                         <option key={p.projectId} value={p.projectId}>
-                          {p.nameAr} ({p.status})
+                          {p.nameAr}
                         </option>
                       ))}
                     </select>
@@ -265,7 +265,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     {/* Active Selected Project Workspace Sub-Tree */}
                     {selectedProject && (
                       <div className="space-y-1 border-l border-white/10 pl-2 ml-1 rtl:border-l-0 rtl:border-r rtl:pl-0 rtl:pr-2 rtl:mr-1 rtl:ml-0 mt-2">
-                        <div className="px-1.5 py-1 text-[10px] text-emerald-500 font-mono tracking-widest font-black uppercase truncate bg-emerald-500/5 border border-emerald-500/15 mb-1 text-center">
+                        <div className="px-1.5 py-1 text-xs text-stone-400 font-mono truncate mb-1 text-center">
                           #{selectedProject.projectCode || selectedProject.projectId}
                         </div>
                       </div>
@@ -284,8 +284,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
               type="button"
               id="sidebar-btn-system-tools"
               onClick={onOpenSystemTools}
-              className={`w-full flex items-center rounded-lg bg-stone-900 border border-emerald-500/20 text-emerald-500 font-mono font-bold hover:bg-emerald-500/10 transition-colors ${
-                isCollapsed ? 'justify-center p-2.5' : 'justify-between px-3 py-2 text-xs'
+              className={`w-full min-h-11 flex items-center rounded-xl text-stone-300 hover:text-stone-50 hover:bg-stone-800/60 transition-colors ${
+                isCollapsed ? 'justify-center p-2.5' : 'justify-between px-3 py-2 text-sm'
               }`}
               title={isCollapsed ? t('navigation.labels.system_tools') : undefined}
             >
@@ -293,23 +293,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <Sparkles className="w-4 h-4 shrink-0" />
                 {!isCollapsed && <span>{t("navigation.labels.system_tools")}</span>}
               </div>
-              {!isCollapsed && (
-                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-500">
-                  {authorizedTools.length}
-                </span>
-              )}
             </button>
           </div>
         )}
       </div>
 
-      {/* Sidebar Footer */}
-      {!isCollapsed && (
-        <div className="p-3 border-t border-white/5 bg-stone-950 text-[10px] font-mono text-white/30 text-center">
-          <div>SSOT_ACTIVE</div>
-          <div className="text-[8px] text-white/20 mt-0.5">VITE_PROD_DEPLOYED</div>
-        </div>
-      )}
     </aside>
   );
 };

@@ -48,6 +48,7 @@ import { ProjectAccessView } from './ProjectAccessView';
 import { presentBatch4Message } from '../../i18n/batch4Messages';
 import { batch4FieldLabel, batch4LayerLabel, batch4RosterStageLabel } from '../../i18n/batch4Presentation';
 import React, { useState, useEffect, useMemo, useCallback, useRef, useLayoutEffect } from 'react';
+import { ProjectSetupCard, projectFilterOf, type ProjectFilter } from './ProjectSetupCard';
 import { 
   Building2, 
   Boxes, 
@@ -1284,6 +1285,8 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
     restoreResumableSession();
   }, [editingProjectId, activeSetupLayer, projectScopeKey]);
 
+  const [statusFilter, setStatusFilter] = useState<ProjectFilter>('all');
+
   // Filtered setup projects
   const setupProjects = useMemo(() => {
     return globalProjects.filter(p => {
@@ -1293,6 +1296,15 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
       return matchSearch;
     });
   }, [globalProjects, searchTerm]);
+  const filterCounts = useMemo(() => {
+    const counts: Record<Exclude<ProjectFilter, 'all'>, number> = { setup: 0, review: 0, active: 0, closed: 0 };
+    setupProjects.forEach(p => { counts[projectFilterOf(p.status)] += 1; });
+    return counts;
+  }, [setupProjects]);
+  const visibleProjects = useMemo(
+    () => statusFilter === 'all' ? setupProjects : setupProjects.filter(p => projectFilterOf(p.status) === statusFilter),
+    [setupProjects, statusFilter],
+  );
 
   // Presentation warnings use the same overlap policy as server writes.
   const pricingConflicts = useMemo(() => {
@@ -4045,31 +4057,32 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
       {!editingProjectId ? (
         <div className="space-y-6">
           {/* Dashboard Header */}
-          <div className="bg-stone-900 border border-stone-800 p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
-              <h1 className="text-xl font-black text-white flex items-center gap-2">
-                <Building2 className="w-6 h-6 text-amber-500" />
-                <span>{t('projects.batch4.setup_dashboard_title')}</span>
+              <h1 className="text-xl md:text-2xl font-extrabold text-stone-50 m-0">
+                {t('projects.batch4.setup_dashboard_title')}
               </h1>
               <p className="text-xs text-stone-400">
                 {t('projects.batch4.setup_dashboard_description')}
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <input 
-                type="text" 
+                type="search" 
+                aria-label={t('projects.batch4.search_projects')}
                 placeholder={t('projects.batch4.search_projects')}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="bg-stone-950 border border-stone-800 px-4 py-2 rounded-xl text-xs text-white focus:outline-hidden focus:border-amber-500"
+                className="h-11 min-w-0 flex-1 md:w-64 bg-stone-900 border border-stone-700 px-3 rounded-xl text-sm text-stone-100 focus:outline-hidden focus:border-amber-500"
               />
               {canPresentProjectAction(authContext,'',['SUPER_ADMIN'])&&<button
                 onClick={() => setIsCreatingNew(true)}
-                className="bg-amber-600 hover:bg-amber-700 text-white font-black text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 transition-all"
+                aria-label={t('navigation.labels.provision_new_project')}
+                className="h-11 shrink-0 bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold text-sm px-3 md:px-4 rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap"
               >
                 <Plus className="w-4 h-4" />
-                <span>{t('navigation.labels.provision_new_project')}</span>
+                <span className="hidden sm:inline">{t('navigation.labels.provision_new_project')}</span>
               </button>}
             </div>
           </div>
@@ -4171,8 +4184,25 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
             </div>
           )}
 
+          {/* Status filters (counts come from the already-loaded list, no extra reads) */}
+          {setupProjects.length > 0 && (
+            <div role="group" aria-label={t('projects.filter.label')} className="flex flex-wrap gap-2">
+              {(['all', 'setup', 'review', 'active', 'closed'] as const).filter(f => f === 'all' || filterCounts[f] > 0).map(f => (
+                <button
+                  key={f}
+                  type="button"
+                  aria-pressed={statusFilter === f}
+                  onClick={() => setStatusFilter(f)}
+                  className={`h-9 px-3.5 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${statusFilter === f ? 'bg-stone-100 text-stone-950' : 'border border-stone-700 text-stone-300 hover:bg-stone-800'}`}
+                >
+                  {t(`projects.filter.${f}`)} {f === 'all' ? setupProjects.length : filterCounts[f]}
+                </button>
+              ))}
+            </div>
+          )}
+
           {/* Setup Projects List Grid */}
-          {setupProjects.length === 0 ? (
+          {visibleProjects.length === 0 ? (
             <div className="bg-stone-950 border border-stone-800 rounded-3xl p-16 text-center max-w-xl mx-auto space-y-6">
               <div className="w-16 h-16 bg-stone-900 border border-stone-800 text-stone-500 rounded-full flex items-center justify-center mx-auto">
                 <LayoutDashboard className="w-8 h-8" />
@@ -4183,66 +4213,19 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {setupProjects.map((p) => {
-
-                return (
-                  <div key={p.projectId} className="bg-stone-900 border border-stone-800 p-5 rounded-2xl flex flex-col justify-between hover:border-stone-700 transition-all shadow-md overflow-hidden relative group">
-                    <div className="absolute top-4 left-4">
-                      <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold border ${
-                        p.status === 'ACTIVE' ? 'bg-emerald-950 text-emerald-400 border-emerald-800' :
-                        p.status === 'READY_FOR_REVIEW' ? 'bg-amber-950 text-amber-400 border-amber-800' :
-                        'bg-stone-950 text-stone-500 border-stone-800'
-                      }`}>
-                        {t(PROJECT_STATUS_KEYS[p.status] || 'setup.status.MISSING')}
-                      </span>
-                    </div>
-
-                    <div className="space-y-4 pt-2">
-                      <div className="space-y-0.5">
-                        <span className="text-[10px] font-mono text-stone-500 font-bold block">
-                          {p.projectCode} • #{p.projectNumber}
-                        </span>
-                        <h3 className="text-sm font-bold text-white group-hover:text-amber-400 transition-colors line-clamp-1">
-                          {p.nameAr}
-                        </h3>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-3 py-3 border-t border-b border-stone-800/80 text-[11px] text-stone-400">
-                        <div>
-                          <span className="block text-stone-500 text-[10px]">{t('projects.batch4.beneficiary_client')}</span>
-                          <span className="font-bold text-stone-200 block truncate">{p.clientName}</span>
-                        </div>
-                        <div>
-                          <span className="block text-stone-500 text-[10px]">{t('projects.batch4.start_date')}</span>
-                          <span className="font-mono text-stone-200 block truncate">{p.startDate || '—'}</span>
-                        </div>
-                      </div>
-
-                      <p className="text-[11px] text-stone-400">{t('readiness.openToEvaluate')}</p>
-                    </div>
-
-                    <div className="mt-5 pt-3 border-t border-stone-800 flex items-center justify-between">
-                      <span className="text-[10px] text-stone-500">
-                        {p.location?.addressAr || t('analytics.ui.kingdom_of_saudi_arabia')}
-                      </span>
-
-                      <button
-                        onClick={() => {
-                          setEditingProjectId(p.projectId);
-                          onSelectProject?.(p.projectId);
-                          setActiveSetupLayer('FOUNDATION');
-                          setNavigationError(null);
-                        }}
-                        className="px-3.5 py-1.5 bg-stone-800 hover:bg-stone-750 text-white font-bold text-[11px] rounded-lg border border-stone-700 flex items-center gap-1 transition-all"
-                      >
-                        <span>{t('projects.batch4.continue_setup')}</span>
-                        <ArrowLeft className="w-3 h-3 text-stone-400 rtl:rotate-180" />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+              {visibleProjects.map((p) => (
+                <ProjectSetupCard
+                  key={p.projectId}
+                  project={p}
+                  onOpen={() => {
+                    setEditingProjectId(p.projectId);
+                    onSelectProject?.(p.projectId);
+                    setActiveSetupLayer('FOUNDATION');
+                    setNavigationError(null);
+                  }}
+                />
+              ))}
             </div>
           )}
         </div>

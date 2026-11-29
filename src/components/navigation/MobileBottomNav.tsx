@@ -41,7 +41,7 @@ export function MobileBottomNav({ activeTab, onSelectTab, currentRole, onOpenMor
             className={cx(item, selected ? 'text-amber-400' : 'text-stone-400 hover:text-stone-200')}
           >
             <Icon size={22} aria-hidden={true} />
-            <span className="max-w-full truncate px-1">{t(`navigation.tabs.${tab.id.toLowerCase()}`)}</span>
+            <span className="max-w-full truncate px-1">{t(`navigation.short.${tab.id.toLowerCase()}`)}</span>
           </button>
         );
       })}
