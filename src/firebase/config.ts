@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, type Firestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import rawFirebaseConfig from '../../firebase-applet-config.json';
 
@@ -35,6 +35,18 @@ export const normalizedFirebaseConfig = {
 const app = getApps().length === 0 ? initializeApp(normalizedFirebaseConfig) : getApp();
 
 // CRITICAL: Must pass firestoreDatabaseId to bind to the provisioned database instance
-export const db = getFirestore(app, (normalizedFirebaseConfig as any).firestoreDatabaseId);
+// Persistent local cache: re-opened listeners and reloads reuse cached documents
+// instead of re-reading every document from the server (lower Firestore read usage).
+// Falls back to the default in-memory cache where IndexedDB is unavailable (tests, Node, private mode).
+const firestoreDatabaseId = (normalizedFirebaseConfig as any).firestoreDatabaseId;
+const createDb = (): Firestore => {
+  if (typeof window === 'undefined' || typeof indexedDB === 'undefined') return getFirestore(app, firestoreDatabaseId);
+  try {
+    return initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }, firestoreDatabaseId);
+  } catch {
+    return getFirestore(app, firestoreDatabaseId);
+  }
+};
+export const db = createDb();
 export const auth = getAuth(app);
 export default app;
