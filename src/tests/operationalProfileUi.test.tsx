@@ -8,7 +8,7 @@ vi.mock('../services/project.service',()=>({projectService:{configureOperations:
 vi.mock('../services/workspace.service',()=>({clientWorkspaceService:{requestUserActiveWorkspaceSync:f.drain,requestGoogleScopes:f.authorize,getGoogleWorkspaceStatus:f.status,connectBackgroundAuthorization:f.connect,recoverWorkspaceAutomation:f.recover}}));
 vi.mock('../services/durableTripCommandClient.service',()=>({durableTripCommand:f.send,pendingTripOperations:async()=>[],recoverTripOperation:vi.fn()}));
 vi.mock('../services/offline/outbox.service',()=>({outboxService:{subscribe:()=>()=>{},getOperations:async()=>[]}}));
-vi.mock('../repositories/trip.repository',()=>({tripRepository:{subscribeByProject:(_p:string,cb:Function)=>{cb([]);return()=>{};}}}));
+vi.mock('../repositories/trip.repository',()=>({tripRepository:{subscribeActiveByProject:(_p:string,cb:Function)=>{cb([]);return()=>{};}}}));
 vi.mock('../repositories/pricingRule.repository',()=>({pricingRuleRepository:{listByProject:async()=>[{pricingRuleId:'R',projectId:'P1',carrierId:'C',materialId:'M',pricingModel:'PER_TRIP',baseRateSAR:10,status:'ACTIVE',effectiveFrom:'2020-01-01',effectiveTo:'2099-01-01'}],subscribeByProject:(_p:string,cb:Function)=>{cb([{pricingRuleId:'R',projectId:'P1',carrierId:'C',materialId:'M',pricingModel:'PER_TRIP',baseRateSAR:10,status:'ACTIVE',effectiveFrom:'2020-01-01',effectiveTo:'2099-01-01'}]);return()=>{};}}}));
 vi.mock('../services/projectReadTransport',()=>({canonicalProjectRead:async()=>({projectId:'P1',rows:[{truckId:'T',plateNumber:'Truck',carrierId:'C',carrierName:'Carrier',driverId:null,materialId:'M'}]})}));
 import {OperationalConfigurationForm} from '../components/wizard/OperationalConfigurationForm';

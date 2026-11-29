@@ -111,7 +111,7 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
           ? (await projectRepository.listAll([], true)).map(project => project.projectId)
           : (authContext.assignedProjectIds || []).filter(id => id && id !== 'ALL');
         for (const pId of projectIds) {
-          const remoteTrips = await tripRepository.listByProject(pId).catch(() => []);
+          const remoteTrips = await tripRepository.listActiveByProject(pId).catch(() => []);
           if (remoteTrips && remoteTrips.length > 0) {
             await indexedDBService.putMany('trips', remoteTrips.map(operationalTripProjection),authContext.userId).catch(() => {});
           }
@@ -179,7 +179,7 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
       refreshInboundTrips();
     } else {
       projectIds.forEach(pId => {
-        unsubs.push(tripRepository.subscribeByProject(pId, (data) => updateFromSub(pId, data.map(operationalTripProjection))));
+        unsubs.push(tripRepository.subscribeActiveByProject(pId, (data) => updateFromSub(pId, data.map(operationalTripProjection))));
       });
     }
 

@@ -22,7 +22,7 @@ function runtime(kind: 'Driver' | 'Unloading', ids: string[], role = kind === 'D
   const ref = { current: 'current' };
   const trips = [{ tripId: 'T1', projectId: 'P1', driverId: 'DRV-A', status: 'IN_TRANSIT' }, { tripId: 'T2', projectId: 'P2', driverId: 'DRV-A', status: 'IN_TRANSIT' }, { tripId: 'T3', projectId: 'P2', driverId: 'other', status: 'IN_TRANSIT' }];
   const selected = vi.fn(), inbound = vi.fn(), cache = vi.fn();
-  const repository = { listByProject: vi.fn(async (_projectId: string) => []), listAll: vi.fn(async () => [{ projectId: 'P1' }, { projectId: 'P2' }]) };
+  const repository = { listActiveByProject: vi.fn(async (_projectId: string) => []), listAll: vi.fn(async () => [{ projectId: 'P1' }, { projectId: 'P2' }]) };
   const indexed = { getAll: vi.fn(async () => trips), putMany: vi.fn() };
   const code = ts.transpileModule(`return (${initializer(file, name)});`, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
   const fn = new Function('authContext', 'scopeKey', 'scopeRef', 'isOnline', 'filterProjectScope', 'indexedDBService', 'tripRepository', 'projectRepository', 'setActiveTrip', 'setInboundTrips', 'setTripsCache', 'operationalTripProjection', code)(context, 'current', ref, true, filterProjectScope, indexed, repository, repository, selected, inbound, cache, (trip: any) => trip);
@@ -31,23 +31,23 @@ function runtime(kind: 'Driver' | 'Unloading', ids: string[], role = kind === 'D
 describe('Active field cache readers obey current project authority', () => {
   it('driver keeps the driver constraint as well as canonical project scope', async () => {
     const view = runtime('Driver', ['P2']); await view.run();
-    expect(view.repository.listByProject).toHaveBeenCalledWith('P2'); expect(view.repository.listByProject).toHaveBeenCalledTimes(1);
+    expect(view.repository.listActiveByProject).toHaveBeenCalledWith('P2'); expect(view.repository.listActiveByProject).toHaveBeenCalledTimes(1);
     expect(view.selected).toHaveBeenLastCalledWith(view.trips[1]);
   });
   it('driver empty scope hides cached trips and performs no network read', async () => {
-    const view = runtime('Driver', []); await view.run(); expect(view.selected).toHaveBeenLastCalledWith(null); expect(view.repository.listByProject).not.toHaveBeenCalled();
+    const view = runtime('Driver', []); await view.run(); expect(view.selected).toHaveBeenLastCalledWith(null); expect(view.repository.listActiveByProject).not.toHaveBeenCalled();
   });
   it('unloading scopes both inbound queue and search cache', async () => {
     const view = runtime('Unloading', ['P2']); await view.run();
     expect(view.inbound).toHaveBeenLastCalledWith(view.trips.slice(1)); expect(view.cache).toHaveBeenLastCalledWith(view.trips.slice(1));
-    expect(view.repository.listByProject).toHaveBeenCalledWith('P2'); expect(view.repository.listByProject).toHaveBeenCalledTimes(1);
+    expect(view.repository.listActiveByProject).toHaveBeenCalledWith('P2'); expect(view.repository.listActiveByProject).toHaveBeenCalledTimes(1);
   });
   it('unloading empty scope never restores trips from shared cache', async () => {
-    const view = runtime('Unloading', []); await view.run(); expect(view.inbound).toHaveBeenLastCalledWith([]); expect(view.cache).toHaveBeenLastCalledWith([]); expect(view.repository.listByProject).not.toHaveBeenCalled();
+    const view = runtime('Unloading', []); await view.run(); expect(view.inbound).toHaveBeenLastCalledWith([]); expect(view.cache).toHaveBeenLastCalledWith([]); expect(view.repository.listActiveByProject).not.toHaveBeenCalled();
   });
   it('unloading SUPER_ADMIN obtains explicit global project scope for network hydration', async () => {
     const view = runtime('Unloading', [], 'SUPER_ADMIN'); await view.run(); expect(view.repository.listAll).toHaveBeenCalledWith([], true);
-    expect(view.repository.listByProject.mock.calls.map(call => call[0])).toEqual(['P1', 'P2']); expect(view.cache).toHaveBeenLastCalledWith(view.trips);
+    expect(view.repository.listActiveByProject.mock.calls.map(call => call[0])).toEqual(['P1', 'P2']); expect(view.cache).toHaveBeenLastCalledWith(view.trips);
   });
   it.each(['Driver', 'Unloading'] as const)('%s ignores a refresh completed after authority changed', async kind => {
     const view = runtime(kind, ['P1']);
