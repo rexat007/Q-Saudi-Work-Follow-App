@@ -136,7 +136,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
   // 1. UNAUTHENTICATED: Dedicated Authentication Gateway
   if (status === 'UNAUTHENTICATED') {
     return (
-      <div className="min-h-screen bg-[#0f1115] text-[#f8fafc] flex flex-col justify-between p-4 sm:p-6 font-sans select-none" dir={direction}>
+      <div className="min-h-screen theme-fixed bg-[#0f1115] text-[#f8fafc] flex flex-col justify-between p-4 sm:p-6 font-sans select-none" dir={direction}>
         <header className="max-w-4xl mx-auto w-full flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#10b981]/10 border border-[#10b981]/30 flex items-center justify-center">
@@ -154,7 +154,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
         </header>
 
         <main className="max-w-md mx-auto w-full my-auto py-8">
-          <div className="bg-[#15181e] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+          <div className="theme-fixed bg-[#15181e] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
             <div className="text-center space-y-3">
               <div className="w-16 h-16 bg-[#10b981]/10 text-[#10b981] flex items-center justify-center rounded-2xl border border-[#10b981]/20 mx-auto">
                 <ShieldCheck className="w-8 h-8" />
@@ -192,7 +192,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
             <button
               onClick={handleSignIn}
               disabled={isSigningIn}
-              className="w-full flex items-center justify-center gap-3 px-5 py-3 rounded-xl bg-[#10b981] hover:bg-[#10b981]/90 active:scale-[0.98] text-[#0f1115] font-bold text-sm transition-all shadow-lg shadow-[#10b981]/20 min-h-[44px] cursor-pointer"
+              className="w-full flex items-center justify-center gap-3 px-5 py-3 rounded-xl theme-fixed bg-[#10b981] hover:bg-[#10b981]/90 active:scale-[0.98] text-[#0f1115] font-bold text-sm transition-all shadow-lg shadow-[#10b981]/20 min-h-[44px] cursor-pointer"
             >
               {isSigningIn ? (
                 <RefreshCw className="w-5 h-5 animate-spin" />
@@ -216,7 +216,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
   // 2. NO_PROFILE: Account Request Experience
   if (status === 'NO_PROFILE') {
     return (
-      <div className="min-h-screen bg-[#0f1115] text-[#f8fafc] flex flex-col justify-between p-4 sm:p-6 font-sans" dir={direction}>
+      <div className="min-h-screen theme-fixed bg-[#0f1115] text-[#f8fafc] flex flex-col justify-between p-4 sm:p-6 font-sans" dir={direction}>
         <header className="max-w-4xl mx-auto w-full flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#10b981]/10 border border-[#10b981]/30 flex items-center justify-center">
@@ -241,7 +241,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
         </header>
 
         <main className="max-w-lg mx-auto w-full my-auto py-6">
-          <div className="bg-[#15181e] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5">
+          <div className="theme-fixed bg-[#15181e] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5">
             <div className="text-center space-y-2">
               <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#10b981]/10 text-[#10b981] border border-[#10b981]/20">
                 {t('auth.gate.new_user_badge')}
@@ -289,7 +289,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
                     type="button"
                     onClick={handleBootstrap}
                     disabled={isBootstrapping}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#10b981] hover:bg-[#10b981]/90 active:scale-[0.98] text-[#0f1115] font-black text-xs transition-all shadow-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl theme-fixed bg-[#10b981] hover:bg-[#10b981]/90 active:scale-[0.98] text-[#0f1115] font-black text-xs transition-all shadow-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isBootstrapping ? (
                       <RefreshCw className="w-4 h-4 animate-spin" />
@@ -382,7 +382,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#10b981] hover:bg-[#10b981]/90 active:scale-[0.98] text-[#0f1115] font-bold transition-all shadow-lg shadow-[#10b981]/15 min-h-[44px] cursor-pointer"
+                  className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl theme-fixed bg-[#10b981] hover:bg-[#10b981]/90 active:scale-[0.98] text-[#0f1115] font-bold transition-all shadow-lg shadow-[#10b981]/15 min-h-[44px] cursor-pointer"
                 >
                   {isSubmitting ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />
@@ -444,7 +444,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
   const { userProfile } = useAuth();
 
   return (
-    <div className="min-h-screen bg-[#0f1115] text-[#f8fafc] flex flex-col justify-between p-4 sm:p-6 font-sans" dir={direction}>
+    <div className="min-h-screen theme-fixed bg-[#0f1115] text-[#f8fafc] flex flex-col justify-between p-4 sm:p-6 font-sans" dir={direction}>
       <header className="max-w-4xl mx-auto w-full flex items-center justify-between border-b border-white/10 pb-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#10b981]/10 border border-[#10b981]/30 flex items-center justify-center">
@@ -470,7 +470,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
       </header>
 
       <main className="max-w-xl mx-auto w-full my-auto py-8">
-        <div className="bg-[#15181e] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+        <div className="theme-fixed bg-[#15181e] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
           <div className="flex flex-col items-center text-center space-y-3">
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
               {details.icon}
@@ -486,7 +486,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
             </p>
           </div>
 
-          <div className="bg-[#0f1115] border border-white/5 rounded-xl p-4 space-y-2 text-xs font-mono">
+          <div className="theme-fixed bg-[#0f1115] border border-white/5 rounded-xl p-4 space-y-2 text-xs font-mono">
             <div className="flex justify-between items-center text-white/60">
               <span>{t('auth.labels.email_label')}</span>
               <strong className="text-[#10b981]">{userEmail || t('shared.labels.unspecified')}</strong>
@@ -523,7 +523,7 @@ export const AccountStatusGate: React.FC<AccountStatusGateProps> = ({
             {onRefresh && (
               <button
                 onClick={onRefresh}
-                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#10b981] hover:bg-[#10b981]/90 active:scale-[0.98] text-[#0f1115] font-bold text-xs transition-all shadow-lg shadow-[#10b981]/20 min-h-[44px] cursor-pointer"
+                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl theme-fixed bg-[#10b981] hover:bg-[#10b981]/90 active:scale-[0.98] text-[#0f1115] font-bold text-xs transition-all shadow-lg shadow-[#10b981]/20 min-h-[44px] cursor-pointer"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>{t('auth.actions.check_status')}</span>

@@ -869,6 +869,8 @@ export const arTranslations: TranslationDictionary = {
   "shared.units.ton": "طن",
   "shared.units.sar": "ر.س",
   "navigation.language": "اللغة",
+  "navigation.theme_dark": "الوضع الداكن",
+  "navigation.theme_light": "الوضع الفاتح",
   "navigation.language.ar": "العربية",
   "navigation.language.en": "English",
   "navigation.language.ur": "اردو",

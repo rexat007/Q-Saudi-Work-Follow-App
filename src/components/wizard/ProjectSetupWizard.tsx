@@ -4062,7 +4062,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                 placeholder={t('projects.batch4.search_projects')}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="bg-stone-950 border border-stone-800 px-4 py-2 rounded-xl text-xs text-white focus:outline-hidden focus:border-amber-500"
+                className="theme-fixed bg-stone-950 border border-stone-800 px-4 py-2 rounded-xl text-xs text-white focus:outline-hidden focus:border-amber-500"
               />
               {canPresentProjectAction(authContext,'',['SUPER_ADMIN'])&&<button
                 onClick={() => setIsCreatingNew(true)}
@@ -4078,7 +4078,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
           {isCreatingNew && (
             <div className="fixed inset-0 bg-stone-950/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
               <form onSubmit={handleCreateProject} className="bg-stone-900 border border-stone-800 rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl">
-                <div className="p-5 border-b border-stone-800 bg-stone-950 flex items-center justify-between">
+                <div className="p-5 border-b border-stone-800 theme-fixed bg-stone-950 flex items-center justify-between">
                   <h3 className="text-sm font-black text-white">{t('projects.batch4.create_project_stage_one')}</h3>
                   <button type="button" onClick={() => setIsCreatingNew(false)} className="p-1 text-stone-400 hover:text-white rounded-lg">
                     <X className="w-5 h-5" />
@@ -4098,14 +4098,14 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                       <label className="block text-stone-400 font-bold">{t('projects.batch4.project_full_arabic_name')}</label>
                       <input 
                         type="text" required value={newProjNameAr} onChange={(e) => setNewProjNameAr(e.target.value)}
-                        className="w-full bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2.5 focus:border-amber-500 focus:outline-hidden"
+                        className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2.5 focus:border-amber-500 focus:outline-hidden"
                       />
                     </div>
                     <div className="space-y-1">
                       <label className="block text-stone-400 font-bold">{t('projects.batch4.beneficiary_company')}</label>
                       <input 
                         type="text" required value={newProjClient} onChange={(e) => setNewProjClient(e.target.value)}
-                        className="w-full bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2.5 focus:border-amber-500 focus:outline-hidden"
+                        className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2.5 focus:border-amber-500 focus:outline-hidden"
                       />
                     </div>
                   </div>
@@ -4115,14 +4115,14 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                       <label className="block text-stone-400 font-bold">{t('projects.batch4.field_location')}</label>
                       <input 
                         type="text" required value={newProjLocation} onChange={(e) => setNewProjLocation(e.target.value)}
-                        className="w-full bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2.5 focus:border-amber-500 focus:outline-hidden"
+                        className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2.5 focus:border-amber-500 focus:outline-hidden"
                       />
                     </div>
                     <div className="space-y-1">
                       <label className="block text-stone-400 font-bold">{t('projects.batch4.operational_start_date')}</label>
                       <input 
                         type="date" required value={newProjStartDate} onChange={(e) => setNewProjStartDate(e.target.value)}
-                        className="w-full bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2.5 focus:border-amber-500 focus:outline-hidden font-mono"
+                        className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2.5 focus:border-amber-500 focus:outline-hidden font-mono"
                       />
                     </div>
                   </div>
@@ -4132,7 +4132,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                       <label className="block text-stone-400 font-bold">{t('projects.batch4.project_zatca_number')}</label>
                       <input 
                         type="text" maxLength={15} value={newProjZatca} onChange={(e) => setNewProjZatca(e.target.value.replace(/\D/g, ''))}
-                        className="w-full bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2.5 focus:border-amber-500 focus:outline-hidden font-mono font-bold"
+                        className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2.5 focus:border-amber-500 focus:outline-hidden font-mono font-bold"
                         placeholder={t('projects.batch4.fifteen_tax_digits')}
                       />
                     </div>
@@ -4140,7 +4140,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                       <label className="block text-stone-400 font-bold">{t('projects.batch4.vat_percent')}</label>
                       <input 
                         type="number" min={0} max={100} value={newProjVatRate} onChange={(e) => setNewProjVatRate(Number(e.target.value))}
-                        className="w-full bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2.5 focus:border-amber-500 focus:outline-hidden font-mono"
+                        className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2.5 focus:border-amber-500 focus:outline-hidden font-mono"
                       />
                     </div>
                   </div>
@@ -4149,7 +4149,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                     <label className="block text-stone-400 font-bold">{t('projects.batch4.scope_and_details')}</label>
                     <textarea 
                       value={newProjDesc} onChange={(e) => setNewProjDesc(e.target.value)}
-                      className="w-full h-24 bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-hidden"
+                      className="w-full h-24 theme-fixed bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-hidden"
                     />
                   </div>
 
@@ -4158,7 +4158,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                   </div>
                 </div>
 
-                <div className="p-5 border-t border-stone-800 bg-stone-950 flex justify-end gap-3">
+                <div className="p-5 border-t border-stone-800 theme-fixed bg-stone-950 flex justify-end gap-3">
                   <button type="button" onClick={() => setIsCreatingNew(false)} className="px-4 py-2 bg-stone-800 hover:bg-stone-700 text-stone-300 font-bold rounded-xl text-xs transition-colors">
                     {t('shared.actions.cancel')}
                   </button>
@@ -4173,7 +4173,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
 
           {/* Setup Projects List Grid */}
           {setupProjects.length === 0 ? (
-            <div className="bg-stone-950 border border-stone-800 rounded-3xl p-16 text-center max-w-xl mx-auto space-y-6">
+            <div className="theme-fixed bg-stone-950 border border-stone-800 rounded-3xl p-16 text-center max-w-xl mx-auto space-y-6">
               <div className="w-16 h-16 bg-stone-900 border border-stone-800 text-stone-500 rounded-full flex items-center justify-center mx-auto">
                 <LayoutDashboard className="w-8 h-8" />
               </div>
@@ -4192,7 +4192,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                       <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold border ${
                         p.status === 'ACTIVE' ? 'bg-emerald-950 text-emerald-400 border-emerald-800' :
                         p.status === 'READY_FOR_REVIEW' ? 'bg-amber-950 text-amber-400 border-amber-800' :
-                        'bg-stone-950 text-stone-500 border-stone-800'
+                        'theme-fixed bg-stone-950 text-stone-500 border-stone-800'
                       }`}>
                         {t(PROJECT_STATUS_KEYS[p.status] || 'setup.status.MISSING')}
                       </span>
@@ -4342,7 +4342,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
               </div>
 
               {isCoreSetupLocked && (
-                <span className="px-2.5 py-1 bg-stone-950 border border-stone-800 text-[10px] text-stone-500 rounded-xl font-bold flex items-center gap-1.5">
+                <span className="px-2.5 py-1 theme-fixed bg-stone-950 border border-stone-800 text-[10px] text-stone-500 rounded-xl font-bold flex items-center gap-1.5">
                   <Lock className="w-3.5 h-3.5" />
                   <span>{t('projects.batch4.editing_locked')}</span>
                 </span>
@@ -4376,7 +4376,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
               <div className="space-y-6 text-xs text-stone-300">
                 <OperationalConfigurationForm key={project.projectId} project={project} onSaved={updated=>{if(projectContext.isCurrent(renderedContext,editingProjectId))setCurrentProjectOverride(updated,renderedContext,'FOUNDATION');}} canEdit={isOperationallyMutable && ['PROJECT_ADMIN','SUPER_ADMIN'].includes(authContext.role)}/>
                 {/* Project details card */}
-                <div className="bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
+                <div className="theme-fixed bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
                   <div className="flex justify-between items-center border-b border-stone-800 pb-2">
                     <h3 className="font-black text-white text-[13px]">{t('projects.batch4.project_details')}</h3>
                     {!isCoreSetupLocked && (
@@ -4510,7 +4510,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                 {isOperationallyMutable && ['SUPER_ADMIN','PROJECT_ADMIN'].includes(authContext.role) && <WorkspaceEnsurePanel key={`${project.projectId}:${renderedContext.generation}`} projectId={project.projectId} actorId={authContext.userId} t={t} onReady={()=>{void clientWorkspaceService.getGoogleWorkspaceStatus(project.projectId).then(value=>{if(projectContext.isCurrent(renderedContext,editingProjectId))setGoogleContinuity(value);});}} />}
                 {['SUPER_ADMIN','PROJECT_ADMIN'].includes(authContext.role) && <details><summary>{t('gws.one.diagnostics')}</summary>
                   {/* Google Workspace Setup card */}
-                <div className="bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
+                <div className="theme-fixed bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
                   <div className="flex justify-between items-center border-b border-stone-800 pb-2">
                     <h3 className="font-black text-white text-[13px]">{t('projects.batch4.workspace_sync_status')}</h3>
                     <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold ${
@@ -4580,7 +4580,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
               <div className="space-y-6 text-xs text-stone-300">
                 {isOperationallyMutable&&<GlobalRegistryEnrollment key={`${project.projectId}:MATERIAL:${renderedContext.generation}`} projectId={project.projectId} kind="MATERIAL" isCurrent={()=>projectContext.isCurrent(renderedContext,project.projectId)} onChanged={async()=>{const snapshot=await projectCanonicalRefreshService.refresh(project.projectId);if(projectContext.isCurrent(renderedContext,project.projectId))applyCanonicalSnapshot(project.projectId,snapshot,renderedContext.generation);}}/>}
                 {/* Materials list management card */}
-                <div className="bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
+                <div className="theme-fixed bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
                   <div className="flex justify-between items-center border-b border-stone-800 pb-2">
                     <h3 className="font-black text-white text-[13px]">{t('projects.batch4.layer_materials')}</h3>
                     {isOperationallyMutable && (
@@ -4707,7 +4707,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
               <div className="space-y-6 text-xs text-stone-300">
                 {isOperationallyMutable&&<GlobalRegistryEnrollment key={`${project.projectId}:CARRIER:${renderedContext.generation}`} projectId={project.projectId} kind="CARRIER" isCurrent={()=>projectContext.isCurrent(renderedContext,project.projectId)} onChanged={async()=>{const snapshot=await projectCanonicalRefreshService.refresh(project.projectId);if(projectContext.isCurrent(renderedContext,project.projectId))applyCanonicalSnapshot(project.projectId,snapshot,renderedContext.generation);}}/>}
                 {/* Carriers checklist */}
-                <div className="bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
+                <div className="theme-fixed bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
                   <div className="flex justify-between items-center border-b border-stone-800 pb-2">
                     <h3 className="font-black text-white text-[13px]">{t('projects.batch4.project_approved_carriers')}</h3>
                     {isOperationallyMutable && (
@@ -4836,7 +4836,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                   isCurrent={() => projectContext.isCurrent(renderedContext, project.projectId)}
                   apply={snapshot => applyCanonicalSnapshot(project.projectId, snapshot, renderedContext.generation)} />
                 {/* Unified Import Pipeline Roster section */}
-                <div className="bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
+                <div className="theme-fixed bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
                   <div className="flex flex-col sm:flex-row justify-between sm:items-center border-b border-stone-800 pb-2 gap-3">
                     <div className="space-y-0.5">
                       <h3 className="font-black text-white text-[13px]">{t('projects.batch4.unified_roster')}</h3>
@@ -4884,25 +4884,25 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                         <div className="space-y-1">
                           <label className="text-stone-400 font-bold">{t('projects.batch4.driver_two_part_name')}</label>
                           <input type="text" required value={rostDriverName} onChange={(e) => setRostDriverName(e.target.value)}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden"
+                            className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden"
                           />
                         </div>
                         <div className="space-y-1">
                           <label className="text-stone-400 font-bold">{t('projects.batch4.mobile_saudi_prefix')}</label>
                           <input type="text" required value={rostPhone} onChange={(e) => setRostPhone(e.target.value)}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-mono"
+                            className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-mono"
                           />
                         </div>
                         <div className="space-y-1">
                           <label className="text-stone-400 font-bold">{t('projects.batch4.truck_plate')}</label>
                           <input type="text" required value={rostPlate} onChange={(e) => setRostPlate(e.target.value)}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-mono"
+                            className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-mono"
                           />
                         </div>
                         <div className="space-y-1">
                           <label className="text-stone-400 font-bold">{t('entityResolution.labels.residency_identifier')}</label>
                           <input type="text" value={rostResidency} onChange={(e) => setRostResidency(e.target.value)}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-mono"
+                            className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-mono"
                           />
                         </div>
                       </div>
@@ -4911,7 +4911,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                         <div className="space-y-1">
                           <label className="text-stone-400 font-bold">{t('projects.batch4.assigned_carrier')}</label>
                           <select required value={rostCarrier} onChange={(e) => setRostCarrier(e.target.value)}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-bold"
+                            className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-bold"
                           >
                             <option value="">{t('projects.batch4.choose_carrier')}</option>
                             {carriers.filter(c => (c as any).isActive).map(c => <option key={c.carrierId} value={c.carrierId}>{c.name}</option>)}
@@ -4920,7 +4920,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                         <div className="space-y-1">
                           <label className="text-stone-400 font-bold">{t('projects.batch4.usual_material')}</label>
                           <select required value={rostMaterial} onChange={(e) => setRostMaterial(e.target.value)}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-bold"
+                            className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-bold"
                           >
                             <option value="">{t('projects.batch4.choose_material')}</option>
                             {materials.filter(m => (m as any).isActive).map(m => <option key={m.materialId} value={m.materialId}>{(m as any).name}</option>)}
@@ -4965,7 +4965,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                   </div>
                 )}
 
-                <div className="bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
+                <div className="theme-fixed bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
                   <div className="flex justify-between items-center border-b border-stone-800 pb-2">
                     <div>
                       <h3 className="font-black text-white text-[13px]">{t('projects.batch4.pricing_agreements')}</h3>
@@ -4989,7 +4989,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                         <div className="space-y-1">
                           <label className="text-stone-400 font-bold">{t('analytics.column.concerned_carrier')}</label>
                           <select disabled={!!(editingPricingRule?.hasHistoricalTrips || editingPricingRule?.supersededByRuleId)} required value={priceCarrierId} onChange={(e) => setPriceCarrierId(e.target.value)}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-bold"
+                            className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-bold"
                           >
                             <option value="" disabled>{t('projects.batch4.choose_carrier')}</option>
                             {carriers.map(c => <option key={c.carrierId} value={c.carrierId}>{c.name}</option>)}
@@ -4998,7 +4998,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                         <div className="space-y-1">
                           <label className="text-stone-400 font-bold">{t('projects.batch4.target_material')}</label>
                           <select disabled={!!(editingPricingRule?.hasHistoricalTrips || editingPricingRule?.supersededByRuleId)} required value={priceMaterialId} onChange={(e) => setPriceMaterialId(e.target.value)}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-bold"
+                            className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-bold"
                           >
                             <option value="ALL_MATERIALS">{t('projects.batch4.all_authorized_materials')}</option>
                             {materials.map(m => <option key={m.materialId} value={m.materialId}>{m.nameAr}</option>)}
@@ -5007,7 +5007,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                         <div className="space-y-1">
                           <label className="text-stone-400 font-bold">{t('analytics.column.pricing_model')}</label>
                           <select disabled={!!editingPricingRule?.supersededByRuleId} required value={priceModel} onChange={(e) => setPriceModel(e.target.value as any)}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-bold"
+                            className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-bold"
                           >
                             <option value="PER_TRIP">{t('operations.per_trip_per_trip')}</option>
                             <option value="PER_TON">{t('operations.per_ton_per_ton')}</option>
@@ -5019,19 +5019,19 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                         <div className="space-y-1">
                           <label className="text-stone-400 font-bold">{t('projects.batch4.base_rate_sar')}</label>
                           <input disabled={!!editingPricingRule?.supersededByRuleId} type="number" min={0} step={0.01} required value={priceRate} onChange={(e) => setPriceRate(Number(e.target.value))}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-mono font-bold"
+                            className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-mono font-bold"
                           />
                         </div>
                         <div className="space-y-1">
                           <label className="text-stone-400 font-bold">{t('projects.batch4.effective_from')}</label>
                           <input disabled={!!editingPricingRule?.supersededByRuleId} type="date" required value={priceFrom} onChange={(e) => setPriceFrom(e.target.value)}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-mono"
+                            className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-mono"
                           />
                         </div>
                         <div className="space-y-1">
                           <label className="text-stone-400 font-bold">{t('projects.batch4.expires_optional')}</label>
                           <input disabled={!!editingPricingRule?.supersededByRuleId} type="date" value={priceTo} onChange={(e) => setPriceTo(e.target.value)}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-mono"
+                            className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-mono"
                           />
                         </div>
                       </div>
@@ -5039,13 +5039,13 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                       <div className="space-y-1">
                         <label className="text-stone-400 font-bold">{t('projects.batch4.contract_notes')}</label>
                         <input type="text" value={priceNotes} onChange={(e) => setPriceNotes(e.target.value)}
-                          className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden"
+                          className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden"
                         />
                       </div>
 
                       <p className="text-xs text-stone-400">{t(editingPricingRule?.supersededByRuleId ? 'pricing.predecessor_hint':editingPricingRule?.hasHistoricalTrips ? 'pricing.replace_hint':'pricing.edit_hint')}</p>
                       <label className="text-stone-400 text-xs">{t('pricing.lifecycle')}
-                        <select aria-label={t('pricing.lifecycle')} value={priceStatus} onChange={e=>setPriceStatus(e.target.value as 'ACTIVE'|'INACTIVE')} className="ms-2 bg-stone-950 p-1">
+                        <select aria-label={t('pricing.lifecycle')} value={priceStatus} onChange={e=>setPriceStatus(e.target.value as 'ACTIVE'|'INACTIVE')} className="ms-2 theme-fixed bg-stone-950 p-1">
                           <option value="ACTIVE">{t('pricing.active')}</option><option value="INACTIVE">{t('pricing.inactive')}</option>
                         </select>
                       </label>
@@ -5109,7 +5109,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
             {activeSetupLayer === 'REVIEW_ACTIVATION' && project && (
               <div className="space-y-6 text-xs text-stone-300">
                 {/* 1. Canonical Server Operational Readiness Authority */}
-                <div className="bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
+                <div className="theme-fixed bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
                   <div className="flex items-center justify-between border-b border-stone-800 pb-3">
                     <div className="flex items-center gap-2">
                       <ShieldCheck className="w-5 h-5 text-amber-500" />
@@ -5161,7 +5161,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                 </div>
 
                 {/* 3. Governance and Lifecycle Controller */}
-                <div className="bg-stone-950 border border-stone-850 p-6 rounded-2xl text-center space-y-6 max-w-xl mx-auto shadow-lg">
+                <div className="theme-fixed bg-stone-950 border border-stone-850 p-6 rounded-2xl text-center space-y-6 max-w-xl mx-auto shadow-lg">
                   <div className="space-y-2">
                     <span className="text-stone-500 font-mono font-bold block">{t('projects.batch4.project_governance_cycle')}</span>
                     <div className="flex justify-center gap-2 items-center text-xs font-black">
@@ -5443,7 +5443,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                   </div>
 
                   {isDiscoveringRoster && (
-                    <div className="p-4 bg-stone-950 border border-stone-800 rounded-xl text-center space-y-2">
+                    <div className="p-4 theme-fixed bg-stone-950 border border-stone-800 rounded-xl text-center space-y-2">
                       <RefreshCw className="w-6 h-6 text-amber-500 animate-spin mx-auto" />
                       <p className="text-stone-300 text-xs font-semibold">{t('projects.batch4.discovering_columns')}</p>
                     </div>
@@ -5462,7 +5462,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
               {rosterImportStage === 'MAPPING_APPROVAL' && rosterDiscoveryResult && (
                 <div className="space-y-6">
                   {/* Sheet selection & Header row selector */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-stone-950 p-4 rounded-xl border border-stone-800 text-xs">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 theme-fixed bg-stone-950 p-4 rounded-xl border border-stone-800 text-xs">
                     {rosterDiscoveryResult.availableSheets && rosterDiscoveryResult.availableSheets.length > 1 && (
                       <div className="space-y-1">
                         <label className="text-stone-400 font-bold block">{t('entityResolution.labels.worksheet')}</label>
@@ -5493,7 +5493,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                   </div>
 
                   {/* Column mapping table */}
-                  <div className="bg-stone-950 border border-stone-800 rounded-xl overflow-hidden">
+                  <div className="theme-fixed bg-stone-950 border border-stone-800 rounded-xl overflow-hidden">
                     <div className="p-3 border-b border-stone-800 flex justify-between items-center">
                       <span className="font-bold text-stone-300 text-xs">{t('projects.batch4.map_canonical_columns')}</span>
                       <span className="text-[10px] text-stone-500 font-mono">

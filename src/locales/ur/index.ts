@@ -869,6 +869,8 @@ export const urTranslations: TranslationDictionary = {
   "shared.units.ton": "ٹن",
   "shared.units.sar": "سعودی ریال",
   "navigation.language": "زبان",
+  "navigation.theme_dark": "ڈارک موڈ",
+  "navigation.theme_light": "لائٹ موڈ",
   "navigation.language.ar": "عربی",
   "navigation.language.en": "انگریزی",
   "navigation.language.ur": "اردو",

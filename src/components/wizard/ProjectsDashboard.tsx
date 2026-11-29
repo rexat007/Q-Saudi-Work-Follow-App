@@ -201,7 +201,7 @@ export const ProjectsDashboard: React.FC<ProjectsDashboardProps> = ({
 
       {/* Main List Grid */}
       {projects.length === 0 ? (
-        <div className="border border-stone-800 bg-stone-950 rounded-2xl p-12 text-center max-w-xl mx-auto space-y-6 shadow-xl">
+        <div className="border border-stone-800 theme-fixed bg-stone-950 rounded-2xl p-12 text-center max-w-xl mx-auto space-y-6 shadow-xl">
           <div className="w-16 h-16 bg-stone-900 border border-stone-800 text-stone-500 rounded-full flex items-center justify-center mx-auto">
             <Building2 className="w-8 h-8" />
           </div>
@@ -241,7 +241,7 @@ export const ProjectsDashboard: React.FC<ProjectsDashboardProps> = ({
                       ? 'bg-emerald-950/80 text-emerald-400 border-emerald-800/60'
                       : p.status === 'SUSPENDED'
                       ? 'bg-amber-950/80 text-amber-400 border-amber-800/60'
-                      : 'bg-stone-950 text-stone-500 border-stone-800'
+                      : 'theme-fixed bg-stone-950 text-stone-500 border-stone-800'
                   }`}>
                     {p.status}
                   </span>
@@ -368,7 +368,7 @@ export const ProjectsDashboard: React.FC<ProjectsDashboardProps> = ({
       {viewingProject && (
         <div className="fixed inset-0 bg-stone-950/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
           <div className="bg-stone-900 border border-stone-800 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl" dir={isRTL ? 'rtl' : 'ltr'}>
-            <div className="p-5 border-b border-stone-800 flex items-center justify-between bg-stone-950">
+            <div className="p-5 border-b border-stone-800 flex items-center justify-between theme-fixed bg-stone-950">
               <div className="space-y-1">
                 <span className="px-2 py-0.5 rounded-md text-[9px] font-mono font-bold bg-amber-500/20 text-amber-300 uppercase tracking-widest">
                   {viewingProject.projectCode || viewingProject.projectId}
@@ -386,7 +386,7 @@ export const ProjectsDashboard: React.FC<ProjectsDashboardProps> = ({
 
             <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto text-xs text-stone-300">
               {/* Info grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-stone-950 p-4 rounded-xl border border-stone-800/80">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 theme-fixed bg-stone-950 p-4 rounded-xl border border-stone-800/80">
                 <div>
                   <span className="block text-[10px] text-stone-500 font-bold uppercase">{isRTL ? 'العميل المستفيد' : 'Client'}</span>
                   <span className="text-sm font-bold text-white">{viewingProject.clientName}</span>
@@ -404,7 +404,7 @@ export const ProjectsDashboard: React.FC<ProjectsDashboardProps> = ({
               {/* Description */}
               <div className="space-y-1">
                 <span className="block text-[10px] text-stone-500 font-bold uppercase">{isRTL ? 'وصف المشروع ونطاق العمل' : 'Scope Description'}</span>
-                <p className="bg-stone-950 p-3 rounded-lg border border-stone-850 leading-relaxed text-stone-300 font-medium">
+                <p className="theme-fixed bg-stone-950 p-3 rounded-lg border border-stone-850 leading-relaxed text-stone-300 font-medium">
                   {viewingProject.description || (isRTL ? 'لا يوجد وصف مضاف لمجال العمل.' : 'No description provided.')}
                 </p>
               </div>
@@ -412,7 +412,7 @@ export const ProjectsDashboard: React.FC<ProjectsDashboardProps> = ({
               {/* Financial Config */}
               <div className="space-y-2">
                 <span className="block text-[10px] text-stone-500 font-bold uppercase">{isRTL ? 'التكوين المالي والضريبي للمشروع' : 'Financial & Tax settings'}</span>
-                <div className="grid grid-cols-2 gap-4 bg-stone-950 p-4 rounded-xl border border-stone-800/80">
+                <div className="grid grid-cols-2 gap-4 theme-fixed bg-stone-950 p-4 rounded-xl border border-stone-800/80">
                   <div>
                     <span className="block text-[10px] text-stone-500 font-bold">{isRTL ? 'نسبة الضريبة (VAT %)' : 'VAT Rate'}</span>
                     <span className="text-xs font-mono font-bold text-stone-200">{viewingProject.settings?.vatRatePercent ?? 15}%</span>
@@ -427,7 +427,7 @@ export const ProjectsDashboard: React.FC<ProjectsDashboardProps> = ({
               {/* Workspace Setup */}
               <div className="space-y-2">
                 <span className="block text-[10px] text-stone-500 font-bold uppercase">{isRTL ? 'تهيئة ملفات Google Workspace' : 'Workspace Sync Folder'}</span>
-                <div className="bg-stone-950 p-4 rounded-xl border border-stone-800/80 flex items-center justify-between">
+                <div className="theme-fixed bg-stone-950 p-4 rounded-xl border border-stone-800/80 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <FolderSync className="w-8 h-8 text-amber-500 shrink-0" />
                     <div className="space-y-0.5">
@@ -448,7 +448,7 @@ export const ProjectsDashboard: React.FC<ProjectsDashboardProps> = ({
               </div>
             </div>
 
-            <div className="p-5 border-t border-stone-800 flex items-center justify-end bg-stone-950">
+            <div className="p-5 border-t border-stone-800 flex items-center justify-end theme-fixed bg-stone-950">
               <button 
                 type="button"
                 onClick={() => setViewingProject(null)}
@@ -469,7 +469,7 @@ export const ProjectsDashboard: React.FC<ProjectsDashboardProps> = ({
             className="bg-stone-900 border border-stone-800 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl"
             dir={isRTL ? 'rtl' : 'ltr'}
           >
-            <div className="p-5 border-b border-stone-800 flex items-center justify-between bg-stone-950">
+            <div className="p-5 border-b border-stone-800 flex items-center justify-between theme-fixed bg-stone-950">
               <h3 className="text-sm font-black text-white flex items-center gap-2">
                 <Sliders className="w-4 h-4 text-amber-500" />
                 <span>{isRTL ? `تحديث بيانات: ${editingProject.nameAr}` : 'Edit Project Specifications'}</span>
@@ -499,7 +499,7 @@ export const ProjectsDashboard: React.FC<ProjectsDashboardProps> = ({
                   required
                   value={editNameAr}
                   onChange={(e) => setEditNameAr(e.target.value)}
-                  className="w-full bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-hidden"
+                  className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-hidden"
                 />
               </div>
 
@@ -511,14 +511,14 @@ export const ProjectsDashboard: React.FC<ProjectsDashboardProps> = ({
                   required
                   value={editClientName}
                   onChange={(e) => setEditClientName(e.target.value)}
-                  className="w-full bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-hidden"
+                  className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-hidden"
                 />
               </div>
 
               {/* Status */}
               <div className="space-y-1">
                 <label className="block text-stone-400 font-bold">{isRTL ? 'حالة المشروع' : 'Project Status'}</label>
-                <div className="w-full bg-stone-950 border border-stone-800 text-amber-400 rounded-xl px-3 py-2 font-mono font-bold flex items-center justify-between">
+                <div className="w-full theme-fixed bg-stone-950 border border-stone-800 text-amber-400 rounded-xl px-3 py-2 font-mono font-bold flex items-center justify-between">
                   <span>{editingProject.status}</span>
                   <span className="text-[10px] text-stone-500 font-normal">{isRTL ? '(تُدار عبر مسار الحوكمة والتنشيط)' : '(Governed by Lifecycle/Activation)'}</span>
                 </div>
@@ -533,7 +533,7 @@ export const ProjectsDashboard: React.FC<ProjectsDashboardProps> = ({
                   maxLength={15}
                   value={editZatcaTax}
                   onChange={(e) => setEditZatcaTax(e.target.value.replace(/\D/g, ''))}
-                  className="w-full bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-hidden font-mono font-bold"
+                  className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-hidden font-mono font-bold"
                 />
               </div>
 
@@ -547,7 +547,7 @@ export const ProjectsDashboard: React.FC<ProjectsDashboardProps> = ({
                   max={100}
                   value={editVatRate}
                   onChange={(e) => setEditVatRate(Number(e.target.value))}
-                  className="w-full bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-hidden font-mono font-bold"
+                  className="w-full theme-fixed bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-hidden font-mono font-bold"
                 />
               </div>
 
@@ -557,12 +557,12 @@ export const ProjectsDashboard: React.FC<ProjectsDashboardProps> = ({
                 <textarea
                   value={editDescription}
                   onChange={(e) => setEditDescription(e.target.value)}
-                  className="w-full h-24 bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-hidden"
+                  className="w-full h-24 theme-fixed bg-stone-950 border border-stone-800 text-white rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-hidden"
                 />
               </div>
             </div>
 
-            <div className="p-5 border-t border-stone-800 flex items-center justify-end gap-3 bg-stone-950">
+            <div className="p-5 border-t border-stone-800 flex items-center justify-end gap-3 theme-fixed bg-stone-950">
               <button 
                 type="button"
                 onClick={() => setEditingProject(null)}

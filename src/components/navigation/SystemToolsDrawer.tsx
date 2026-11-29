@@ -92,8 +92,8 @@ export const SystemToolsDrawer: React.FC<SystemToolsDrawerProps> = ({
         }}
         className={`w-full min-h-[52px] text-right flex items-center gap-3 p-3 rounded-lg transition-all border ${
           isSelected
-            ? 'bg-[#10b981] text-[#0f1115] border-[#10b981] shadow-md font-bold'
-            : 'bg-[#1a1d23] hover:bg-white/10 text-[#f8fafc] border-white/10 hover:border-[#10b981]/50'
+            ? 'theme-fixed bg-[#10b981] text-[#0f1115] border-[#10b981] shadow-md font-bold'
+            : 'theme-fixed bg-[#1a1d23] hover:bg-white/10 text-[#f8fafc] border-white/10 hover:border-[#10b981]/50'
         } focus:outline-none focus:ring-2 focus:ring-[#10b981] active:scale-[0.98]`}
       >
         <div className={`w-9 h-9 shrink-0 flex items-center justify-center rounded-lg border ${
@@ -135,9 +135,9 @@ export const SystemToolsDrawer: React.FC<SystemToolsDrawerProps> = ({
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* Drawer Panel */}
-      <div className="relative w-full max-w-md sm:max-w-lg bg-[#0f1115] text-[#f8fafc] h-full shadow-2xl flex flex-col border-s border-white/10 z-10 font-mono">
+      <div className="relative w-full max-w-md sm:max-w-lg theme-fixed bg-[#0f1115] text-[#f8fafc] h-full shadow-2xl flex flex-col border-s border-white/10 z-10 font-mono">
         {/* Header */}
-        <div className="p-5 border-b-2 border-[#10b981] bg-[#14171c] text-[#f8fafc] flex items-center justify-between">
+        <div className="p-5 border-b-2 border-[#10b981] theme-fixed bg-[#14171c] text-[#f8fafc] flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-[#10b981]/15 border border-[#10b981]/40 flex items-center justify-center text-[#10b981] rounded-lg">
               <Sparkles className="w-5 h-5" />
@@ -159,7 +159,7 @@ export const SystemToolsDrawer: React.FC<SystemToolsDrawerProps> = ({
         </div>
 
         {/* Search Input */}
-        <div className="p-4 border-b border-white/10 bg-[#15181e]">
+        <div className="p-4 border-b border-white/10 theme-fixed bg-[#15181e]">
           <div className="relative">
             <Search className={`w-4 h-4 text-white/50 absolute top-3 ${isRtl ? 'right-3' : 'left-3'}`} />
             <input
@@ -167,7 +167,7 @@ export const SystemToolsDrawer: React.FC<SystemToolsDrawerProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t('navigation.system_tools.search_placeholder')}
-              className={`w-full text-xs bg-[#0f1115] border border-white/15 text-[#f8fafc] placeholder:text-white/40 rounded-lg py-2.5 px-3 focus:outline-none focus:border-[#10b981] ${isRtl ? 'pr-9' : 'pl-9'}`}
+              className={`w-full text-xs theme-fixed bg-[#0f1115] border border-white/15 text-[#f8fafc] placeholder:text-white/40 rounded-lg py-2.5 px-3 focus:outline-none focus:border-[#10b981] ${isRtl ? 'pr-9' : 'pl-9'}`}
             />
           </div>
         </div>
@@ -245,7 +245,7 @@ export const SystemToolsDrawer: React.FC<SystemToolsDrawerProps> = ({
         </div>
 
         {/* Footer info */}
-        <div className="p-4 border-t border-white/10 bg-[#14171c] flex items-center justify-between text-[11px] font-mono text-white/50">
+        <div className="p-4 border-t border-white/10 theme-fixed bg-[#14171c] flex items-center justify-between text-[11px] font-mono text-white/50">
           <div className="flex items-center gap-1.5">
             <Lock className="w-3.5 h-3.5 text-[#10b981]" />
             <span>{t('navigation.system_tools.role_label')}: <strong className="text-[#f8fafc]">{currentRole}</strong></span>

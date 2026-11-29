@@ -334,7 +334,7 @@ export const CarrierEditorModal: React.FC<CarrierEditorModalProps> = ({
     >
       <div className="bg-stone-900 border border-stone-800 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl flex flex-col max-h-[90dvh]">
         {/* Modal Header */}
-        <div className="p-4 sm:p-5 border-b border-stone-800 bg-stone-950 flex justify-between items-center shrink-0">
+        <div className="p-4 sm:p-5 border-b border-stone-800 theme-fixed bg-stone-950 flex justify-between items-center shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="p-2 bg-amber-500/10 rounded-xl border border-amber-500/20 text-amber-500">
               <Truck className="w-5 h-5" />
@@ -389,7 +389,7 @@ export const CarrierEditorModal: React.FC<CarrierEditorModalProps> = ({
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t('entityResolution.labels.carrier_name_example')}
                 disabled={isSubmitting || refreshFailed}
-                className={`w-full bg-stone-950 border ${
+                className={`w-full theme-fixed bg-stone-950 border ${
                   fieldErrors.name
                     ? 'border-rose-500 focus:border-rose-500'
                     : 'border-stone-800 focus:border-amber-500'
@@ -418,7 +418,7 @@ export const CarrierEditorModal: React.FC<CarrierEditorModalProps> = ({
                 onChange={(e) => setCommercialRegistrationNo(e.target.value)}
                 placeholder={t('entityResolution.labels.registration_example')}
                 disabled={isSubmitting || refreshFailed || isEditMode}
-                className={`w-full bg-stone-950 border font-mono ${
+                className={`w-full theme-fixed bg-stone-950 border font-mono ${
                   fieldErrors.commercialRegistrationNo
                     ? 'border-rose-500 focus:border-rose-500'
                     : 'border-stone-800 focus:border-amber-500'
@@ -445,7 +445,7 @@ export const CarrierEditorModal: React.FC<CarrierEditorModalProps> = ({
                   onChange={(e) => setTransportLicenseNo(e.target.value)}
                   placeholder={t('entityResolution.labels.license_number')}
                   disabled={isSubmitting || refreshFailed}
-                  className="w-full bg-stone-950 border border-stone-800 focus:border-amber-500 text-white px-3 py-2 rounded-xl focus:outline-hidden transition-colors font-mono text-xs disabled:opacity-60"
+                  className="w-full theme-fixed bg-stone-950 border border-stone-800 focus:border-amber-500 text-white px-3 py-2 rounded-xl focus:outline-hidden transition-colors font-mono text-xs disabled:opacity-60"
                 />
               </div>
 
@@ -457,7 +457,7 @@ export const CarrierEditorModal: React.FC<CarrierEditorModalProps> = ({
                   onChange={(e) => setContactPersonName(e.target.value)}
                   placeholder={t('entityResolution.labels.contact_person_name')}
                   disabled={isSubmitting || refreshFailed}
-                  className="w-full bg-stone-950 border border-stone-800 focus:border-amber-500 text-white px-3 py-2 rounded-xl focus:outline-hidden transition-colors text-xs disabled:opacity-60"
+                  className="w-full theme-fixed bg-stone-950 border border-stone-800 focus:border-amber-500 text-white px-3 py-2 rounded-xl focus:outline-hidden transition-colors text-xs disabled:opacity-60"
                 />
               </div>
 
@@ -469,7 +469,7 @@ export const CarrierEditorModal: React.FC<CarrierEditorModalProps> = ({
                   onChange={(e) => setContactPhone(e.target.value)}
                   placeholder={t('entityResolution.labels.phone_example')}
                   disabled={isSubmitting || refreshFailed}
-                  className={`w-full bg-stone-950 border font-mono ${
+                  className={`w-full theme-fixed bg-stone-950 border font-mono ${
                     fieldErrors.contactPhone
                       ? 'border-rose-500 focus:border-rose-500'
                       : 'border-stone-800 focus:border-amber-500'
@@ -488,7 +488,7 @@ export const CarrierEditorModal: React.FC<CarrierEditorModalProps> = ({
                   onChange={(e) => setContactEmail(e.target.value)}
                   placeholder="name@company.com"
                   disabled={isSubmitting || refreshFailed}
-                  className={`w-full bg-stone-950 border ${
+                  className={`w-full theme-fixed bg-stone-950 border ${
                     fieldErrors.contactEmail
                       ? 'border-rose-500 focus:border-rose-500'
                       : 'border-stone-800 focus:border-amber-500'

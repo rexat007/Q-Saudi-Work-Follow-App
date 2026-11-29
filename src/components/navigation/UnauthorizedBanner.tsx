@@ -23,7 +23,7 @@ export const UnauthorizedBanner: React.FC<UnauthorizedBannerProps> = ({
   const displayName = userProfile?.fullName || user?.displayName || t('auth.fallback.system_admin');
 
   return (
-    <div className="max-w-3xl mx-auto my-12 bg-[#1a1d23] rounded border border-rose-500/40 p-6 sm:p-8 shadow-2xl text-start font-mono" dir={direction}>
+    <div className="max-w-3xl mx-auto my-12 theme-fixed bg-[#1a1d23] rounded border border-rose-500/40 p-6 sm:p-8 shadow-2xl text-start font-mono" dir={direction}>
       <div className="flex items-start gap-4">
         <div className="w-12 h-12 rounded bg-rose-950/60 border border-rose-500/50 text-rose-400 flex items-center justify-center shrink-0">
           <ShieldAlert className="w-6 h-6" />
@@ -48,7 +48,7 @@ export const UnauthorizedBanner: React.FC<UnauthorizedBannerProps> = ({
             {t('unauthorized.description_suffix', { tab: requestedTab })}
           </p>
 
-          <div className="bg-[#0f1115] border border-white/10 rounded p-4 mb-6 space-y-2 text-xs">
+          <div className="theme-fixed bg-[#0f1115] border border-white/10 rounded p-4 mb-6 space-y-2 text-xs">
             <div className="flex items-center justify-between text-white/60">
               <span>{t('unauthorized.active_user')}:</span>
               <strong className="text-[#f8fafc]">{displayName}</strong>
@@ -61,7 +61,7 @@ export const UnauthorizedBanner: React.FC<UnauthorizedBannerProps> = ({
             </div>
             <div className="flex items-center justify-between text-white/60">
               <span>{t('unauthorized.authorized_projects_scope')}:</span>
-              <span className="font-mono text-[11px] bg-[#000000] text-[#10b981] border border-[#10b981]/30 px-2 py-0.5 rounded font-bold">
+              <span className="font-mono text-[11px] theme-fixed bg-[#000000] text-[#10b981] border border-[#10b981]/30 px-2 py-0.5 rounded font-bold">
                 {roleProfile.assignedProjectIds.join(', ')}
               </span>
             </div>
@@ -70,7 +70,7 @@ export const UnauthorizedBanner: React.FC<UnauthorizedBannerProps> = ({
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={onRedirectToDefault}
-              className="px-5 py-2.5 rounded bg-[#10b981] hover:bg-[#059669] text-[#0f1115] text-xs font-mono font-black shadow transition-all flex items-center gap-2 uppercase tracking-wider"
+              className="px-5 py-2.5 rounded theme-fixed bg-[#10b981] hover:bg-[#059669] text-[#0f1115] text-xs font-mono font-black shadow transition-all flex items-center gap-2 uppercase tracking-wider"
             >
               <span>{t('unauthorized.return_to_default')}</span>
               {isRtl ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}

@@ -105,7 +105,7 @@ export const RosterMaterialResolutionLayer: React.FC<RosterMaterialResolutionLay
   const panelContent = (
     <div className={`bg-stone-900 border border-stone-800 rounded-2xl w-full overflow-hidden flex flex-col ${embeddedInWorkflowHost ? 'flex-1 min-h-0' : 'max-w-3xl shadow-2xl max-h-[85vh]'}`}>
       {/* Header */}
-      <div className="p-5 border-b border-stone-800 bg-stone-950 flex justify-between items-center shrink-0">
+      <div className="p-5 border-b border-stone-800 theme-fixed bg-stone-950 flex justify-between items-center shrink-0">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500">
             <Layers className="w-4 h-4" />
@@ -127,7 +127,7 @@ export const RosterMaterialResolutionLayer: React.FC<RosterMaterialResolutionLay
         {/* Content Body */}
         <div className="p-5 space-y-4 overflow-y-auto flex-1 text-xs text-stone-300">
           {/* Summary Stats Banner */}
-          <div className="grid grid-cols-3 gap-3 bg-stone-950 p-3 rounded-xl border border-stone-850 text-center font-bold">
+          <div className="grid grid-cols-3 gap-3 theme-fixed bg-stone-950 p-3 rounded-xl border border-stone-850 text-center font-bold">
             <div>
               <span className="block text-stone-500 text-[10px]">{t('entityResolution.labels.source_material_groups')}</span>
               <span className="text-base font-mono text-white">{materialGroups.length}</span>
@@ -188,7 +188,7 @@ export const RosterMaterialResolutionLayer: React.FC<RosterMaterialResolutionLay
                 return (
                   <div
                     key={group.normalizedSourceKey}
-                    className="bg-stone-950 border border-stone-850 p-3.5 rounded-xl space-y-2.5 transition-all hover:border-stone-800"
+                    className="theme-fixed bg-stone-950 border border-stone-850 p-3.5 rounded-xl space-y-2.5 transition-all hover:border-stone-800"
                   >
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                       <div className="space-y-0.5">
@@ -312,7 +312,7 @@ export const RosterMaterialResolutionLayer: React.FC<RosterMaterialResolutionLay
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-stone-800 bg-stone-950 flex flex-wrap sm:flex-nowrap justify-between items-center gap-3 shrink-0">
+        <div className="p-4 border-t border-stone-800 theme-fixed bg-stone-950 flex flex-wrap sm:flex-nowrap justify-between items-center gap-3 shrink-0">
           <div className="text-[11px] text-stone-400 font-medium shrink-0">
             {isMaterialLayerComplete ? (
               <span className="text-emerald-400 font-bold flex items-center gap-1">
