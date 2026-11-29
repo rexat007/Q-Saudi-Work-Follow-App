@@ -25,6 +25,7 @@ vi.mock('../repositories/trip.repository', () => ({
   tripRepository: {
     subscribeByProject: f.subscribe,
     listCompleteByProject: vi.fn(async () => []),
+    listCompleteByProjectCached: vi.fn(async () => ({ trips: [], readAt: new Date().toISOString() })),
   },
 }));
 

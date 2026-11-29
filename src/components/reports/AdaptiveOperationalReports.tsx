@@ -25,7 +25,7 @@ function OperationalReportSurface({scope,projectId,configuration}:{scope:ReturnT
  useEffect(()=>{alive.current=true;return()=>{alive.current=false;refreshGeneration.current++;};},[]);
  useEffect(()=>{
   let active=true;const request=++generation.current;reading.current=true;setRead({phase:'LOADING',trips:[]});setPrintOpen(false);
-  void tripRepository.listCompleteByProject(projectId).then(trips=>{if(!active||request!==generation.current||!scope.isCurrent())return;reading.current=false;setRead({phase:'READY',trips,completedAt:new Date().toISOString()});})
+  void tripRepository.listCompleteByProjectCached(projectId,{force:revision>0}).then(({trips,readAt})=>{if(!active||request!==generation.current||!scope.isCurrent())return;reading.current=false;setRead({phase:'READY',trips,completedAt:readAt});})
    .catch(()=>{if(!active||request!==generation.current||!scope.isCurrent())return;reading.current=false;setRead({phase:'ERROR',trips:[]});});
   return()=>{active=false;generation.current++;};
  },[projectId,revision,scope.key]);
