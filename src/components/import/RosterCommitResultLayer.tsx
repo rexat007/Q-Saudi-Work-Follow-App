@@ -141,9 +141,6 @@ export const RosterCommitResultLayer: React.FC<RosterCommitResultLayerProps> = (
               <Clock className="w-3.5 h-3.5 text-stone-500" />
               <span>{t('entityResolution.labels.executed_at')} {commitResult.executedAt ? new Date(commitResult.executedAt).toLocaleString('ar-SA') : '—'}</span>
             </div>
-            <div>
-              <span>{t('entityResolution.labels.batch_identifier')} {importBatch.importBatchId}</span>
-            </div>
           </div>
 
           {/* Issues / Error Log */}

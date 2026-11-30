@@ -200,7 +200,7 @@ export const RosterCarrierResolutionLayer: React.FC<RosterCarrierResolutionLayer
                         {group.matchedName && (
                           <div className="text-emerald-400 text-[10px] flex items-center gap-1 font-mono font-bold">
                             <Check className="w-3 h-3" />
-                            <span>{t('entityResolution.labels.matched_to_prefix')} {group.matchedName} ({group.matchedId})</span>
+                            <span>{t('entityResolution.labels.matched_to_prefix')} {group.matchedName}</span>
                           </div>
                         )}
                       </div>
@@ -268,7 +268,7 @@ export const RosterCarrierResolutionLayer: React.FC<RosterCarrierResolutionLayer
                                 <option value="">{t('entityResolution.labels.select_other_carrier')}</option>
                                 {projectCarriers.map((pc) => (
                                   <option key={pc.carrierId} value={pc.carrierId}>
-                                    {pc.nameAr || pc.name} ({pc.carrierId})
+                                    {pc.nameAr || pc.name}
                                   </option>
                                 ))}
                               </select>

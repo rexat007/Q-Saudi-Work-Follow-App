@@ -48,6 +48,7 @@ import { ProjectAccessView } from './ProjectAccessView';
 import { presentBatch4Message } from '../../i18n/batch4Messages';
 import { batch4FieldLabel, batch4LayerLabel, batch4RosterStageLabel } from '../../i18n/batch4Presentation';
 import {formatDay} from '../../ui/format';
+import {IMPORT_STEPS, importStepIndex} from '../import/importSteps';
 import React, { useState, useEffect, useMemo, useCallback, useRef, useLayoutEffect } from 'react';
 import { ProjectSetupCard, projectFilterOf, type ProjectFilter } from './ProjectSetupCard';
 import { 
@@ -5242,14 +5243,14 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
       {isSmartImportOpen && project && (
         <ImportOverlay level="WORKFLOW" label={t('projects.batch4.smart_roster_import')} className="bg-stone-950/90 md:p-8" onDismiss={() => void requestRosterCancellation()}>
           <div className="bg-stone-900 border border-stone-800 rounded-3xl max-w-5xl w-full min-w-0 mx-auto my-auto shadow-2xl p-3 sm:p-6 space-y-4 flex flex-col max-h-[92dvh] overflow-hidden">
-            {/* Header & 7-Stage Orientation Stepper */}
+            {/* Header & 4-Step Orientation Stepper */}
             <div className="max-h-[45dvh] space-y-3 overflow-y-auto shrink-0 pe-1">
               <div className="flex justify-between items-center border-b border-stone-800 pb-3">
                 <div className="flex items-center gap-2">
                   <FileSpreadsheet className="w-5 h-5 text-amber-500" />
                   <div>
                     <h3 className="font-black text-white text-base">{t('projects.batch4.smart_roster_import')}</h3>
-                    <p className="text-[10px] text-stone-400 font-bold">{t('projects.labels.smart_import_workflow')}</p>
+                    <p className="text-xs text-stone-400">{t('projects.labels.smart_import_workflow')}</p>
                   </div>
                 </div>
                 <button
@@ -5359,32 +5360,30 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                   />
                 </label>
               ))}
-              <RosterJourneyStatus stage={rosterImportStage} discovering={isDiscoveringRoster||isImportingFile} processing={isProcessing} committing={isCommittingImport} recovering={rosterRecoveryVisible} awaiting={Boolean(pendingRosterCheckpoint.current||pendingRosterRestore.current)} blocked={Boolean(importError||smartImportCommitError||importSessionRecoveryError||rosterDiscoveryError)} receiptConfirmed={rosterExecution?.operation.state==='COMPLETED'||durableSessionRef.current?.lifecycleState==='COMMITTED'} sourceDetached={requiresRosterSourceReattach} sessionId={importSessionId}/>
               {/* C1 Layered Smart Import Stage Indicator Stepper (Orientation & Progress Indicator) */}
-              <div aria-label={t('ui3.import.steps')} className="grid grid-cols-2 gap-1 pb-2 border-b border-stone-800 sm:grid-cols-4 lg:grid-cols-7">
-                {ROSTER_STAGE_DEFINITIONS.map((def, idx) => {
-                  const isCurrent = rosterImportStage === def.stage;
+              <ol aria-label={t('ui3.import.steps')} className="grid grid-cols-4 gap-1.5 pb-3 border-b border-stone-800">
+                {IMPORT_STEPS.map((step, idx) => {
+                  const currentIdx = importStepIndex(rosterImportStage);
+                  const isCurrent = idx === currentIdx;
+                  const isDone = idx < currentIdx;
                   return (
-                    <div
-                      key={def.stage}
+                    <li
+                      key={step.key}
                       aria-current={isCurrent?'step':undefined}
-                      data-import-stage={def.stage}
-                      className={`flex min-w-0 items-center gap-2 px-2 py-1.5 rounded-xl text-xs leading-relaxed font-semibold transition-all ${
-                        isCurrent
-                          ? 'bg-amber-500/20 border border-amber-500/40 text-amber-300'
-                          : 'bg-stone-950/60 text-stone-500 border border-stone-850'
-                      }`}
+                      data-import-step={step.key}
+                      className="flex min-w-0 flex-col items-center gap-1 text-center"
                     >
-                      <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-mono ${
-                        isCurrent ? 'bg-amber-500 text-stone-950 font-black' : 'bg-stone-800 text-stone-400'
+                      <span className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-black ${
+                        isCurrent ? 'bg-amber-500 text-stone-950' : isDone ? 'bg-emerald-500/20 text-emerald-300' : 'bg-stone-800 text-stone-400'
                       }`}>
-                        {idx + 1}
+                        {isDone ? <CheckCircle2 className="h-4 w-4" /> : idx + 1}
                       </span>
-                      <span>{batch4RosterStageLabel(t, def.stage, def.labelAr)}</span>
-                    </div>
+                      <span className={`text-xs font-bold leading-tight ${isCurrent ? 'text-amber-300' : isDone ? 'text-emerald-300' : 'text-stone-500'}`}>{t(`import.step.${step.key}`)}</span>
+                    </li>
                   );
                 })}
-              </div>
+              </ol>
+              <RosterJourneyStatus stage={rosterImportStage} discovering={isDiscoveringRoster||isImportingFile} processing={isProcessing} committing={isCommittingImport} recovering={rosterRecoveryVisible} awaiting={Boolean(pendingRosterCheckpoint.current||pendingRosterRestore.current)} blocked={Boolean(importError||smartImportCommitError||importSessionRecoveryError||rosterDiscoveryError)} receiptConfirmed={rosterExecution?.operation.state==='COMPLETED'||durableSessionRef.current?.lifecycleState==='COMMITTED'} sourceDetached={requiresRosterSourceReattach} sessionId={importSessionId}/>
             </div>
 
                         <input

@@ -16,7 +16,7 @@ export function RosterSemanticReview({ intent, onAccept, onBack, busy = false, e
   const { t } = useI18n();
   const [approved, setApproved] = useState<string>();
   const identities=new Map(intent.entities.map(e=>[`${e.kind}:${e.key}`,e]));
-  const label = (kind: string, key: string) => identities.get(`${kind}:${key}`)?.label || key;
+  const label = (kind: string, key: string) => identities.get(`${kind}:${key}`)?.label || t('import.unknownEntity');
   const identityPage=useImportGroupPage(intent.entityConsequences), assignmentPage=useImportGroupPage(intent.assignmentIntents), allocationPage=useImportGroupPage(intent.allocationIntents);
   const rows = (values: number[]) => {
     const included=new Set(values);

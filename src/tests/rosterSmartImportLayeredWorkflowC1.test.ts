@@ -10,6 +10,7 @@ import {
   RosterSmartImportWorkflowService,
   RosterWorkflowContext,
 } from '../services/import/rosterSmartImportWorkflow.service';
+import { IMPORT_STEPS } from '../components/import/importSteps';
 
 describe('FOUNDATION C1 — LAYERED SMART IMPORT WORKFLOW FOUNDATION', () => {
   const wizardPath = path.resolve(__dirname, '../components/wizard/ProjectSetupWizard.tsx');
@@ -33,7 +34,7 @@ describe('FOUNDATION C1 — LAYERED SMART IMPORT WORKFLOW FOUNDATION', () => {
   });
 
   // 2. all seven stages remain displayed in orientation stepper
-  it('2. all seven stages remain displayed in orientation stepper', () => {
+  it('2. all seven stages map onto the four visible steps', () => {
     const labels = ROSTER_STAGE_DEFINITIONS.map((d) => d.labelAr);
     expect(labels).toContain('استكشاف المصدر');
     expect(labels).toContain('اعتماد ربط الأعمدة');
@@ -42,7 +43,11 @@ describe('FOUNDATION C1 — LAYERED SMART IMPORT WORKFLOW FOUNDATION', () => {
     expect(labels).toContain('مراجعة السائقين والشاحنات');
     expect(labels).toContain('المراجعة النهائية');
     expect(labels).toContain('التنفيذ والنتيجة');
-    expect(wizardContent).toContain('ROSTER_STAGE_DEFINITIONS.map(');
+    expect(wizardContent).toContain('IMPORT_STEPS.map(');
+    // Every internal stage belongs to exactly one of the four visible steps.
+    const grouped = IMPORT_STEPS.flatMap((step) => step.stages);
+    expect(IMPORT_STEPS).toHaveLength(4);
+    expect([...grouped].sort()).toEqual([...ROSTER_SMART_IMPORT_STAGES].sort());
   });
 
   // 3. initial stage is SOURCE_DISCOVERY
