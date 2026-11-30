@@ -1,4 +1,7 @@
 import { filterProjectScope } from '../../utils/projectScope';
+import { tripNames } from '../../ui/tripNames';
+import { statusLabel } from '../../ui/statusLabels';
+import { formatTime } from '../../ui/format';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { 
   ShieldAlert, 
@@ -44,7 +47,7 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
   selectedProjectId
 }) => {
   const { isOnline, isSimulatedOffline } = useOnlineStatus();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [activeTab, setActiveTab] = useState<'LIVE' | 'EXCEPTIONS' | 'IMPORTS' | 'UNRESOLVED'>('LIVE');
   const [importSource, setImportSource] = useState<'EXCEL_CSV' | 'GOOGLE_SHEETS'>('EXCEL_CSV');
 
@@ -150,11 +153,11 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
   const allowedRoles = ['SUPERVISOR', 'SITE_SUPERVISOR', 'PROJECT_ADMIN', 'SUPER_ADMIN'];
   if (!allowedRoles.includes(authContext.role)) {
     return (
-      <div className="bg-rose-50 border border-rose-200 p-6 rounded-2xl flex flex-col items-center justify-center text-center">
+      <div className="bg-rose-500/10 border border-rose-500/30 p-6 rounded-2xl flex flex-col items-center justify-center text-center">
         <ShieldAlert className="w-12 h-12 text-rose-500 mb-4" />
-        <h2 className="text-xl font-bold text-rose-900 mb-2">{t("driver.unauthorized_title")}</h2>
-        <p className="text-sm text-rose-600 mb-4">
-          {t("operations.this_interface_is_for_field_supervision_only_your_current")}{authContext.role}{t("operations.does_not_permit_access")}</p>
+        <h2 className="text-xl font-bold text-rose-300 mb-2">{t("driver.unauthorized_title")}</h2>
+        <p className="text-sm text-rose-400 mb-4">
+          {t("operations.this_interface_is_for_field_supervision_only_your_current")}{t(`navigation.roles.${String(authContext.role).toLowerCase()}`)}{t("operations.does_not_permit_access")}</p>
       </div>
     );
   }
@@ -175,41 +178,41 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Supervision Header & Tabs */}
-      <div className="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm">
+      <div className="bg-stone-900 rounded-2xl p-5 border border-stone-800 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center border border-indigo-100">
-              <ShieldAlert className="w-6 h-6 text-indigo-600" />
+            <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center border border-amber-500/30">
+              <ShieldAlert className="w-6 h-6 text-amber-400" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-stone-900">{t("field_supervision.title")}</h2>
-              <p className="text-xs text-stone-500">{t("field_supervision.subtitle")}</p>
+              <h2 className="text-lg font-bold text-stone-50">{t("field_supervision.title")}</h2>
+              <p className="text-xs text-stone-400">{t("field_supervision.subtitle")}</p>
             </div>
           </div>
           
-          <div className="flex items-center gap-2 bg-stone-100 p-1 rounded-xl">
+          <div className="flex items-center gap-2 bg-stone-800 p-1 rounded-xl">
             <button 
               onClick={() => setActiveTab('LIVE')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${activeTab === 'LIVE' ? 'bg-white shadow-sm text-indigo-700' : 'text-stone-600 hover:bg-stone-200'}`}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${activeTab === 'LIVE' ? 'bg-stone-900 shadow-sm text-amber-300' : 'text-stone-300 hover:bg-stone-700'}`}
             >
               <Activity className="w-4 h-4 inline-block mr-1.5 ml-1.5" />
               {t("field_supervision.tab_live")}</button>
             <button 
               onClick={() => setActiveTab('EXCEPTIONS')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${activeTab === 'EXCEPTIONS' ? 'bg-white shadow-sm text-rose-700' : 'text-stone-600 hover:bg-stone-200'}`}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${activeTab === 'EXCEPTIONS' ? 'bg-stone-900 shadow-sm text-rose-300' : 'text-stone-300 hover:bg-stone-700'}`}
             >
               <AlertOctagon className="w-4 h-4 inline-block mr-1.5 ml-1.5" />
               {t("field_supervision.tab_exceptions")}{exceptions.length > 0 && `(${exceptions.length})`}
             </button>
             <button 
               onClick={() => setActiveTab('UNRESOLVED')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${activeTab === 'UNRESOLVED' ? 'bg-white shadow-sm text-amber-700' : 'text-stone-600 hover:bg-stone-200'}`}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${activeTab === 'UNRESOLVED' ? 'bg-stone-900 shadow-sm text-amber-300' : 'text-stone-300 hover:bg-stone-700'}`}
             >
               <Users className="w-4 h-4 inline-block mr-1.5 ml-1.5" />
               {t("field_supervision.tab_unresolved")}</button>
             <button 
               onClick={() => setActiveTab('IMPORTS')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${activeTab === 'IMPORTS' ? 'bg-white shadow-sm text-emerald-700' : 'text-stone-600 hover:bg-stone-200'}`}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${activeTab === 'IMPORTS' ? 'bg-stone-900 shadow-sm text-emerald-300' : 'text-stone-300 hover:bg-stone-700'}`}
             >
               <FileSpreadsheet className="w-4 h-4 inline-block mr-1.5 ml-1.5" />
               {t("field_supervision.tab_imports")}</button>
@@ -218,7 +221,7 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
 
         {/* Offline indicator */}
         {(!isOnline || isSimulatedOffline) && (
-          <div className="bg-amber-50 text-amber-800 p-3 rounded-xl text-xs font-bold flex items-center justify-between border border-amber-200 mb-4">
+          <div className="bg-amber-500/10 text-amber-300 p-3 rounded-xl text-xs font-bold flex items-center justify-between border border-amber-500/30 mb-4">
             <div className="flex items-center gap-2">
               <RefreshCw className="w-4 h-4 animate-spin" />
               <span>{t("field_supervision.pending_offline_sync")}</span>
@@ -233,36 +236,36 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
         <div className="space-y-6">
           {/* Quick Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white p-4 rounded-xl border border-stone-200 shadow-sm">
-              <div className="text-xs text-stone-500 mb-1">{t("field_supervision.queue_loading")}</div>
-              <div className="text-2xl font-black text-stone-900">{loadingQueueCount}</div>
+            <div className="bg-stone-900 p-4 rounded-xl border border-stone-800 shadow-sm">
+              <div className="text-xs text-stone-400 mb-1">{t("field_supervision.queue_loading")}</div>
+              <div className="text-2xl font-black text-stone-50">{loadingQueueCount}</div>
             </div>
-            <div className="bg-white p-4 rounded-xl border border-stone-200 shadow-sm">
-              <div className="text-xs text-stone-500 mb-1">{t("field_supervision.queue_in_transit")}</div>
-              <div className="text-2xl font-black text-indigo-600">{inTransitCount}</div>
+            <div className="bg-stone-900 p-4 rounded-xl border border-stone-800 shadow-sm">
+              <div className="text-xs text-stone-400 mb-1">{t("field_supervision.queue_in_transit")}</div>
+              <div className="text-2xl font-black text-amber-400">{inTransitCount}</div>
             </div>
-            <div className="bg-white p-4 rounded-xl border border-stone-200 shadow-sm">
-              <div className="text-xs text-stone-500 mb-1">{t("field_supervision.queue_unloading")}</div>
-              <div className="text-2xl font-black text-amber-600">{unloadingQueueCount}</div>
+            <div className="bg-stone-900 p-4 rounded-xl border border-stone-800 shadow-sm">
+              <div className="text-xs text-stone-400 mb-1">{t("field_supervision.queue_unloading")}</div>
+              <div className="text-2xl font-black text-amber-400">{unloadingQueueCount}</div>
             </div>
-            <div className="bg-white p-4 rounded-xl border border-stone-200 shadow-sm">
-              <div className="text-xs text-stone-500 mb-1">{t("field_supervision.queue_completed_today")}</div>
-              <div className="text-2xl font-black text-emerald-600">{completedTodayCount}</div>
+            <div className="bg-stone-900 p-4 rounded-xl border border-stone-800 shadow-sm">
+              <div className="text-xs text-stone-400 mb-1">{t("field_supervision.queue_completed_today")}</div>
+              <div className="text-2xl font-black text-emerald-400">{completedTodayCount}</div>
             </div>
           </div>
 
           {/* Trip Monitoring */}
-          <div className="bg-white rounded-xl border border-stone-200 shadow-sm overflow-hidden">
-            <div className="p-4 border-b border-stone-200 bg-stone-50 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                <Navigation className="w-4 h-4 text-indigo-600" />
+          <div className="bg-stone-900 rounded-xl border border-stone-800 shadow-sm overflow-hidden">
+            <div className="p-4 border-b border-stone-800 bg-stone-950/60 flex items-center justify-between">
+              <h3 className="text-sm font-bold text-stone-50 flex items-center gap-2">
+                <Navigation className="w-4 h-4 text-amber-400" />
                 {t("field_supervision.trip_monitoring_title")}</h3>
-              <span className="text-xs text-stone-500 font-mono font-bold">
+              <span className="text-xs text-stone-400 font-mono font-bold">
                 {t("operations.total")}{trips.length} {t("dashboard.labels.trip")}</span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-right text-xs">
-                <thead className="bg-stone-50 text-stone-500 border-b border-stone-200">
+                <thead className="bg-stone-950/60 text-stone-400 border-b border-stone-800">
                   <tr>
                     <th className="p-3 font-bold">{t("field_supervision.col_trip_ticket")}</th>
                     <th className="p-3 font-bold">{t("field_supervision.col_carrier_truck")}</th>
@@ -273,42 +276,42 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
                     <th className="p-3 font-bold">{t("field_supervision.col_time")}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-100">
+                <tbody className="divide-y divide-stone-800">
                   {trips.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="p-8 text-center text-stone-400">
+                      <td colSpan={7} className="p-8 text-center text-stone-500">
                         <Navigation className="w-8 h-8 mx-auto mb-2 text-stone-300" />
-                        <p className="font-bold text-sm text-stone-600">{t("field_supervision.no_active_trips")}</p>
-                        <p className="text-xs text-stone-400 mt-1">{t("field_supervision.no_active_trips_desc")}</p>
+                        <p className="font-bold text-sm text-stone-300">{t("field_supervision.no_active_trips")}</p>
+                        <p className="text-xs text-stone-500 mt-1">{t("field_supervision.no_active_trips_desc")}</p>
                       </td>
                     </tr>
                   ) : (
                     trips.map(trip => (
-                      <tr key={trip.tripId} className="hover:bg-stone-50 transition-colors">
+                      <tr key={trip.tripId} className="hover:bg-stone-800 transition-colors">
                         <td className="p-3">
-                          <div className="font-bold text-stone-900 font-mono">{trip.tripSerial || trip.tripId}</div>
-                          <div className="text-[10px] text-stone-500 font-mono">{trip.ticketId || '-'}</div>
+                          <div className="font-bold text-stone-50 font-mono">{trip.tripSerial || trip.tripId}</div>
+                          <div className="text-[10px] text-stone-400 font-mono">{trip.ticketId || '-'}</div>
                         </td>
                         <td className="p-3">
-                          <div className="font-bold text-stone-900">{trip.carrierId}</div>
-                          <div className="text-[10px] text-stone-500 font-mono">{trip.truckId}</div>
+                          <div className="font-bold text-stone-50">{tripNames(trip).carrier}</div>
+                          <div className="text-[10px] text-stone-400 font-mono">{tripNames(trip).truck}</div>
                         </td>
-                        <td className="p-3 text-stone-700">{trip.materialId}</td>
+                        <td className="p-3 text-stone-200">{tripNames(trip).material}</td>
                         <td className="p-3 font-mono">{(trip.netWeight || trip.weights?.originNetKg || 0).toLocaleString()} {t("shared.units.kg")}</td>
                         <td className="p-3 font-mono">{trip.destNetWeight || trip.weights?.destinationNetKg ? t("operations.value_kg", { p0: (trip.destNetWeight || trip.weights?.destinationNetKg).toLocaleString() }) : '-'}</td>
                         <td className="p-3">
                           <span className={`px-2 py-1 rounded text-[10px] font-bold ${
-                            trip.status === 'COMPLETED' ? 'bg-emerald-100 text-emerald-800' :
-                            trip.status === 'IN_TRANSIT' || trip.status === 'LOADED' ? 'bg-blue-100 text-blue-800' :
-                            trip.status === 'EXCEPTION' ? 'bg-rose-100 text-rose-800' :
-                            'bg-stone-100 text-stone-800'
+                            trip.status === 'COMPLETED' ? 'bg-emerald-500/15 text-emerald-300' :
+                            trip.status === 'IN_TRANSIT' || trip.status === 'LOADED' ? 'bg-sky-500/15 text-sky-300' :
+                            trip.status === 'EXCEPTION' ? 'bg-rose-500/15 text-rose-300' :
+                            'bg-stone-800 text-stone-100'
                           }`}>
-                            {trip.status}
+                            {statusLabel('trip', trip.status, locale).text}
                           </span>
                         </td>
-                        <td className="p-3 flex items-center gap-1 text-stone-500 font-mono">
+                        <td className="p-3 flex items-center gap-1 text-stone-400 font-mono">
                           <Clock className="w-3 h-3" />
-                          {new Date(trip.createdAt).toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' })}
+                          {formatTime(trip.createdAt)}
                         </td>
                       </tr>
                     ))
@@ -323,43 +326,43 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
       {activeTab === 'EXCEPTIONS' && (
         <div className="space-y-4">
           {!exceptionReady?<p role="alert">{t(exceptionSnapshot.loading&&exceptionSnapshot.scope===exceptionScope?'shared.status.loading':'operations.exception.read_unavailable')}</p>:exceptions.length === 0 ? (
-            <div className="bg-white p-8 rounded-xl border border-stone-200 shadow-sm text-center">
+            <div className="bg-stone-900 p-8 rounded-xl border border-stone-800 shadow-sm text-center">
               <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto mb-2" />
-              <h3 className="font-bold text-stone-900 text-sm mb-1">{t("field_supervision.no_exceptions")}</h3>
-              <p className="text-xs text-stone-500">{t("field_supervision.no_exceptions_desc")}</p>
+              <h3 className="font-bold text-stone-50 text-sm mb-1">{t("field_supervision.no_exceptions")}</h3>
+              <p className="text-xs text-stone-400">{t("field_supervision.no_exceptions_desc")}</p>
             </div>
           ) : (
             exceptions.map(exc => (
-              <div key={JSON.stringify([exc.projectId,exc.tripId,exc.exceptionId])} className="bg-white p-5 rounded-xl border border-stone-200 shadow-sm flex flex-col md:flex-row gap-6">
+              <div key={JSON.stringify([exc.projectId,exc.tripId,exc.exceptionId])} className="bg-stone-900 p-5 rounded-xl border border-stone-800 shadow-sm flex flex-col md:flex-row gap-6">
                 <div className="flex-1">
                   <div className="flex items-start justify-between mb-2">
                     <div className="flex items-center gap-2">
                       <AlertTriangle className="w-5 h-5 text-rose-500" />
-                      <h3 className="font-bold text-stone-900">{exc.type} ({exc.exceptionId})</h3>
+                      <h3 className="font-bold text-stone-50">{statusLabel('exceptionType', exc.type, locale).text}</h3>
                     </div>
                     <span className={`text-[10px] font-bold px-2 py-1 rounded ${
-                      ['BLOCKING','CRITICAL','HIGH'].includes(exc.severity) ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'
+                      ['BLOCKING','CRITICAL','HIGH'].includes(exc.severity) ? 'bg-rose-500/15 text-rose-300' : 'bg-amber-500/15 text-amber-300'
                     }`}>
-                      {exc.severity}
+                      {statusLabel('severity', exc.severity, locale).text}
                     </span>
                   </div>
-                  <p className="text-xs text-stone-600 mb-4">{exc.description}</p>
+                  <p className="text-xs text-stone-300 mb-4">{exc.description}</p>
                   
                   {/* OPERATIONAL DECISION PANEL */}
-                  <div className="bg-stone-50 p-4 rounded-xl border border-stone-200">
-                    <h4 className="text-xs font-bold text-stone-900 mb-3">{t("field_supervision.decision_panel_title")}</h4>
+                  <div className="bg-stone-950/60 p-4 rounded-xl border border-stone-800">
+                    <h4 className="text-xs font-bold text-stone-50 mb-3">{t("field_supervision.decision_panel_title")}</h4>
                     <textarea aria-label={t('operations.exception.review_note')} value={decisionNotes[JSON.stringify([exc.tripId,exc.exceptionId])]||''} maxLength={2000} disabled={Boolean(decisionBusy)||authContext.role!=='PROJECT_ADMIN'} onChange={e=>setDecisionNotes(old=>({...old,[JSON.stringify([exc.tripId,exc.exceptionId])]:e.target.value}))}/>
                     <div className="flex gap-2">
                       <button 
                         disabled={Boolean(decisionBusy)||authContext.role!=='PROJECT_ADMIN'||!decisionNotes[JSON.stringify([exc.tripId,exc.exceptionId])]?.trim()}
                         onClick={() => void handleDecision(exc, 'RESOLVE')}
-                        className="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2 px-4 rounded-lg transition-colors"
+                        className="bg-amber-500 hover:bg-amber-400 text-white text-xs font-bold py-2 px-4 rounded-lg transition-colors"
                       >
                         {t("field_supervision.approve_exception_btn")}</button>
                       <button 
                         disabled={Boolean(decisionBusy)||authContext.role!=='PROJECT_ADMIN'||!decisionNotes[JSON.stringify([exc.tripId,exc.exceptionId])]?.trim()}
                         onClick={() => void handleDecision(exc, 'REJECT')}
-                        className="bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-bold py-2 px-4 rounded-lg transition-colors"
+                        className="bg-stone-900 border border-rose-500/30 text-rose-300 hover:bg-rose-500/10 text-xs font-bold py-2 px-4 rounded-lg transition-colors"
                       >
                         {t("field_supervision.reject_exception_btn")}</button>
                     </div>
@@ -373,10 +376,10 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
 
       {activeTab === 'UNRESOLVED' && (
         <div className="space-y-4">
-          <div className="bg-white p-8 rounded-xl border border-stone-200 shadow-sm text-center">
+          <div className="bg-stone-900 p-8 rounded-xl border border-stone-800 shadow-sm text-center">
             <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto mb-2" />
-            <h3 className="font-bold text-stone-900 text-sm mb-1">{t("field_supervision.no_unresolved")}</h3>
-            <p className="text-xs text-stone-500">{t("field_supervision.no_unresolved_desc")}</p>
+            <h3 className="font-bold text-stone-50 text-sm mb-1">{t("field_supervision.no_unresolved")}</h3>
+            <p className="text-xs text-stone-400">{t("field_supervision.no_unresolved_desc")}</p>
           </div>
         </div>
       )}
@@ -385,35 +388,35 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
         <div className="space-y-6">
           {!targetProjectId ? (
             /* Unresolved project UX - Fail Closed */
-            <div className="bg-amber-50 border border-amber-200 p-8 rounded-2xl flex flex-col items-center justify-center text-center space-y-3">
+            <div className="bg-amber-500/10 border border-amber-500/30 p-8 rounded-2xl flex flex-col items-center justify-center text-center space-y-3">
               <ShieldAlert className="w-10 h-10 text-amber-500" />
-              <h3 className="text-sm font-bold text-amber-900">{t("field_supervision.project_required_title")}</h3>
-              <p className="text-xs text-amber-600 max-w-md">
+              <h3 className="text-sm font-bold text-amber-300">{t("field_supervision.project_required_title")}</h3>
+              <p className="text-xs text-amber-400 max-w-md">
                 {t("field_supervision.project_required_desc")}</p>
             </div>
           ) : (
             <>
               {/* Smart Ingestion Source Header & Selection Control */}
-              <div className="bg-white rounded-2xl p-5 border border-stone-200 shadow-xs">
+              <div className="bg-stone-900 rounded-2xl p-5 border border-stone-800 shadow-xs">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
-                    <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                      <Scale className="w-5 h-5 text-emerald-600" />
+                    <h3 className="text-base font-bold text-stone-50 flex items-center gap-2">
+                      <Scale className="w-5 h-5 text-emerald-400" />
                       <span>{t("operations.smart_operational_import_center")}</span>
                     </h3>
-                    <p className="text-xs text-stone-500 mt-1">
+                    <p className="text-xs text-stone-400 mt-1">
                       {t("operations.import_and_analyze_weighbridge_tickets_match_entities_and_verify")}</p>
                   </div>
 
                   {/* Source Choice Selector Button Group */}
-                  <div className="flex items-center gap-2 bg-stone-100 p-1 rounded-xl self-start md:self-auto">
+                  <div className="flex items-center gap-2 bg-stone-800 p-1 rounded-xl self-start md:self-auto">
                     <button
                       type="button"
                       onClick={() => setImportSource('EXCEL_CSV')}
                       className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
                         importSource === 'EXCEL_CSV'
-                          ? 'bg-white shadow-xs text-indigo-700'
-                          : 'text-stone-600 hover:bg-stone-200'
+                          ? 'bg-stone-900 shadow-xs text-amber-300'
+                          : 'text-stone-300 hover:bg-stone-700'
                       }`}
                     >
                       <FileSpreadsheet className="w-4 h-4" />
@@ -424,8 +427,8 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
                       onClick={() => setImportSource('GOOGLE_SHEETS')}
                       className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
                         importSource === 'GOOGLE_SHEETS'
-                          ? 'bg-white shadow-xs text-emerald-700'
-                          : 'text-stone-600 hover:bg-stone-200'
+                          ? 'bg-stone-900 shadow-xs text-emerald-300'
+                          : 'text-stone-300 hover:bg-stone-700'
                       }`}
                     >
                       <RefreshCw className="w-4 h-4" />
@@ -435,21 +438,21 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
                 </div>
 
                 {/* Project Context Isolation Scope Metadata Ribbon */}
-                <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
+                <div className="mt-4 pt-3 border-t border-stone-800 flex items-center justify-between text-[11px] text-stone-400">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-stone-400">{t("operations.active_project_scope")}</span>
-                    <span className="bg-stone-50 px-2 py-0.5 rounded-md border border-stone-200 font-mono text-stone-700">
+                    <span className="font-bold text-stone-500">{t("operations.active_project_scope")}</span>
+                    <span className="bg-stone-950/60 px-2 py-0.5 rounded-md border border-stone-800 font-mono text-stone-200">
                       {targetProjectId}
                     </span>
                   </div>
-                  <div className="font-mono text-stone-400">
-                    {t("operations.role")}{authContext.role}
+                  <div className="font-mono text-stone-500">
+                    {t("operations.role")}{t(`navigation.roles.${String(authContext.role).toLowerCase()}`)}
                   </div>
                 </div>
               </div>
 
               {/* Conditional rendering of selected child import section */}
-              <div className="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden p-4">
+              <div className="bg-stone-900 rounded-2xl border border-stone-800 shadow-xs overflow-hidden p-4">
                 {importSource === 'EXCEL_CSV' ? (
                   <ExcelCsvImportSection key={`excel:${targetProjectId}:${authContext.userId}:${authContext.role}:${authContext.assignedProjectIds?.join(',')}`}
                     currentProjectId={targetProjectId}

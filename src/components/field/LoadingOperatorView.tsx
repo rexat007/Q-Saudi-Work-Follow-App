@@ -1,4 +1,5 @@
 import {ProjectOperationalReadiness} from '../wizard/ProjectOperationalReadiness';
+import { tripNames, shortId } from '../../ui/tripNames';
 import {isProjectOperationallyMutable} from '../../services/projectMutability.policy';
 import { pricingRuleRepository } from '../../repositories/pricingRule.repository';
 import { tripCommandErrorKey } from '../../i18n/tripCommandErrors';
@@ -581,15 +582,15 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
   // =========================================================================
   if (!isAuthorized) {
     return (
-      <div className="bg-white rounded-2xl border border-rose-200 p-8 text-center max-w-xl mx-auto my-12 shadow-sm" dir={isRTL ? 'rtl' : 'ltr'}>
-        <div className="w-16 h-16 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center mx-auto mb-4 border border-rose-200">
+      <div className="bg-stone-900 rounded-2xl border border-rose-500/30 p-8 text-center max-w-xl mx-auto my-12 shadow-sm" dir={isRTL ? 'rtl' : 'ltr'}>
+        <div className="w-16 h-16 rounded-2xl bg-rose-500/15 text-rose-300 flex items-center justify-center mx-auto mb-4 border border-rose-500/30">
           <ShieldAlert className="w-8 h-8" />
         </div>
-        <h2 className="text-lg font-bold text-stone-900 mb-2">{translate("field_operations.loading_unauthorized_title")}</h2>
-        <p className="text-xs text-stone-600 mb-6 leading-relaxed">
-          {translate("operations.your_current_role")}<span className="font-bold text-rose-700 font-mono">{authContext.role}</span>{translate("operations.is_not_authorized_to_manage_origin_scales_and_loading")}</p>
-        <div className="bg-stone-50 rounded-xl p-3 border border-stone-200 text-xs text-stone-500 font-mono">
-          {translate("operations.user")}{authContext.displayName} ({authContext.userId})
+        <h2 className="text-lg font-bold text-stone-50 mb-2">{translate("field_operations.loading_unauthorized_title")}</h2>
+        <p className="text-xs text-stone-300 mb-6 leading-relaxed">
+          {translate("operations.your_current_role")}<span className="font-bold text-rose-300">{translate(`navigation.roles.${String(authContext.role).toLowerCase()}`)}</span>{translate("operations.is_not_authorized_to_manage_origin_scales_and_loading")}</p>
+        <div className="bg-stone-950/60 rounded-xl p-3 border border-stone-800 text-xs text-stone-400 font-mono">
+          {translate("operations.user")}{authContext.displayName}
         </div>
       </div>
     );
@@ -614,26 +615,26 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
               </p>
             </div>
           </div>
-          <span className="bg-white text-emerald-800 text-xs font-black px-3 py-1.5 rounded-xl uppercase tracking-wider shrink-0">
+          <span className="bg-stone-900 text-emerald-300 text-xs font-black px-3 py-1.5 rounded-xl uppercase tracking-wider shrink-0">
             {createdTrip.status}
           </span>
         </div>
 
         {/* Printable Ticket Card */}
-        <div className="bg-white rounded-2xl border-2 border-stone-300 p-6 shadow-sm space-y-6 relative overflow-hidden font-sans">
+        <div className="bg-stone-900 rounded-2xl border-2 border-stone-700 p-6 shadow-sm space-y-6 relative overflow-hidden font-sans">
           {/* Watermark/Stamp */}
-          <div className="absolute top-6 left-6 border-2 border-emerald-600 text-emerald-800 px-3 py-1 rounded-lg text-xs font-black rotate-[-12deg] select-none opacity-85">
+          <div className="absolute top-6 left-6 border-2 border-emerald-600 text-emerald-300 px-3 py-1 rounded-lg text-xs font-black rotate-[-12deg] select-none opacity-85">
             {translate("field_operations.scale_verified_stamp")}</div>
 
-          <div className="border-b border-stone-200 pb-4">
+          <div className="border-b border-stone-800 pb-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Scale className="w-5 h-5 text-amber-600" />
-                <h3 className="font-bold text-stone-900 text-base">{translate("field_operations.ticket_title")}</h3>
+                <Scale className="w-5 h-5 text-amber-400" />
+                <h3 className="font-bold text-stone-50 text-base">{translate("field_operations.ticket_title")}</h3>
               </div>
-              <span className="text-xs text-stone-500 font-mono">{createdTrip.loadTime?.slice(0, 19).replace('T', ' ')}</span>
+              <span className="text-xs text-stone-400 font-mono">{createdTrip.loadTime?.slice(0, 19).replace('T', ' ')}</span>
             </div>
-            <p className="text-xs text-stone-500 mt-1">
+            <p className="text-xs text-stone-400 mt-1">
               {(() => {
                 const proj = projectsList.find(p => p.projectId === createdTrip.projectId);
                 return proj ? translate("field_operations.project_display", { name: proj.nameAr, nameAr: proj.nameAr, nameEn: proj.nameEn || proj.nameAr, id: proj.projectId }) : createdTrip.projectId;
@@ -642,50 +643,49 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
           </div>
 
           {/* Vehicle & Trip Info Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-stone-50 p-4 rounded-xl border border-stone-200/80 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-stone-950/60 p-4 rounded-xl border border-stone-800 text-xs">
             <div>
-              <span className="text-stone-400 block text-[11px]">{translate("field_operations.truck_number")}</span>
-              <span className="font-bold text-stone-900 font-mono text-sm">{createdTrip.truckId}</span>
+              <span className="text-stone-500 block text-[11px]">{translate("field_operations.truck_number")}</span>
+              <span className="font-bold text-stone-50 font-mono text-sm">{tripNames(createdTrip).truck}</span>
             </div>
             <div>
-              <span className="text-stone-400 block text-[11px]">{translate("field_operations.carrier")}</span>
-              <span className="font-bold text-stone-900">{context?.knownCarriers.find(c => c.carrierId === createdTrip.carrierId)?.name || createdTrip.carrierId}</span>
+              <span className="text-stone-500 block text-[11px]">{translate("field_operations.carrier")}</span>
+              <span className="font-bold text-stone-50">{context?.knownCarriers.find(c => c.carrierId === createdTrip.carrierId)?.name || createdTrip.carrierId}</span>
             </div>
             <div>
-              <span className="text-stone-400 block text-[11px]">{translate("field_operations.driver_label")}</span>
-              <span className="font-bold text-stone-900">{context?.knownDrivers.find(d => d.driverId === createdTrip.driverId)?.name || createdTrip.driverId}</span>
+              <span className="text-stone-500 block text-[11px]">{translate("field_operations.driver_label")}</span>
+              <span className="font-bold text-stone-50">{context?.knownDrivers.find(d => d.driverId === createdTrip.driverId)?.name || createdTrip.driverId}</span>
             </div>
             <div>
-              <span className="text-stone-400 block text-[11px]">{translate("field_operations.supplied_material")}</span>
-              <span className="font-bold text-stone-900">{context?.knownMaterials.find(m => m.materialId === createdTrip.materialId)?.name || createdTrip.materialId}</span>
+              <span className="text-stone-500 block text-[11px]">{translate("field_operations.supplied_material")}</span>
+              <span className="font-bold text-stone-50">{context?.knownMaterials.find(m => m.materialId === createdTrip.materialId)?.name || createdTrip.materialId}</span>
             </div>
           </div>
 
           {/* Weight Matrix Callout */}
-          <div className="bg-amber-50/50 border border-amber-200 rounded-xl p-4">
+          <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4">
             <div className="grid grid-cols-3 gap-3 text-center">
-              <div className="bg-white p-3 rounded-lg border border-stone-200">
-                <span className="text-[11px] text-stone-500 block">{translate("field_operations.gross_weight_ticket")}</span>
-                <span className="text-base sm:text-lg font-black text-stone-900 font-mono">{createdTrip.grossWeight.toLocaleString()}</span>
-                <span className="text-[10px] text-stone-400 block">{translate("shared.units.kg")}</span>
+              <div className="bg-stone-900 p-3 rounded-lg border border-stone-800">
+                <span className="text-[11px] text-stone-400 block">{translate("field_operations.gross_weight_ticket")}</span>
+                <span className="text-base sm:text-lg font-black text-stone-50 font-mono">{createdTrip.grossWeight.toLocaleString()}</span>
+                <span className="text-[10px] text-stone-500 block">{translate("shared.units.kg")}</span>
               </div>
-              <div className="bg-white p-3 rounded-lg border border-stone-200">
-                <span className="text-[11px] text-stone-500 block">{translate("field_operations.tare_weight_ticket")}</span>
-                <span className="text-base sm:text-lg font-black text-stone-900 font-mono">{createdTrip.tareWeight.toLocaleString()}</span>
-                <span className="text-[10px] text-stone-400 block">{translate("shared.units.kg")}</span>
+              <div className="bg-stone-900 p-3 rounded-lg border border-stone-800">
+                <span className="text-[11px] text-stone-400 block">{translate("field_operations.tare_weight_ticket")}</span>
+                <span className="text-base sm:text-lg font-black text-stone-50 font-mono">{createdTrip.tareWeight.toLocaleString()}</span>
+                <span className="text-[10px] text-stone-500 block">{translate("shared.units.kg")}</span>
               </div>
-              <div className="bg-emerald-50 p-3 rounded-lg border border-emerald-300">
-                <span className="text-[11px] text-emerald-800 font-bold block">{translate("field_operations.net_payload")}</span>
-                <span className="text-base sm:text-xl font-black text-emerald-950 font-mono">{createdTrip.netWeight.toLocaleString()}</span>
-                <span className="text-[10px] text-emerald-700 font-bold block">{translate("shared.units.kg")} ({(createdTrip.netWeight / 1000).toFixed(3)} {translate("shared.units.ton")})</span>
+              <div className="bg-emerald-500/10 p-3 rounded-lg border border-emerald-500/40">
+                <span className="text-[11px] text-emerald-300 font-bold block">{translate("field_operations.net_payload")}</span>
+                <span className="text-base sm:text-xl font-black text-emerald-300 font-mono">{createdTrip.netWeight.toLocaleString()}</span>
+                <span className="text-[10px] text-emerald-300 font-bold block">{translate("shared.units.kg")} ({(createdTrip.netWeight / 1000).toFixed(3)} {translate("shared.units.ton")})</span>
               </div>
             </div>
           </div>
 
           {/* Pricing Snapshot Notice */}
-          <div className="text-xs bg-stone-100/70 p-3 rounded-xl flex items-center justify-between text-stone-600 font-mono">
-            <span>{translate("field_operations.pricing_rule_label")} {createdTrip.pricingRuleId}</span>
-            <span className="font-bold text-stone-800">
+          <div className="text-xs bg-stone-800/70 p-3 rounded-xl flex items-center justify-between text-stone-300 font-mono">
+            <span className="font-bold text-stone-100">
               {translate("field_operations.settlement_label")} {createdTrip.settlementAmount.toFixed(2)} {createdTrip.currency} ({createdTrip.pricingType === 'PER_TON' ? translate("field_operations.pricing_per_ton") : translate("field_operations.pricing_per_trip")})
             </span>
           </div>
@@ -694,7 +694,7 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
           <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
             <button
               onClick={handleResetForNextTruck}
-              className="w-full sm:flex-1 py-3.5 px-4 bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2"
+              className="w-full sm:flex-1 py-3.5 px-4 bg-amber-500 hover:bg-amber-400 active:bg-amber-400 text-stone-950 rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2"
             >
               <RotateCcw className="w-4 h-4" />
               <span>{translate("field_operations.next_truck")}</span>
@@ -704,14 +704,14 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
                 setTicketCopyNotification(translate("field_operations.ticket_copied"));
                 setTimeout(() => setTicketCopyNotification(null), 3000);
               }}
-              className="w-full sm:w-auto py-3.5 px-5 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 border border-stone-300"
+              className="w-full sm:w-auto py-3.5 px-5 bg-stone-800 hover:bg-stone-700 text-stone-100 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 border border-stone-700"
             >
               <Printer className="w-4 h-4" />
               <span>{translate("field_operations.print_ticket")}</span>
             </button>
           </div>
           {ticketCopyNotification && (
-            <p className="text-center text-xs text-emerald-700 font-medium">{ticketCopyNotification}</p>
+            <p className="text-center text-xs text-emerald-300 font-medium">{ticketCopyNotification}</p>
           )}
         </div>
       </div>
@@ -725,19 +725,19 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
     <div className={`max-w-6xl mx-auto space-y-6 ${isRTL ? 'text-right' : 'text-left'} pb-12`} dir={isRTL ? 'rtl' : 'ltr'}>
       <ProjectOperationalReadiness projectId={projectId} status={projectsList.find(p=>p.projectId===projectId)?.status} scopeKey={JSON.stringify([authContext.userId,authContext.role,authContext.assignedProjectIds])}/>
       {/* Top Station Status Banner */}
-      <div className="bg-white rounded-2xl border border-stone-200/80 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-stone-900 rounded-2xl border border-stone-800 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-800 border border-amber-500/20 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-300 border border-amber-500/20 flex items-center justify-center shrink-0">
             <Scale className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-base sm:text-lg font-black text-stone-900">{translate("field_operations.loading_station_title")}</h1>
-              <span className="bg-amber-100 text-amber-900 text-xs px-2.5 py-0.5 rounded-full font-bold">
+              <h1 className="text-base sm:text-lg font-black text-stone-50">{translate("field_operations.loading_station_title")}</h1>
+              <span className="bg-amber-500/15 text-amber-300 text-xs px-2.5 py-0.5 rounded-full font-bold">
                 {translate("field_operations.loading_operator")}
               </span>
             </div>
-            <p className="text-xs text-stone-500 mt-0.5">
+            <p className="text-xs text-stone-400 mt-0.5">
               {translate("field_operations.loading_station_desc")}
             </p>
           </div>
@@ -746,12 +746,12 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
         {/* Offline / Online Status Indicator */}
         <div className="flex items-center gap-2 self-start sm:self-auto">
           {isOnline ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
               <Wifi className="w-3.5 h-3.5" />
               <span>{translate("field_operations.connected_status")}</span>
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40">
               <WifiOff className="w-3.5 h-3.5" />
               <span>{translate("field_operations.offline_status")}</span>
             </span>
@@ -766,25 +766,25 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
         {/* SECTION 1: IDENTIFY (المشروع، الناقل، الشاحنة، السائق، المادة) */}
         {/* ========================================================================= */}
         <div className="lg:col-span-6 space-y-5">
-          <div className="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+          <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs space-y-4">
+            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center">1</span>
-                <h2 className="font-bold text-stone-900 text-sm">{translate("field_operations.identify")}</h2>
+                <span className="w-6 h-6 rounded-full bg-amber-500 text-stone-950 text-xs font-bold flex items-center justify-center">1</span>
+                <h2 className="font-bold text-stone-50 text-sm">{translate("field_operations.identify")}</h2>
               </div>
-              <span className="text-[11px] text-stone-400">{translate("field_operations.quick_selection")}</span>
+              <span className="text-[11px] text-stone-500">{translate("field_operations.quick_selection")}</span>
             </div>
 
             {/* 1.1 Project Selector */}
             <div>
-              <label className="block text-xs font-bold text-stone-700 mb-1.5 flex items-center gap-1.5">
-                <Building2 className="w-3.5 h-3.5 text-amber-700" />
+              <label className="block text-xs font-bold text-stone-200 mb-1.5 flex items-center gap-1.5">
+                <Building2 className="w-3.5 h-3.5 text-amber-300" />
                 <span>{translate("field_operations.project_selector_label")}</span>
               </label>
               <select
                 value={projectId}
                 onChange={(e) => setProjectId(e.target.value)}
-                className="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone-800 focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                className="w-full bg-stone-950/60 border border-stone-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone-100 focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
               >
                 {availableProjects.map(p => (
                   <option key={p.id} value={p.id}>{p.name}</option>
@@ -794,12 +794,12 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
 
             {/* 1.2 Carrier Quick Selector */}
             <div>
-              <label className="block text-xs font-bold text-stone-700 mb-1.5 flex items-center gap-1.5">
-                <Truck className="w-3.5 h-3.5 text-amber-700" />
+              <label className="block text-xs font-bold text-stone-200 mb-1.5 flex items-center gap-1.5">
+                <Truck className="w-3.5 h-3.5 text-amber-300" />
                 <span>{translate("field_operations.authorized_carrier")}</span>
               </label>
               {availableCarriers.length === 0 ? (
-                <div className="p-3 bg-stone-50 border border-dashed border-stone-200 rounded-xl text-xs text-stone-400 text-center">
+                <div className="p-3 bg-stone-950/60 border border-dashed border-stone-800 rounded-xl text-xs text-stone-500 text-center">
                   {readinessStatus === 'PENDING' ? translate("field_operations.loading_carriers") : translate("field_operations.no_carriers")}
                 </div>
               ) : (
@@ -811,12 +811,11 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
                       onClick={() => setCarrierId(c.carrierId)}
                       className={`p-2.5 rounded-xl border text-right transition-all flex flex-col min-h-[48px] justify-center ${
                         carrierId === c.carrierId
-                          ? 'bg-amber-50/80 border-amber-600 ring-2 ring-amber-500/20 text-amber-950 font-bold'
-                          : 'bg-white border-stone-200 text-stone-700 hover:bg-stone-50'
+                          ? 'bg-amber-500/10 border-amber-600 ring-2 ring-amber-500/20 text-amber-300 font-bold'
+                          : 'bg-stone-900 border-stone-800 text-stone-200 hover:bg-stone-800'
                       }`}
                     >
-                      <span className="text-xs truncate">{c.name || c.carrierId}</span>
-                      <span className="text-[10px] text-stone-400 font-mono">{c.carrierId}</span>
+                      <span className="text-xs truncate">{c.name || shortId(c.carrierId)}</span>
                     </button>
                   ))}
                 </div>
@@ -825,12 +824,12 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
 
             {/* 1.3 Truck Quick Selector */}
             <div>
-              <label className="block text-xs font-bold text-stone-700 mb-1.5 flex items-center gap-1.5">
-                <Truck className="w-3.5 h-3.5 text-amber-700" />
+              <label className="block text-xs font-bold text-stone-200 mb-1.5 flex items-center gap-1.5">
+                <Truck className="w-3.5 h-3.5 text-amber-300" />
                 <span>{translate("field_operations.available_truck")}</span>
               </label>
               {availableTrucks.length === 0 ? (
-                <div className="p-3 bg-stone-50 border border-dashed border-stone-200 rounded-xl text-xs text-stone-400 text-center">
+                <div className="p-3 bg-stone-950/60 border border-dashed border-stone-800 rounded-xl text-xs text-stone-500 text-center">
                   {!carrierId ? translate("field_operations.select_carrier_first") : readinessStatus === 'PENDING' ? translate("field_operations.loading_trucks") : translate("field_operations.no_trucks")}
                 </div>
               ) : (
@@ -842,15 +841,14 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
                       onClick={() => setTruckId(t.truckId)}
                       className={`p-2.5 rounded-xl border text-right transition-all min-h-[48px] flex items-center justify-between ${
                         truckId === t.truckId
-                          ? 'bg-amber-50/80 border-amber-600 ring-2 ring-amber-500/20 text-amber-950 font-bold'
-                          : 'bg-white border-stone-200 text-stone-700 hover:bg-stone-50'
+                          ? 'bg-amber-500/10 border-amber-600 ring-2 ring-amber-500/20 text-amber-300 font-bold'
+                          : 'bg-stone-900 border-stone-800 text-stone-200 hover:bg-stone-800'
                       }`}
                     >
                       <div>
-                        <span className="text-xs font-mono font-bold block">{t.truckId}</span>
-                        <span className="text-[10px] text-stone-500">{t.plate || translate("operations.tipper_trailer")}</span>
+                        <span className="text-sm font-bold block">{t.plate || shortId(t.truckId)}</span>
                       </div>
-                      {truckId === t.truckId && <Check className="w-4 h-4 text-amber-600 shrink-0" />}
+                      {truckId === t.truckId && <Check className="w-4 h-4 text-amber-400 shrink-0" />}
                     </button>
                   ))}
                 </div>
@@ -860,14 +858,14 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
             {/* 1.4 Driver & Material Selector */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1.5 flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5 text-amber-700" />
+                <label className="block text-xs font-bold text-stone-200 mb-1.5 flex items-center gap-1.5">
+                  <User className="w-3.5 h-3.5 text-amber-300" />
                   <span>{translate("field_operations.driver_label")}</span>
                 </label>
                 <select
                   value={driverId}
                   onChange={(e) => setDriverId(e.target.value)}
-                  className="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                  className="w-full bg-stone-950/60 border border-stone-700 rounded-xl px-3 py-2 text-xs font-semibold text-stone-100 focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
                 >
                   {availableDrivers.length === 0 && (
                     <option value="">{!carrierId ? translate("field_operations.select_carrier_first_driver") : translate("field_operations.no_drivers")}</option>
@@ -879,14 +877,14 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1.5 flex items-center gap-1.5">
-                  <Boxes className="w-3.5 h-3.5 text-amber-700" />
+                <label className="block text-xs font-bold text-stone-200 mb-1.5 flex items-center gap-1.5">
+                  <Boxes className="w-3.5 h-3.5 text-amber-300" />
                   <span>{translate("field_operations.loaded_material")}</span>
                 </label>
                 <select
                   value={materialId}
                   onChange={(e) => setMaterialId(e.target.value)}
-                  className="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                  className="w-full bg-stone-950/60 border border-stone-700 rounded-xl px-3 py-2 text-xs font-semibold text-stone-100 focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
                 >
                   {availableMaterials.length === 0 && (
                     <option value="">{translate("field_operations.no_materials")}</option>
@@ -900,22 +898,22 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
           </div>
 
           {/* Pricing Rule Info Callout (Server Authority) */}
-          <div className="bg-stone-50 rounded-2xl border border-stone-200/80 p-4 text-xs space-y-2">
-            <div className="flex items-center justify-between text-stone-700">
+          <div className="bg-stone-950/60 rounded-2xl border border-stone-800 p-4 text-xs space-y-2">
+            <div className="flex items-center justify-between text-stone-200">
               <span className="font-bold flex items-center gap-1.5">
-                <Calculator className="w-3.5 h-3.5 text-stone-500" />
+                <Calculator className="w-3.5 h-3.5 text-stone-400" />
                 <span>{translate("field_operations.applied_pricing_rule")}</span>
               </span>
-              <span className="bg-stone-200 text-stone-800 text-[10px] px-2 py-0.5 rounded font-mono font-bold">
+              <span className="bg-stone-700 text-stone-100 text-[10px] px-2 py-0.5 rounded font-mono font-bold">
                 {activePricingRule?.pricingType === 'PER_TON' ? translate("field_operations.pricing_per_ton") : translate("field_operations.pricing_per_trip")}
               </span>
             </div>
-            <p className="text-stone-600 text-[11px] leading-relaxed">
+            <p className="text-stone-300 text-[11px] leading-relaxed">
               {activePricingRule?.name || translate("field_operations.standard_project_rule")}
             </p>
-            <div className="bg-white p-2.5 rounded-xl border border-stone-200 flex items-center justify-between font-mono">
-              <span className="text-[11px] text-stone-500">{translate("field_operations.unit_rate")}</span>
-              <span className="font-bold text-stone-900">{activePricingRule?.agreedRate} {activePricingRule?.currency || 'SAR'}</span>
+            <div className="bg-stone-900 p-2.5 rounded-xl border border-stone-800 flex items-center justify-between font-mono">
+              <span className="text-[11px] text-stone-400">{translate("field_operations.unit_rate")}</span>
+              <span className="font-bold text-stone-50">{activePricingRule?.agreedRate} {activePricingRule?.currency || 'SAR'}</span>
             </div>
           </div>
         </div>
@@ -924,28 +922,28 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
         {/* SECTION 2 & 3: CAPTURE & VALIDATE (الأوزان، الحساب الخادومي، زر التأكيد) */}
         {/* ========================================================================= */}
         <div className="lg:col-span-6 space-y-5">
-          <div className="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-xs space-y-5">
-            <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+          <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs space-y-5">
+            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center">2</span>
-                <h2 className="font-bold text-stone-900 text-sm">{translate("field_operations.capture_validate")}</h2>
+                <span className="w-6 h-6 rounded-full bg-amber-500 text-stone-950 text-xs font-bold flex items-center justify-center">2</span>
+                <h2 className="font-bold text-stone-50 text-sm">{translate("field_operations.capture_validate")}</h2>
               </div>
-              <span className="text-[11px] text-stone-400">{translate("field_operations.accurate_readings")}</span>
+              <span className="text-[11px] text-stone-500">{translate("field_operations.accurate_readings")}</span>
             </div>
 
             {/* 2.1 Tare Weight Card */}
-            <div className="bg-stone-50 rounded-xl p-4 border border-stone-200/80 space-y-3">
+            <div className="bg-stone-950/60 rounded-xl p-4 border border-stone-800 space-y-3">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-stone-800 flex items-center gap-1.5">
-                  <Scale className="w-3.5 h-3.5 text-stone-600" />
+                <label className="text-xs font-bold text-stone-100 flex items-center gap-1.5">
+                  <Scale className="w-3.5 h-3.5 text-stone-300" />
                   <span>{translate("field_operations.tare_weight")}</span>
                 </label>
                 <button
                   type="button"
                   onClick={handleReadScaleIn}
-                  className="text-[11px] bg-stone-200 hover:bg-stone-300 text-stone-800 px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 transition-all"
+                  className="text-[11px] bg-stone-700 hover:bg-stone-600 text-stone-100 px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 transition-all"
                 >
-                  <Sparkles className="w-3 h-3 text-amber-700" />
+                  <Sparkles className="w-3 h-3 text-amber-300" />
                   <span>{translate("field_operations.read_scale_in")}</span>
                 </button>
               </div>
@@ -955,14 +953,14 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
                   type="number"
                   value={tareWeight || ''}
                   onChange={(e) => setTareWeight(Math.max(0, Number(e.target.value)))}
-                  className="flex-1 bg-white border border-stone-300 rounded-xl px-4 py-3 text-lg font-black text-stone-900 font-mono focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                  className="flex-1 bg-stone-900 border border-stone-700 rounded-xl px-4 py-3 text-lg font-black text-stone-50 font-mono focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
                   placeholder="0"
                 />
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => adjustTare(-500)}
-                    className="w-10 h-10 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-700 font-bold"
+                    className="w-10 h-10 rounded-xl bg-stone-900 border border-stone-800 hover:bg-stone-800 flex items-center justify-center text-stone-200 font-bold"
                     title={translate("field_operations.adjust_minus_500")}
                   >
                     <Minus className="w-4 h-4" />
@@ -970,7 +968,7 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
                   <button
                     type="button"
                     onClick={() => adjustTare(+500)}
-                    className="w-10 h-10 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-700 font-bold"
+                    className="w-10 h-10 rounded-xl bg-stone-900 border border-stone-800 hover:bg-stone-800 flex items-center justify-center text-stone-200 font-bold"
                     title={translate("field_operations.adjust_plus_500")}
                   >
                     <Plus className="w-4 h-4" />
@@ -980,13 +978,13 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
 
               {/* Quick Tare Presets */}
               <div className="flex gap-1.5 flex-wrap">
-                <span className="text-[10px] text-stone-400 py-1">{translate("field_operations.common_tare_presets")}</span>
+                <span className="text-[10px] text-stone-500 py-1">{translate("field_operations.common_tare_presets")}</span>
                 {[8200, 13800, 14200, 15000].map(w => (
                   <button
                     key={w}
                     type="button"
                     onClick={() => applyTarePreset(w)}
-                    className="text-[10px] bg-white hover:bg-stone-100 text-stone-700 border border-stone-200 px-2 py-1 rounded font-mono font-semibold"
+                    className="text-[10px] bg-stone-900 hover:bg-stone-800 text-stone-200 border border-stone-800 px-2 py-1 rounded font-mono font-semibold"
                   >
                     {w.toLocaleString()} {translate("shared.units.kg")}
                   </button>
@@ -995,16 +993,16 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
             </div>
 
             {/* 2.2 Gross Weight Card */}
-            <div className="bg-stone-50 rounded-xl p-4 border border-stone-200/80 space-y-3">
+            <div className="bg-stone-950/60 rounded-xl p-4 border border-stone-800 space-y-3">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-stone-800 flex items-center gap-1.5">
-                  <Scale className="w-3.5 h-3.5 text-amber-700" />
+                <label className="text-xs font-bold text-stone-100 flex items-center gap-1.5">
+                  <Scale className="w-3.5 h-3.5 text-amber-300" />
                   <span>{translate("field_operations.gross_weight")}</span>
                 </label>
                 <button
                   type="button"
                   onClick={handleReadScaleOut}
-                  className="text-[11px] bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 transition-all"
+                  className="text-[11px] bg-amber-500 hover:bg-amber-400 text-stone-950 px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 transition-all"
                 >
                   <Sparkles className="w-3 h-3" />
                   <span>{translate("field_operations.read_scale_out")}</span>
@@ -1016,14 +1014,14 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
                   type="number"
                   value={grossWeight || ''}
                   onChange={(e) => setGrossWeight(Math.max(0, Number(e.target.value)))}
-                  className="flex-1 bg-white border border-stone-300 rounded-xl px-4 py-3 text-lg font-black text-stone-900 font-mono focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                  className="flex-1 bg-stone-900 border border-stone-700 rounded-xl px-4 py-3 text-lg font-black text-stone-50 font-mono focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
                   placeholder="0"
                 />
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => adjustGross(-500)}
-                    className="w-10 h-10 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-700 font-bold"
+                    className="w-10 h-10 rounded-xl bg-stone-900 border border-stone-800 hover:bg-stone-800 flex items-center justify-center text-stone-200 font-bold"
                     title={translate("field_operations.adjust_minus_500")}
                   >
                     <Minus className="w-4 h-4" />
@@ -1031,7 +1029,7 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
                   <button
                     type="button"
                     onClick={() => adjustGross(+500)}
-                    className="w-10 h-10 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-700 font-bold"
+                    className="w-10 h-10 rounded-xl bg-stone-900 border border-stone-800 hover:bg-stone-800 flex items-center justify-center text-stone-200 font-bold"
                     title={translate("field_operations.adjust_plus_500")}
                   >
                     <Plus className="w-4 h-4" />
@@ -1041,13 +1039,13 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
 
               {/* Quick Gross Presets */}
               <div className="flex gap-1.5 flex-wrap">
-                <span className="text-[10px] text-stone-400 py-1">{translate("field_operations.payload_presets")}</span>
+                <span className="text-[10px] text-stone-500 py-1">{translate("field_operations.payload_presets")}</span>
                 {[42000, 45600, 49800].map(w => (
                   <button
                     key={w}
                     type="button"
                     onClick={() => applyGrossPreset(w)}
-                    className="text-[10px] bg-white hover:bg-stone-100 text-stone-700 border border-stone-200 px-2 py-1 rounded font-mono font-semibold"
+                    className="text-[10px] bg-stone-900 hover:bg-stone-800 text-stone-200 border border-stone-800 px-2 py-1 rounded font-mono font-semibold"
                   >
                     {w.toLocaleString()} {translate("shared.units.kg")}
                   </button>
@@ -1056,17 +1054,17 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
             </div>
 
             {/* 2.3 Calculated Net Weight Display */}
-            <div className="bg-amber-50/70 rounded-xl p-4 border border-amber-200">
+            <div className="bg-amber-500/10 rounded-xl p-4 border border-amber-500/30">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-xs font-bold text-amber-900 block">{translate("field_operations.calculated_net_weight")}</span>
-                  <span className="text-[10px] text-amber-700 block">{translate("field_operations.scale_formula")}</span>
+                  <span className="text-xs font-bold text-amber-300 block">{translate("field_operations.calculated_net_weight")}</span>
+                  <span className="text-[10px] text-amber-300 block">{translate("field_operations.scale_formula")}</span>
                 </div>
                 <div className="text-left font-mono">
-                  <div className="text-xl sm:text-2xl font-black text-amber-950">
+                  <div className="text-xl sm:text-2xl font-black text-amber-300">
                     {netWeightKg.toLocaleString()} <span className="text-xs font-normal">{translate("shared.units.kg")}</span>
                   </div>
-                  <div className="text-xs font-bold text-amber-800">
+                  <div className="text-xs font-bold text-amber-300">
                     {translate("field_operations.metric_tons", { tons: netWeightTons })}
                   </div>
                 </div>
@@ -1077,8 +1075,8 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
             {regulatoryWarnings.length > 0 && (
               <div className="space-y-1.5">
                 {regulatoryWarnings.map((w, idx) => (
-                  <div key={idx} className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 flex items-start gap-2">
-                    <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <div key={idx} className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-xs text-amber-300 flex items-start gap-2">
+                    <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                     <span>{w}</span>
                   </div>
                 ))}
@@ -1089,8 +1087,8 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
             {blockingErrors.length > 0 && (
               <div className="space-y-1.5">
                 {blockingErrors.map((err, idx) => (
-                  <div key={idx} className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-900 flex items-start gap-2">
-                    <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <div key={idx} className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs text-rose-300 flex items-start gap-2">
+                    <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                     <span className="font-semibold">{err}</span>
                   </div>
                 ))}
@@ -1098,12 +1096,12 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
             )}
 
             {/* Read-Only Settlement Preview */}
-            <div className="bg-stone-50 p-3.5 rounded-xl border border-stone-200 text-xs flex items-center justify-between">
-              <div className="text-stone-600">
-                <span className="block text-[10px] text-stone-400">{translate("field_operations.estimated_settlement")}</span>
-                <span className="font-mono text-stone-700">{settlementPreview.text}</span>
+            <div className="bg-stone-950/60 p-3.5 rounded-xl border border-stone-800 text-xs flex items-center justify-between">
+              <div className="text-stone-300">
+                <span className="block text-[10px] text-stone-500">{translate("field_operations.estimated_settlement")}</span>
+                <span className="font-mono text-stone-200">{settlementPreview.text}</span>
               </div>
-              <div className="font-bold text-stone-900 text-sm font-mono">
+              <div className="font-bold text-stone-50 text-sm font-mono">
                 {settlementPreview.amount.toFixed(2)} {settlementPreview.currency}
               </div>
             </div>
@@ -1117,8 +1115,8 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
               disabled={blockingErrors.length > 0 || isSubmitting}
               className={`w-full py-4 px-6 rounded-xl font-bold text-sm sm:text-base shadow-sm transition-all flex items-center justify-center gap-2.5 min-h-[52px] ${
                 blockingErrors.length > 0
-                  ? 'bg-stone-200 text-stone-400 cursor-not-allowed border border-stone-300'
-                  : 'bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white shadow-amber-600/20'
+                  ? 'bg-stone-700 text-stone-500 cursor-not-allowed border border-stone-700'
+                  : 'bg-amber-500 hover:bg-amber-400 active:bg-amber-400 text-stone-950 shadow-amber-600/20'
               }`}
             >
               {isSubmitting ? (

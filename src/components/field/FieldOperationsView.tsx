@@ -89,7 +89,7 @@ export const FieldOperationsView: React.FC<FieldOperationsViewProps> = ({
             type="button"
             id="btn-field-empty-create"
             onClick={onNavigateToWizard}
-            className="px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-black rounded-xl transition-all shadow-md inline-flex items-center gap-2"
+            className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-black rounded-xl transition-all shadow-md inline-flex items-center gap-2"
           >
             <span>{t("field_operations.provision_project_btn")}</span>
           </button>
@@ -146,7 +146,7 @@ export const FieldOperationsView: React.FC<FieldOperationsViewProps> = ({
                   onClick={() => setActiveTab('LOADING_STATION')}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
                     effectiveTab === 'LOADING_STATION'
-                      ? 'bg-amber-600 text-white shadow-xs'
+                      ? 'bg-amber-500 text-stone-950 shadow-xs'
                       : 'text-stone-300 hover:text-white'
                   }`}
                 >
@@ -158,7 +158,7 @@ export const FieldOperationsView: React.FC<FieldOperationsViewProps> = ({
                   onClick={() => setActiveTab('UNLOADING_STATION')}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
                     effectiveTab === 'UNLOADING_STATION'
-                      ? 'bg-amber-600 text-white shadow-xs'
+                      ? 'bg-amber-500 text-stone-950 shadow-xs'
                       : 'text-stone-300 hover:text-white'
                   }`}
                 >
@@ -170,7 +170,7 @@ export const FieldOperationsView: React.FC<FieldOperationsViewProps> = ({
                   onClick={() => setActiveTab('SUPERVISION')}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
                     effectiveTab === 'SUPERVISION'
-                      ? 'bg-amber-600 text-white shadow-xs'
+                      ? 'bg-amber-500 text-stone-950 shadow-xs'
                       : 'text-stone-300 hover:text-white'
                   }`}
                 >
@@ -182,7 +182,7 @@ export const FieldOperationsView: React.FC<FieldOperationsViewProps> = ({
                   onClick={() => setActiveTab('DRIVER_VIEW')}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
                     effectiveTab === 'DRIVER_VIEW'
-                      ? 'bg-amber-600 text-white shadow-xs'
+                      ? 'bg-amber-500 text-stone-950 shadow-xs'
                       : 'text-stone-300 hover:text-white'
                   }`}
                 >
@@ -231,18 +231,18 @@ export const FieldOperationsView: React.FC<FieldOperationsViewProps> = ({
       {notification && (
         <div className={`p-4 rounded-2xl border text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 shadow-xs animate-fadeIn ${
           notification.type === 'SUCCESS'
-            ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
+            ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
             : notification.type === 'SECURITY'
-            ? 'bg-amber-50 text-amber-950 border-amber-300'
-            : 'bg-rose-50 text-rose-950 border-rose-200'
+            ? 'bg-amber-500/10 text-amber-300 border-amber-500/40'
+            : 'bg-rose-500/10 text-rose-300 border-rose-500/30'
         }`}>
           <div className="flex items-center gap-2.5">
             {notification.type === 'SUCCESS' ? (
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
             ) : notification.type === 'SECURITY' ? (
-              <ShieldAlert className="w-5 h-5 text-amber-700 shrink-0" />
+              <ShieldAlert className="w-5 h-5 text-amber-400 shrink-0" />
             ) : (
-              <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0" />
+              <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0" />
             )}
             <span>{notification.message}</span>
           </div>
