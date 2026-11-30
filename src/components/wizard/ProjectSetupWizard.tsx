@@ -47,6 +47,7 @@ import { ProjectContextLifetime, type ProjectContextToken } from '../../utils/pr
 import { ProjectAccessView } from './ProjectAccessView';
 import { presentBatch4Message } from '../../i18n/batch4Messages';
 import { batch4FieldLabel, batch4LayerLabel, batch4RosterStageLabel } from '../../i18n/batch4Presentation';
+import {formatDay} from '../../ui/format';
 import React, { useState, useEffect, useMemo, useCallback, useRef, useLayoutEffect } from 'react';
 import { ProjectSetupCard, projectFilterOf, type ProjectFilter } from './ProjectSetupCard';
 import { 
@@ -4930,7 +4931,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
 
             {/* ================= LAYER 6: PRICING ================= */}
             {activeSetupLayer === 'PRICING' && project && (
-              <div className="space-y-6 text-xs text-stone-300">
+              <div className="space-y-6 text-sm text-stone-300">
                 {/* Overlap warnings alert */}
                 {pricingConflicts.length > 0 && (
                   <div className="p-4 bg-amber-950/40 border border-amber-800 text-amber-300 rounded-2xl space-y-2">
@@ -4938,55 +4939,55 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                       <AlertTriangle className="w-5 h-5 text-amber-500" />
                       <span>{t('projects.batch4.active_tariff_overlap')}</span>
                     </div>
-                    <ul className="list-disc list-inside space-y-1 font-mono text-[10px] leading-relaxed">
+                    <ul className="list-disc list-inside space-y-1 text-xs leading-relaxed">
                       {pricingConflicts.map((c, i) => <li key={i}>{c}</li>)}
                     </ul>
                   </div>
                 )}
 
-                <div className="bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
-                  <div className="flex justify-between items-center border-b border-stone-800 pb-2">
+                <div className="bg-stone-950 border border-stone-800 p-4 sm:p-5 rounded-2xl space-y-4">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <h3 className="font-black text-white text-[13px]">{t('projects.batch4.pricing_agreements')}</h3>
-                      <p className="text-[10px] text-stone-500">{t('projects.batch4.pricing_agreements_description')}</p>
+                      <h3 className="m-0 text-base font-bold text-stone-50">{t('projects.batch4.pricing_agreements')}</h3>
+                      <p className="m-0 text-sm text-stone-400">{t('projects.batch4.pricing_agreements_description')}</p>
                     </div>
 
                     {(isOperationallyMutable||canPresentProjectAction(authContext,project?.projectId||'',['FINANCE_AUDITOR'])&&isProjectOperationallyMutable(project?.status)) && (
                       <button
                         onClick={() => { setEditingPricingRule(null); setPriceStatus('ACTIVE'); setPriceCarrierId(''); setPriceRate(0); setPriceFrom(new Date().toISOString().slice(0,10)); setPriceTo(''); setPriceNotes(''); setIsAddingPricing(true); }}
-                        className="text-amber-500 font-bold hover:underline flex items-center gap-1"
+                        className={setupAddButtonClass}
                       >
-                        <Plus className="w-3.5 h-3.5" />
+                        <Plus className="w-4 h-4" aria-hidden="true" />
                         <span>{t('projects.batch4.add_tariff')}</span>
                       </button>
                     )}
                   </div>
 
                   {isAddingPricing && (
-                    <form onSubmit={handleAddPricingRule} className="p-4 bg-stone-900 border border-stone-800 rounded-xl space-y-3">
+                    <form onSubmit={handleAddPricingRule} className="p-4 bg-stone-900 border border-stone-800 rounded-2xl space-y-4 text-sm">
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                         <div className="space-y-1">
-                          <label className="text-stone-400 font-bold">{t('analytics.column.concerned_carrier')}</label>
+                          <label className="text-sm font-semibold text-stone-200">{t('analytics.column.concerned_carrier')}</label>
                           <select disabled={!!(editingPricingRule?.hasHistoricalTrips || editingPricingRule?.supersededByRuleId)} required value={priceCarrierId} onChange={(e) => setPriceCarrierId(e.target.value)}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-bold"
+                            className="h-12 w-full rounded-xl border border-stone-700 bg-stone-950 px-3 text-base text-stone-100 focus:border-amber-500 focus:outline-none font-bold"
                           >
                             <option value="" disabled>{t('projects.batch4.choose_carrier')}</option>
                             {carriers.map(c => <option key={c.carrierId} value={c.carrierId}>{c.name}</option>)}
                           </select>
                         </div>
                         <div className="space-y-1">
-                          <label className="text-stone-400 font-bold">{t('projects.batch4.target_material')}</label>
+                          <label className="text-sm font-semibold text-stone-200">{t('projects.batch4.target_material')}</label>
                           <select disabled={!!(editingPricingRule?.hasHistoricalTrips || editingPricingRule?.supersededByRuleId)} required value={priceMaterialId} onChange={(e) => setPriceMaterialId(e.target.value)}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-bold"
+                            className="h-12 w-full rounded-xl border border-stone-700 bg-stone-950 px-3 text-base text-stone-100 focus:border-amber-500 focus:outline-none font-bold"
                           >
                             <option value="ALL_MATERIALS">{t('projects.batch4.all_authorized_materials')}</option>
                             {materials.map(m => <option key={m.materialId} value={m.materialId}>{m.nameAr}</option>)}
                           </select>
                         </div>
                         <div className="space-y-1">
-                          <label className="text-stone-400 font-bold">{t('analytics.column.pricing_model')}</label>
+                          <label className="text-sm font-semibold text-stone-200">{t('analytics.column.pricing_model')}</label>
                           <select disabled={!!editingPricingRule?.supersededByRuleId} required value={priceModel} onChange={(e) => setPriceModel(e.target.value as any)}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-bold"
+                            className="h-12 w-full rounded-xl border border-stone-700 bg-stone-950 px-3 text-base text-stone-100 focus:border-amber-500 focus:outline-none font-bold"
                           >
                             <option value="PER_TRIP">{t('operations.per_trip_per_trip')}</option>
                             <option value="PER_TON">{t('operations.per_ton_per_ton')}</option>
@@ -4996,84 +4997,70 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
 
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                         <div className="space-y-1">
-                          <label className="text-stone-400 font-bold">{t('projects.batch4.base_rate_sar')}</label>
+                          <label className="text-sm font-semibold text-stone-200">{t('projects.batch4.base_rate_sar')}</label>
                           <input disabled={!!editingPricingRule?.supersededByRuleId} type="number" min={0} step={0.01} required value={priceRate} onChange={(e) => setPriceRate(Number(e.target.value))}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-mono font-bold"
+                            className="h-12 w-full rounded-xl border border-stone-700 bg-stone-950 px-3 text-base text-stone-100 focus:border-amber-500 focus:outline-none font-mono font-bold"
                           />
                         </div>
                         <div className="space-y-1">
-                          <label className="text-stone-400 font-bold">{t('projects.batch4.effective_from')}</label>
+                          <label className="text-sm font-semibold text-stone-200">{t('projects.batch4.effective_from')}</label>
                           <input disabled={!!editingPricingRule?.supersededByRuleId} type="date" required value={priceFrom} onChange={(e) => setPriceFrom(e.target.value)}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-mono"
+                            className="h-12 w-full rounded-xl border border-stone-700 bg-stone-950 px-3 text-base text-stone-100 focus:border-amber-500 focus:outline-none font-mono"
                           />
                         </div>
                         <div className="space-y-1">
-                          <label className="text-stone-400 font-bold">{t('projects.batch4.expires_optional')}</label>
+                          <label className="text-sm font-semibold text-stone-200">{t('projects.batch4.expires_optional')}</label>
                           <input disabled={!!editingPricingRule?.supersededByRuleId} type="date" value={priceTo} onChange={(e) => setPriceTo(e.target.value)}
-                            className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden font-mono"
+                            className="h-12 w-full rounded-xl border border-stone-700 bg-stone-950 px-3 text-base text-stone-100 focus:border-amber-500 focus:outline-none font-mono"
                           />
                         </div>
                       </div>
 
                       <div className="space-y-1">
-                        <label className="text-stone-400 font-bold">{t('projects.batch4.contract_notes')}</label>
+                        <label className="text-sm font-semibold text-stone-200">{t('projects.batch4.contract_notes')}</label>
                         <input type="text" value={priceNotes} onChange={(e) => setPriceNotes(e.target.value)}
-                          className="w-full bg-stone-950 border border-stone-800 text-white px-2 py-1.5 rounded-lg focus:outline-hidden"
+                          className="h-12 w-full rounded-xl border border-stone-700 bg-stone-950 px-3 text-base text-stone-100 focus:border-amber-500 focus:outline-none"
                         />
                       </div>
 
                       <p className="text-xs text-stone-400">{t(editingPricingRule?.supersededByRuleId ? 'pricing.predecessor_hint':editingPricingRule?.hasHistoricalTrips ? 'pricing.replace_hint':'pricing.edit_hint')}</p>
                       <label className="text-stone-400 text-xs">{t('pricing.lifecycle')}
-                        <select aria-label={t('pricing.lifecycle')} value={priceStatus} onChange={e=>setPriceStatus(e.target.value as 'ACTIVE'|'INACTIVE')} className="ms-2 bg-stone-950 p-1">
+                        <select aria-label={t('pricing.lifecycle')} value={priceStatus} onChange={e=>setPriceStatus(e.target.value as 'ACTIVE'|'INACTIVE')} className="ms-2 h-11 rounded-xl border border-stone-700 bg-stone-950 px-3 text-stone-100">
                           <option value="ACTIVE">{t('pricing.active')}</option><option value="INACTIVE">{t('pricing.inactive')}</option>
                         </select>
                       </label>
                       <div className="flex justify-end gap-2 pt-2">
-                        <button type="button" onClick={() => setIsAddingPricing(false)} className="px-3 py-1 bg-stone-800 hover:bg-stone-700 text-stone-300 rounded-lg">{t('shared.actions.cancel')}</button>
-                        <button type="submit" className="px-4 py-1 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg">{t('projects.batch4.save_tariff')}</button>
+                        <button type="button" onClick={() => setIsAddingPricing(false)} className="h-11 rounded-xl border border-stone-700 px-4 text-sm font-bold text-stone-200 hover:bg-stone-800">{t('shared.actions.cancel')}</button>
+                        <button type="submit" className="h-11 rounded-xl bg-amber-500 px-5 text-sm font-extrabold text-stone-950 hover:bg-amber-400">{t('projects.batch4.save_tariff')}</button>
                       </div>
                     </form>
                   )}
 
                   {pricingRules.length === 0 ? (
-                    <p className="text-center text-stone-500 py-6">{t('projects.batch4.no_pricing_agreements')}</p>
+                    <p className="m-0 rounded-xl border border-dashed border-stone-800 p-6 text-center text-sm text-stone-400">{t('projects.batch4.no_pricing_agreements')}</p>
                   ) : (
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-start">
-                        <thead>
-                          <tr className="border-b border-stone-800/80 text-stone-500 font-black">
-                            <th className="pb-2">{t('projects.batch4.rule_id')}</th>
-                            <th className="pb-2">{t('analytics.column.concerned_carrier')}</th>
-                            <th className="pb-2">{t('projects.batch4.target_material')}</th>
-                            <th className="pb-2">{t('projects.batch4.model')}</th>
-                            <th className="pb-2">{t('projects.batch4.tariff_sar')}</th>
-                            <th className="pb-2">{t('operations.valid_from')}</th>
-                            <th className="pb-2">{t('projects.batch4.valid_until')}</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {pricingRules.map((r) => (
-                            <tr key={r.pricingRuleId} className="border-b border-stone-850 text-stone-300 font-semibold">
-                              <td className="py-2.5 font-mono">{r.pricingRuleId}</td>
-                              <td className="py-2.5 font-bold">
-                                {r.carrierId ? (carriers.find(c => c.carrierId === r.carrierId)?.name || r.carrierId) : t('dashboard.all_carriers')}
-                              </td>
-                              <td className="py-2.5">
-                                {r.materialId ? (materials.find(m => m.materialId === r.materialId)?.nameAr || r.materialId) : t('projects.batch4.all_approved_materials')}
-                              </td>
-                              <td className="py-2.5">{r.pricingModel === 'PER_TRIP' ? t('field_operations.pricing_per_trip') : r.pricingModel === 'PER_TON' ? t('field_operations.pricing_per_ton') : r.pricingModel}</td>
-                              <td className="py-2.5 font-mono text-emerald-400">{r.baseRateSAR} {t('shared.units.sar')}</td>
-                              <td className="py-2.5 font-mono">{r.effectiveFrom}</td>
-                              <td className="py-2.5 font-mono">{r.effectiveTo || t('projects.batch4.open_ended')}</td>
-                              <td><span className="block text-xs">{t(r.status==='INACTIVE'?'pricing.inactive':'pricing.active')}</span>{['SUSPENDED','ARCHIVED'].includes(project.status)&&r.status!=='INACTIVE'&&canPresentProjectAction(authContext,project.projectId,['SUPER_ADMIN','PROJECT_ADMIN','FINANCE_AUDITOR'])&&<PricingCleanupAction projectId={project.projectId} rule={r} isCurrent={()=>projectContext.isCurrent(renderedContext,project.projectId)} apply={snapshot=>applyCanonicalSnapshot(project.projectId,snapshot,renderedContext.generation)}/>} {r.supersededByRuleId && <span className="block text-xs">{t('pricing.replaced', {date:r.supersededFrom || ''})}</span>}{(isOperationallyMutable||canPresentProjectAction(authContext,project?.projectId||'',['FINANCE_AUDITOR'])&&isProjectOperationallyMutable(project?.status)) && <button type="button" disabled={!['PER_TRIP','PER_TON'].includes(r.pricingModel)} onClick={() => {
+                    <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3">
+                      {pricingRules.map((r) => (
+                        <li key={r.pricingRuleId} className="flex flex-col gap-3 rounded-2xl border border-stone-800 bg-stone-900 p-4">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <p className="m-0 text-base font-bold text-stone-50">{r.carrierId ? (carriers.find(c => c.carrierId === r.carrierId)?.name || t('dashboard.all_carriers')) : t('dashboard.all_carriers')}</p>
+                              <p className="m-0 text-sm text-stone-400">{r.materialId ? (materials.find(m => m.materialId === r.materialId)?.nameAr || t('projects.batch4.all_approved_materials')) : t('projects.batch4.all_approved_materials')}</p>
+                            </div>
+                            <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${r.status==='INACTIVE'?'bg-stone-800 text-stone-400':'bg-emerald-500/15 text-emerald-300'}`}>{t(r.status==='INACTIVE'?'pricing.inactive':'pricing.active')}</span>
+                          </div>
+                          <p className="m-0 text-2xl font-extrabold text-emerald-300">{r.baseRateSAR} <span className="text-sm font-semibold text-stone-400">{t('shared.units.sar')} · {r.pricingModel === 'PER_TRIP' ? t('field_operations.pricing_per_trip') : r.pricingModel === 'PER_TON' ? t('field_operations.pricing_per_ton') : r.pricingModel}</span></p>
+                          <dl className="m-0 grid grid-cols-2 gap-2 text-sm">
+                            <div><dt className="text-xs text-stone-400">{t('operations.valid_from')}</dt><dd className="m-0 font-semibold text-stone-200">{formatDay(r.effectiveFrom)}</dd></div>
+                            <div><dt className="text-xs text-stone-400">{t('projects.batch4.valid_until')}</dt><dd className="m-0 font-semibold text-stone-200">{r.effectiveTo ? formatDay(r.effectiveTo) : t('projects.batch4.open_ended')}</dd></div>
+                          </dl>
+                          <div className="flex flex-wrap gap-2 [&>button]:inline-flex [&>button]:h-11 [&>button]:items-center [&>button]:rounded-xl [&>button]:border [&>button]:border-stone-700 [&>button]:px-4 [&>button]:text-sm [&>button]:font-bold [&>button]:text-stone-200">{['SUSPENDED','ARCHIVED'].includes(project.status)&&r.status!=='INACTIVE'&&canPresentProjectAction(authContext,project.projectId,['SUPER_ADMIN','PROJECT_ADMIN','FINANCE_AUDITOR'])&&<PricingCleanupAction projectId={project.projectId} rule={r} isCurrent={()=>projectContext.isCurrent(renderedContext,project.projectId)} apply={snapshot=>applyCanonicalSnapshot(project.projectId,snapshot,renderedContext.generation)}/>} {r.supersededByRuleId && <span className="block text-xs">{t('pricing.replaced', {date:r.supersededFrom || ''})}</span>}{(isOperationallyMutable||canPresentProjectAction(authContext,project?.projectId||'',['FINANCE_AUDITOR'])&&isProjectOperationallyMutable(project?.status)) && <button type="button" disabled={!['PER_TRIP','PER_TON'].includes(r.pricingModel)} onClick={() => {
                                 setEditingPricingRule(r); setPriceStatus(r.status==='INACTIVE'?'INACTIVE':'ACTIVE'); setPriceCarrierId(r.carrierId || ''); setPriceMaterialId(r.materialId || 'ALL_MATERIALS');
                                 setPriceModel(r.pricingModel === 'PER_TRIP' ? 'PER_TRIP' : 'PER_TON'); setPriceRate(r.baseRateSAR); setPriceFrom(r.effectiveFrom); setPriceTo(r.effectiveTo || ''); setPriceNotes(r.notes || ''); setIsAddingPricing(true);
-                              }}>{t(r.hasHistoricalTrips ? 'pricing.manage_used':'shared.actions.edit')}</button>}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                              }}>{t(r.hasHistoricalTrips ? 'pricing.manage_used':'shared.actions.edit')}</button>}</div>
+                        </li>
+                      ))}
+                    </ul>
                   )}
                 </div>
               </div>
@@ -5086,17 +5073,17 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
 
             {/* ================= LAYER 8: REVIEW_ACTIVATION ================= */}
             {activeSetupLayer === 'REVIEW_ACTIVATION' && project && (
-              <div className="space-y-6 text-xs text-stone-300">
+              <div className="space-y-6 text-sm text-stone-300">
                 {/* 1. Canonical Server Operational Readiness Authority */}
-                <div className="bg-stone-950 border border-stone-850 p-5 rounded-2xl space-y-4">
+                <div className="bg-stone-950 border border-stone-800 p-4 sm:p-5 rounded-2xl space-y-4">
                   <div className="flex items-center justify-between border-b border-stone-800 pb-3">
                     <div className="flex items-center gap-2">
                       <ShieldCheck className="w-5 h-5 text-amber-500" />
                       <div>
-                        <h3 className="font-black text-white text-[13px]">
+                        <h3 className="m-0 text-base font-bold text-stone-50">
                           {t('readiness.title')}
                         </h3>
-                        <p className="text-[11px] text-stone-400">
+                        <p className="m-0 text-sm text-stone-400">
                           {t('readiness.separation')}
                         </p>
                       </div>
@@ -5105,7 +5092,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                     <button
                       onClick={() => fetchServerReadiness(project.projectId)}
                       disabled={isLoadingReadiness}
-                      className="px-3 py-1.5 bg-stone-900 hover:bg-stone-800 border border-stone-750 text-stone-300 rounded-lg flex items-center gap-1.5 transition-all text-[11px] disabled:opacity-50"
+                      className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-stone-700 bg-stone-900 px-4 text-sm font-bold text-stone-200 hover:bg-stone-800 disabled:opacity-50"
                       title={t('projects.batch4.recheck_readiness')}
                     >
                       <RefreshCw className={`w-3.5 h-3.5 ${isLoadingReadiness ? 'animate-spin text-amber-500' : 'text-stone-400'}`} />
@@ -5123,7 +5110,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                       <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0" />
                       <div>
                         <span className="font-bold block">{t('projects.batch4.readiness_unavailable')}</span>
-                        <span className="text-[11px] opacity-80">{presentBatch4Message(readinessError, t)}</span>
+                        <span className="text-xs opacity-80">{presentBatch4Message(readinessError, t)}</span>
                       </div>
                     </div>
                   ) : serverReadiness ? (
@@ -5140,22 +5127,22 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                 </div>
 
                 {/* 3. Governance and Lifecycle Controller */}
-                <div className="bg-stone-950 border border-stone-850 p-6 rounded-2xl text-center space-y-6 max-w-xl mx-auto shadow-lg">
+                <div className="bg-stone-950 border border-stone-800 p-6 rounded-2xl text-center space-y-6 max-w-xl mx-auto shadow-lg">
                   <div className="space-y-2">
-                    <span className="text-stone-500 font-mono font-bold block">{t('projects.batch4.project_governance_cycle')}</span>
+                    <span className="text-sm text-stone-400 font-semibold block">{t('projects.batch4.project_governance_cycle')}</span>
                     <div className="flex justify-center gap-2 items-center text-xs font-black">
-                      <span className={`px-2 py-0.5 rounded-md ${(project.status as any) === 'SETUP' ? 'bg-amber-600 text-white' : 'bg-stone-900 text-stone-500'}`}>{t(PROJECT_STATUS_KEYS['SETUP'])}</span>
+                      <span className={`px-2 py-0.5 rounded-md ${(project.status as any) === 'SETUP' ? 'bg-amber-500 text-stone-950' : 'bg-stone-900 text-stone-400'}`}>{t(PROJECT_STATUS_KEYS['SETUP'])}</span>
                       <span className="text-stone-700">➔</span>
-                      <span className={`px-2 py-0.5 rounded-md ${(project.status as any) === 'READY_FOR_REVIEW' ? 'bg-amber-600 text-white' : 'bg-stone-900 text-stone-500'}`}>{t(PROJECT_STATUS_KEYS['READY_FOR_REVIEW'])}</span>
+                      <span className={`px-2 py-0.5 rounded-md ${(project.status as any) === 'READY_FOR_REVIEW' ? 'bg-amber-500 text-stone-950' : 'bg-stone-900 text-stone-400'}`}>{t(PROJECT_STATUS_KEYS['READY_FOR_REVIEW'])}</span>
                       <span className="text-stone-700">➔</span>
-                      <span className={`px-2 py-0.5 rounded-md ${(project.status as any) === 'APPROVED' ? 'bg-amber-600 text-white' : 'bg-stone-900 text-stone-500'}`}>{t(PROJECT_STATUS_KEYS['APPROVED'])}</span>
+                      <span className={`px-2 py-0.5 rounded-md ${(project.status as any) === 'APPROVED' ? 'bg-amber-500 text-stone-950' : 'bg-stone-900 text-stone-400'}`}>{t(PROJECT_STATUS_KEYS['APPROVED'])}</span>
                       <span className="text-stone-700">➔</span>
-                      <span className={`px-2 py-0.5 rounded-md ${(project.status as any) === 'ACTIVE' ? 'bg-emerald-600 text-white' : 'bg-stone-900 text-stone-500'}`}>{t(PROJECT_STATUS_KEYS['ACTIVE'])}</span>
+                      <span className={`px-2 py-0.5 rounded-md ${(project.status as any) === 'ACTIVE' ? 'bg-emerald-500 text-stone-950' : 'bg-stone-900 text-stone-400'}`}>{t(PROJECT_STATUS_KEYS['ACTIVE'])}</span>
                     </div>
                   </div>
 
                   <div className="space-y-3">
-                    <p className="text-stone-400 leading-relaxed text-[11px] max-w-md mx-auto">
+                    <p className="text-stone-400 leading-relaxed text-sm max-w-md mx-auto">
                       {t('projects.batch4.activation_requires')} <span className="font-bold text-white">{t(PROJECT_STATUS_KEYS['ACTIVE'])}</span> {t('projects.batch4.activation_governance_requirements')}
                     </p>
 
@@ -5164,7 +5151,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                         <button
                           onClick={() => handleTransitionStatus('READY_FOR_REVIEW' as any)}
                           disabled={isTransitioning || isLoadingReadiness || !serverReadiness?.setup.ready || foundationNeedsRefresh || isSavingFoundation || Boolean(projectDataLoadError) || !(authContext.role === 'SUPER_ADMIN' || authContext.role === 'PROJECT_ADMIN' && authContext.assignedProjectIds?.includes(project.projectId))}
-                          className="px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-black rounded-xl transition-all shadow-md disabled:opacity-50"
+                          className="h-12 rounded-xl bg-amber-500 px-6 text-base font-extrabold text-stone-950 hover:bg-amber-400 disabled:opacity-50"
                         >
                           {isTransitioning ? t('projects.batch4.submitting_review') : t('projects.batch4.submit_review')}
                         </button>
@@ -5175,14 +5162,14 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                           <button
                             onClick={() => handleTransitionStatus('SETUP' as any)}
                             disabled={isTransitioning}
-                            className="px-4 py-2 bg-rose-900/50 border border-rose-800 text-rose-300 font-black rounded-xl transition-all disabled:opacity-50"
+                            className="h-12 rounded-xl border border-rose-800 bg-rose-950/40 px-5 text-sm font-bold text-rose-300 disabled:opacity-50"
                           >
                             {t('projects.batch4.reject_for_revision')}
                           </button>
                           <button
                             onClick={() => handleTransitionStatus('APPROVED' as any)}
                             disabled={isTransitioning}
-                            className="px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-black rounded-xl transition-all disabled:opacity-50"
+                            className="h-12 rounded-xl bg-amber-500 px-6 text-base font-extrabold text-stone-950 hover:bg-amber-400 disabled:opacity-50"
                           >
                             {isTransitioning ? t('projects.batch4.approving_setup') : t('projects.batch4.approve_setup')}
                           </button>
@@ -5192,17 +5179,17 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                       {(project.status as any) === 'APPROVED' && (
                         <div className="flex flex-col items-center gap-2">
                           <button type="button" onClick={() => handleTransitionStatus('SETUP' as any)} disabled={isTransitioning || isActivating}
-                            className="rounded-lg border border-stone-700 px-4 py-2 text-stone-300 disabled:opacity-50">{t('setup.closure.returnToSetup')}</button>
+                            className="h-11 rounded-xl border border-stone-700 px-4 text-sm font-bold text-stone-200 disabled:opacity-50">{t('setup.closure.returnToSetup')}</button>
                           <button
                             onClick={handleActivateProject}
                             disabled={!serverReadiness?.ready || !serverReadiness?.lifecycle.ready || !serverReadiness?.setup.ready || !serverReadiness?.operational.ready || isActivating || isLoadingReadiness || foundationNeedsRefresh || isSavingFoundation || Boolean(projectDataLoadError)}
-                            className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-xs flex items-center gap-2 transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="inline-flex h-14 items-center gap-2 rounded-xl bg-emerald-500 px-6 text-base font-extrabold text-stone-950 hover:bg-emerald-400 disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             <Unlock className="w-4 h-4" />
                             <span>{isActivating ? t('projects.batch4.activating_project') : t('projects.batch4.activate_operations')}</span>
                           </button>
                           {!serverReadiness?.ready && (
-                            <span className="text-[10px] text-rose-400 font-semibold">
+                            <span className="text-xs text-rose-300 font-semibold">
                               {t('projects.batch4.activation_locked_hint')}
                             </span>
                           )}
@@ -5214,7 +5201,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                           <CheckCircle2 className="w-10 h-10 text-emerald-400" />
                           <div className="space-y-1">
                             <span className="text-xs block">{t('projects.batch4.project_operational_active')}</span>
-                            <span className="text-[10px] text-stone-500 font-mono block">{t('projects.batch4.setup_locked_success')}</span>
+                            <span className="text-xs text-stone-400 block">{t('projects.batch4.setup_locked_success')}</span>
 
                           </div>
                         </div>
