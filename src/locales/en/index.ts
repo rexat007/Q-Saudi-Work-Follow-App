@@ -783,6 +783,8 @@ export const enTranslations: TranslationDictionary = {
   "setup.manageAssignment": "Manage driver–truck assignment",
   "setup.manageAllocation": "Manage material allocation",
   "setup.empty": "No project participation yet.",
+  "setup.search": "Search by name, plate or carrier",
+  "setup.count": "{count} items",
   "setup.assignment": "Driver assignment",
   "setup.allocation": "Material allocation",
   "setup.usable": "Eligible",

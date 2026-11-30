@@ -783,6 +783,8 @@ export const arTranslations: TranslationDictionary = {
   "setup.manageAssignment": "إدارة تعيين السائق والشاحنة",
   "setup.manageAllocation": "إدارة تخصيص المادة",
   "setup.empty": "لا توجد مشاركة في المشروع بعد.",
+  "setup.search": "بحث بالاسم أو اللوحة أو الناقل",
+  "setup.count": "{count} عنصر",
   "setup.assignment": "تعيين السائق",
   "setup.allocation": "تخصيص المادة",
   "setup.usable": "مؤهل",

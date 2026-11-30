@@ -31,6 +31,7 @@ export function FleetSetupWorkspace({ projectId, mutable, revision, isCurrent, a
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<'DRIVER' | 'TRUCK' | 'PARTICIPATION'>('TRUCK');
+  const [query, setQuery] = useState('');
   const [action, setAction] = useState<Action | null>(null);
   const editorContext = useRef<SetupFleetContext | null>(null);
   useEffect(()=>{if(!mutable&&!cleanupAllowed){setAction(null);editorContext.current=null;}},[mutable,cleanupAllowed]);
@@ -47,8 +48,11 @@ export function FleetSetupWorkspace({ projectId, mutable, revision, isCurrent, a
   };
   useEffect(() => {if(canonicalContext?.projectId===projectId){latestRead.current=Symbol('coherent-parent');setContext(canonicalContext);setLoading(false);setError(false);}else void load();}, [projectId, revision,canonicalContext]);
 
-  const participants = (context?.participants || []).filter(p => tab === 'PARTICIPATION' ? p.kind === 'CARRIER' || p.kind === 'MATERIAL' : p.kind === tab);
+  const allParticipants = (context?.participants || []).filter(p => tab === 'PARTICIPATION' ? p.kind === 'CARRIER' || p.kind === 'MATERIAL' : p.kind === tab);
   const name = (id: string | null | undefined) => context?.participants.find(p => p.id === id)?.name || id || '—';
+  const metaOf = (p: SetupParticipant) => [p.affiliation?.carrierId ? name(p.affiliation.carrierId) : '', p.kind === 'DRIVER' ? (p.assignment?.truckId ? name(p.assignment.truckId) : '') : p.kind === 'TRUCK' ? [p.assignment?.driverId ? name(p.assignment.driverId) : '', p.allocation?.materialId ? name(p.allocation.materialId) : ''].filter(Boolean).join(' · ') : ''].filter(Boolean).join(' · ');
+  const needle = query.trim().toLowerCase();
+  const participants = needle ? allParticipants.filter(p => `${p.name} ${metaOf(p)}`.toLowerCase().includes(needle)) : allParticipants;
   return <section dir={direction} aria-label={t('setup.fleet')} className="min-w-0 space-y-4 rounded-2xl border border-stone-800 bg-stone-950 p-4 sm:p-5">
     {!context ? <div role={error ? 'alert' : 'status'}>{t(error ? 'setup.errors.read' : 'shared.status.loading')}{error && !action && <button className="ms-3 inline-flex h-11 items-center rounded-xl border border-stone-700 px-4 text-sm font-bold text-stone-200 hover:bg-stone-800" onClick={() => void load()}>{t('setup.retry')}</button>}</div> : <>
     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -57,24 +61,25 @@ export function FleetSetupWorkspace({ projectId, mutable, revision, isCurrent, a
     </div>
     <div role="tablist" className="flex flex-wrap gap-2">{(['DRIVER', 'TRUCK', 'PARTICIPATION'] as const).map(value => <button key={value} role="tab" aria-selected={tab === value} onClick={() => setTab(value)} className={`h-11 rounded-full border px-4 text-sm font-semibold ${tab === value ? 'border-amber-500 bg-amber-500/15 text-amber-300' : 'border-stone-700 text-stone-300 hover:bg-stone-800'}`}>{t(`setup.tab.${value}`)}</button>)}</div>
     {loading && <p role="status">{t('shared.status.loading')}</p>}
-    <p className="m-0 hidden text-xs text-stone-400 md:block">{t('setup.closure.tableScrollHint')}</p>
-    <div role="tabpanel" tabIndex={0} aria-label={t('ui3.fleet_table')} className="min-w-0 md:overflow-x-auto md:rounded-2xl md:border md:border-stone-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">
-      <table className="block w-full text-start text-sm md:table md:min-w-[48rem]"><thead className="hidden bg-stone-900 text-xs text-stone-400 md:table-header-group"><tr>{['identity', 'global', 'membership', 'carrier', 'current', 'state', 'actions'].map(key => <th key={key} className="px-3 py-2.5 text-start font-semibold">{t(`setup.${key}`)}</th>)}</tr></thead>
-        <tbody className="flex flex-col gap-3 md:table-row-group">{participants.map(p => {
+    <div className="flex flex-wrap items-center gap-2">
+      <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t('setup.search')} aria-label={t('setup.search')} className="h-11 min-w-0 flex-1 rounded-xl border border-stone-700 bg-stone-950 px-3 text-sm text-stone-100 placeholder:text-stone-500 focus:border-amber-500 focus:outline-none" />
+      <span className="shrink-0 rounded-full bg-stone-800 px-3 py-1 text-xs font-semibold text-stone-300">{t('setup.count', { count: participants.length })}</span>
+    </div>
+    <div role="tabpanel" tabIndex={0} aria-label={t('ui3.fleet_table')} className="min-w-0 overflow-hidden rounded-2xl border border-stone-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">
+      <table className="block w-full text-start text-sm"><thead className="sr-only"><tr>{['identity', 'membership', 'state', 'actions'].map(key => <th key={key}>{t(`setup.${key}`)}</th>)}</tr></thead>
+        <tbody className="block">{participants.map(p => {
           const row = context.fleet.rows.find(r => r.truckId === p.id);
           const integrity = Boolean(p.issue || row?.classification === 'INTEGRITY_ERROR');
-          return <tr key={`${p.kind}/${p.id}`} className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-2xl border border-stone-800 bg-stone-900 p-3 md:table-row md:rounded-none md:border-x-0 md:border-b-0 md:bg-transparent md:p-0">
-            <td className="col-span-2 md:px-3 md:py-3"><div className="text-base font-bold text-stone-50 md:text-sm">{p.name}</div></td>
-            <td className="text-stone-300 md:px-3 md:py-3"><span className="block text-xs text-stone-500 md:hidden">{t('setup.global')}</span>{t(`setup.status.${p.globalStatus || 'MISSING'}`)}</td>
-            <td className="text-stone-300 md:px-3 md:py-3"><span className="block text-xs text-stone-500 md:hidden">{t('setup.membership')}</span>{t(`setup.status.${p.membershipStatus}`)}</td>
-            <td className="text-stone-300 md:px-3 md:py-3"><span className="block text-xs text-stone-500 md:hidden">{t('setup.carrier')}</span>{name(p.affiliation?.carrierId)}{p.affiliation && <small className="block text-xs text-stone-400">{t(`setup.status.${p.affiliation.status}`)}</small>}</td>
-            <td className="text-stone-300 md:px-3 md:py-3"><span className="block text-xs text-stone-500 md:hidden">{t('setup.current')}</span>{p.kind === 'DRIVER' ? name(p.assignment?.truckId) : p.kind === 'TRUCK' ? <>{name(p.assignment?.driverId)}<br />{name(p.allocation?.materialId)}</> : '—'}</td>
-            <td className="col-span-2 space-y-1 md:px-3 md:py-3"><span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-semibold ${integrity ? 'border-rose-700 text-rose-300' : row?.classification === 'OPERATIONAL' ? 'border-emerald-700 text-emerald-300' : !p.eligible || row?.classification === 'INELIGIBLE' ? 'border-stone-500 text-stone-300' : 'border-amber-700 text-amber-300'}`}>{t(`setup.state.${integrity ? 'INTEGRITY_ERROR' : row?.classification || (p.eligible ? 'PARTIAL' : 'INELIGIBLE')}`)}</span>
-              {(!p.eligible || integrity) && <p className="m-0 text-xs text-stone-300">{t(integrity ? 'setup.errors.integrity' : 'setup.errors.ineligible')}</p>}
-              {row && <><small className="block text-xs text-stone-400">{t('setup.assignment')}: {t(row.assignmentEligible ? 'setup.usable' : 'setup.unavailable')}</small><small className="block text-xs text-stone-400">{t('setup.allocation')}: {t(row.allocationEligible ? 'setup.usable' : 'setup.unavailable')}</small>
-                {[...new Set(row.integrityIssues.map(issue => issue.category))].filter(category => category !== 'INTEGRITY' && category !== 'ELIGIBILITY').map((category, index) => <small className="block" key={index}>{t('setup.partial')}</small>)}</>}
+          const meta = metaOf(p);
+          const statusNote = [p.globalStatus && p.globalStatus !== 'ACTIVE' ? t(`setup.status.${p.globalStatus}`) : !p.globalStatus ? t('setup.status.MISSING') : '', p.membershipStatus !== 'ACTIVE' ? t(`setup.status.${p.membershipStatus}`) : '', p.affiliation && p.affiliation.status !== 'ACTIVE' ? t(`setup.status.${p.affiliation.status}`) : ''].filter(Boolean).join(' · ');
+          return <tr key={`${p.kind}/${p.id}`} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-stone-800 px-3 py-2.5 last:border-b-0 hover:bg-stone-900/60">
+            <td className="min-w-0 flex-1 basis-56"><div className="truncate font-bold text-stone-50">{p.name}</div>{meta && <div className="truncate text-xs text-stone-400">{meta}</div>}</td>
+            <td className={statusNote ? 'text-xs font-semibold text-amber-300' : 'sr-only'}>{statusNote || t(`setup.status.${p.membershipStatus}`)}</td>
+            <td className="shrink-0"><span title={row ? `${t('setup.assignment')}: ${t(row.assignmentEligible ? 'setup.usable' : 'setup.unavailable')} · ${t('setup.allocation')}: ${t(row.allocationEligible ? 'setup.usable' : 'setup.unavailable')}` : undefined} className={`inline-block whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold ${integrity ? 'border-rose-700 text-rose-300' : row?.classification === 'OPERATIONAL' ? 'border-emerald-700 text-emerald-300' : !p.eligible || row?.classification === 'INELIGIBLE' ? 'border-stone-500 text-stone-300' : 'border-amber-700 text-amber-300'}`}>{t(`setup.state.${integrity ? 'INTEGRITY_ERROR' : row?.classification || (p.eligible ? 'PARTIAL' : 'INELIGIBLE')}`)}</span>
+              {(!p.eligible || integrity) && <span className="ms-2 text-xs text-stone-300">{t(integrity ? 'setup.errors.integrity' : 'setup.errors.ineligible')}</span>}
+              {row && <span className="sr-only">{t('setup.assignment')}: {t(row.assignmentEligible ? 'setup.usable' : 'setup.unavailable')} {t('setup.allocation')}: {t(row.allocationEligible ? 'setup.usable' : 'setup.unavailable')}</span>}
             </td>
-            <td className="col-span-2 md:px-3 md:py-3">{(mutable||cleanupAllowed) && !loading && !integrity && <select aria-label={`${t('setup.actions')} ${p.name}`} value="" className={control} onChange={e => { if (e.target.value) openAction({ mode: e.target.value as Action['mode'], entity: p }); }}>
+            <td className="w-full sm:w-44 sm:shrink-0">{(mutable||cleanupAllowed) && !loading && !integrity && <select aria-label={`${t('setup.actions')} ${p.name}`} value="" className={control} onChange={e => { if (e.target.value) openAction({ mode: e.target.value as Action['mode'], entity: p }); }}>
               <option value="">{t('setup.manage')}</option>
               {mutable && p.membershipStatus !== 'ACTIVE' && <option value="REACTIVATE" disabled={!p.canReactivate}>{t('setup.reactivate')}</option>}
               {cleanupAllowed && <>{p.membershipStatus==='ACTIVE'&&<option value="SUSPEND">{t('rb2.suspend')}</option>}{p.membershipStatus!=='REMOVED'&&<option value="REMOVE">{t('rb2.remove')}</option>}</>}
@@ -84,7 +89,7 @@ export function FleetSetupWorkspace({ projectId, mutable, revision, isCurrent, a
             </select>}</td>
           </tr>;
         })}</tbody></table>
-      {!loading && !participants.length && <p className="m-0 rounded-xl border border-dashed border-stone-800 p-6 text-center text-sm text-stone-400 md:rounded-none md:border-0">{t('setup.empty')}</p>}
+      {!loading && !participants.length && <p className="m-0 p-6 text-center text-sm text-stone-400">{t('setup.empty')}</p>}
     </div>
     </>}
     {action && editorContext.current && <FleetCommandEditor key={`${action.mode}/${action.entity?.id || 'new'}`} projectId={projectId} context={context || editorContext.current} action={action} cleanupOnly={!mutable} readAvailable={Boolean(context) && !loading} isCurrent={isCurrent}
