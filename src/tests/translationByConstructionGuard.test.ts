@@ -995,7 +995,8 @@ describe('Batch 4 complete active presentation family', () => {
     const wizard = fs.readFileSync(path.resolve(process.cwd(), 'src/components/wizard/ProjectSetupWizard.tsx'), 'utf8');
     const csv = fs.readFileSync(path.resolve(process.cwd(), 'src/components/importCenter/ExcelCsvImportSection.tsx'), 'utf8');
     expect(wizard).toContain('batch4LayerLabel(t, layer.id, layer.labelAr)');
-    expect(wizard).toContain('batch4RosterStageLabel(t, def.stage, def.labelAr)');
+    // Internal stage label is shown under the four visible import steps.
+    expect(fs.readFileSync(path.resolve(process.cwd(), 'src/components/import/RosterJourneyStatus.tsx'), 'utf8')).toContain('batch4RosterStageLabel(t,stage,def?.labelAr??stage)');
     expect(wizard).toContain('batch4FieldLabel(t, opt.value, opt.labelAr)');
     expect(csv).toContain('batch4FieldLabel(t, String(opt.value), opt.labelAr)');
     expect(wizard).toContain('presentBatch4Message(syncNotice.text, t)');

@@ -312,7 +312,7 @@ export const RosterDriverTruckResolutionLayer: React.FC<RosterDriverTruckResolut
                           {group.matchedName && (
                             <div className="text-emerald-400 text-[10px] flex items-center gap-1 font-mono font-bold">
                               <Check className="w-3 h-3" />
-                              <span>{t('entityResolution.labels.matched_to_prefix')} {group.matchedName} ({group.matchedId})</span>
+                              <span>{t('entityResolution.labels.matched_to_prefix')} {group.matchedName}</span>
                             </div>
                           )}
 
@@ -390,7 +390,7 @@ export const RosterDriverTruckResolutionLayer: React.FC<RosterDriverTruckResolut
                                   <option value="">{t('entityResolution.labels.select_carrier_driver')}</option>
                                   {availableAlternateDrivers.map((d) => (
                                     <option key={d.driverId} value={d.driverId}>
-                                      {d.name || d.driverId} ({d.idNumber || d.driverId})
+                                      {d.name || d.idNumber}{d.name && d.idNumber ? ` (${d.idNumber})` : ''}
                                     </option>
                                   ))}
                                 </select>
@@ -481,7 +481,7 @@ export const RosterDriverTruckResolutionLayer: React.FC<RosterDriverTruckResolut
                           {group.matchedName && (
                             <div className="text-emerald-400 text-[10px] flex items-center gap-1 font-mono font-bold">
                               <Check className="w-3 h-3" />
-                              <span>{t('entityResolution.labels.matched_to_prefix')} {group.matchedName} ({group.matchedId})</span>
+                              <span>{t('entityResolution.labels.matched_to_prefix')} {group.matchedName}</span>
                             </div>
                           )}
 
@@ -559,7 +559,7 @@ export const RosterDriverTruckResolutionLayer: React.FC<RosterDriverTruckResolut
                                   <option value="">{t('entityResolution.labels.select_carrier_truck')}</option>
                                   {availableAlternateTrucks.map((t) => (
                                     <option key={t.truckId} value={t.truckId}>
-                                      {t.plate || t.truckId} ({t.truckType || t.truckId})
+                                      {t.plate}{t.truckType ? ` (${t.truckType})` : ''}
                                     </option>
                                   ))}
                                 </select>
