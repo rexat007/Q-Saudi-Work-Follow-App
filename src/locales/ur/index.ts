@@ -783,6 +783,8 @@ export const urTranslations: TranslationDictionary = {
   "setup.manageAssignment": "ڈرائیور اور ٹرک کی تفویض کا انتظام",
   "setup.manageAllocation": "مواد کی تخصیص کا انتظام",
   "setup.empty": "ابھی پروجیکٹ میں کوئی شرکت نہیں۔",
+  "setup.search": "نام، پلیٹ یا کیریئر سے تلاش کریں",
+  "setup.count": "{count} آئٹمز",
   "setup.assignment": "ڈرائیور کی تفویض",
   "setup.allocation": "مواد کی تخصیص",
   "setup.usable": "اہل",
