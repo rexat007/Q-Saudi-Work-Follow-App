@@ -1,4 +1,6 @@
 import { tripCommandErrorKey } from '../../i18n/tripCommandErrors';
+import { tripNames, shortId } from '../../ui/tripNames';
+import { statusLabel } from '../../ui/statusLabels';
 import { TRIP_COMMANDS } from '../../types/tripCommands';
 import { operationalTripProjection } from '../../utils/operationalTripProjection';
 import { filterProjectScope } from '../../utils/projectScope';
@@ -58,7 +60,7 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
   onTripUpdated,
   onNotification
 }) => {
-  const { t, isRTL } = useI18n();
+  const { t, isRTL, locale } = useI18n();
   const operationalMessage = (message: string) => tripCommandErrorKey(message) ? t(tripCommandErrorKey(message)!) : presentOperationalMessage(message, t);
   const { isOnline } = useOnlineStatus();
 
@@ -559,15 +561,15 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
   // =========================================================================
   if (!isAuthorized) {
     return (
-      <div className="bg-white rounded-2xl border border-rose-200 p-8 text-center max-w-xl mx-auto my-12 shadow-sm" dir={isRTL ? 'rtl' : 'ltr'}>
-        <div className="w-16 h-16 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center mx-auto mb-4 border border-rose-200">
+      <div className="bg-stone-900 rounded-2xl border border-rose-500/30 p-8 text-center max-w-xl mx-auto my-12 shadow-sm" dir={isRTL ? 'rtl' : 'ltr'}>
+        <div className="w-16 h-16 rounded-2xl bg-rose-500/15 text-rose-300 flex items-center justify-center mx-auto mb-4 border border-rose-500/30">
           <ShieldAlert className="w-8 h-8" />
         </div>
-        <h2 className="text-lg font-bold text-stone-900 mb-2">{t("field_operations.unloading_unauthorized_title")}</h2>
-        <p className="text-xs text-stone-600 mb-6 leading-relaxed">
-          {t("operations.your_current_role_2")}<span className="font-bold text-rose-700 font-mono">{authContext.role}</span>{t("operations.cannot_complete_receiving_weights_or_close_unloaded_trips_this")}</p>
-        <div className="bg-stone-50 rounded-xl p-3 border border-stone-200 text-xs text-stone-500 font-mono">
-          {t("operations.user")}{authContext.displayName} ({authContext.userId})
+        <h2 className="text-lg font-bold text-stone-50 mb-2">{t("field_operations.unloading_unauthorized_title")}</h2>
+        <p className="text-xs text-stone-300 mb-6 leading-relaxed">
+          {t("operations.your_current_role_2")}<span className="font-bold text-rose-300">{t(`navigation.roles.${String(authContext.role).toLowerCase()}`)}</span>{t("operations.cannot_complete_receiving_weights_or_close_unloaded_trips_this")}</p>
+        <div className="bg-stone-950/60 rounded-xl p-3 border border-stone-800 text-xs text-stone-400 font-mono">
+          {t("operations.user")}{authContext.displayName}
         </div>
       </div>
     );
@@ -597,35 +599,35 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
               </p>
             </div>
           </div>
-          <span className="bg-white text-stone-900 text-xs font-black px-3 py-1.5 rounded-xl uppercase tracking-wider shrink-0">
+          <span className="bg-stone-900 text-stone-50 text-xs font-black px-3 py-1.5 rounded-xl uppercase tracking-wider shrink-0">
             {activeTrip.status}
           </span>
         </div>
 
         {/* Destination Weighbridge Ticket Summary */}
-        <div className="bg-white rounded-2xl border-2 border-stone-300 p-6 shadow-sm space-y-6">
-          <div className="border-b border-stone-200 pb-4 flex items-center justify-between">
+        <div className="bg-stone-900 rounded-2xl border-2 border-stone-700 p-6 shadow-sm space-y-6">
+          <div className="border-b border-stone-800 pb-4 flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-stone-900 text-base">{t("field_operations.receive_receipt_title")}</h3>
-              <p className="text-xs text-stone-500 mt-0.5">{t("field_operations.receive_receipt_sub")}</p>
+              <h3 className="font-bold text-stone-50 text-base">{t("field_operations.receive_receipt_title")}</h3>
+              <p className="text-xs text-stone-400 mt-0.5">{t("field_operations.receive_receipt_sub")}</p>
             </div>
-            <span className="text-xs text-stone-500 font-mono">{activeTrip.unloadTime?.slice(0, 19).replace('T', ' ')}</span>
+            <span className="text-xs text-stone-400 font-mono">{activeTrip.unloadTime?.slice(0, 19).replace('T', ' ')}</span>
           </div>
 
           {/* Weight & Variance Comparison Card */}
           <div className="grid grid-cols-3 gap-3 text-center">
-            <div className="bg-stone-50 p-3.5 rounded-xl border border-stone-200">
-              <span className="text-[11px] text-stone-500 block mb-1">{t("operations.origin_net_weight")}</span>
-              <span className="text-lg sm:text-xl font-black text-stone-900 font-mono">{activeTrip.netWeight.toLocaleString()}</span>
-              <span className="text-[10px] text-stone-400 block">{t("shared.units.kg")}</span>
+            <div className="bg-stone-950/60 p-3.5 rounded-xl border border-stone-800">
+              <span className="text-[11px] text-stone-400 block mb-1">{t("operations.origin_net_weight")}</span>
+              <span className="text-lg sm:text-xl font-black text-stone-50 font-mono">{activeTrip.netWeight.toLocaleString()}</span>
+              <span className="text-[10px] text-stone-500 block">{t("shared.units.kg")}</span>
             </div>
-            <div className="bg-stone-50 p-3.5 rounded-xl border border-stone-200">
-              <span className="text-[11px] text-stone-500 block mb-1">{t("operations.receiving_net_weight")}</span>
-              <span className="text-lg sm:text-xl font-black text-stone-900 font-mono">{activeTrip.destNetWeight?.toLocaleString()}</span>
-              <span className="text-[10px] text-stone-400 block">{t("shared.units.kg")}</span>
+            <div className="bg-stone-950/60 p-3.5 rounded-xl border border-stone-800">
+              <span className="text-[11px] text-stone-400 block mb-1">{t("operations.receiving_net_weight")}</span>
+              <span className="text-lg sm:text-xl font-black text-stone-50 font-mono">{activeTrip.destNetWeight?.toLocaleString()}</span>
+              <span className="text-[10px] text-stone-500 block">{t("shared.units.kg")}</span>
             </div>
             <div className={`p-3.5 rounded-xl border ${
-              isOut ? 'bg-rose-50 border-rose-300 text-rose-900' : 'bg-emerald-50 border-emerald-300 text-emerald-950'
+              isOut ? 'bg-rose-500/10 border-rose-500/40 text-rose-300' : 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300'
             }`}>
               <span className="text-[11px] font-bold block mb-1">{t("operations.scale_variance")}</span>
               <span className="text-lg sm:text-xl font-black font-mono">
@@ -639,12 +641,12 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
 
           {/* Exception Details Callout if created */}
           {isOut && completionResult.exceptionCreated && (
-            <div className="bg-amber-50 border border-amber-300 rounded-xl p-4 text-xs text-amber-950 space-y-1.5">
-              <div className="flex items-center gap-2 font-bold text-amber-900">
-                <AlertTriangle className="w-4 h-4 text-amber-700" />
-                <span>{t("operations.official_control_exception_created_number")}{completionResult.exceptionCreated.exceptionId}</span>
+            <div className="bg-amber-500/10 border border-amber-500/40 rounded-xl p-4 text-xs text-amber-300 space-y-1.5">
+              <div className="flex items-center gap-2 font-bold text-amber-300">
+                <AlertTriangle className="w-4 h-4 text-amber-300" />
+                <span>{t("operations.official_control_exception_created_number")}{shortId(completionResult.exceptionCreated.exceptionId)}</span>
               </div>
-              <p className="text-[11px] leading-relaxed text-amber-900">
+              <p className="text-[11px] leading-relaxed text-amber-300">
                 {completionResult.exceptionCreated.reasonAr}
               </p>
             </div>
@@ -654,7 +656,7 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
           <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
             <button
               onClick={handleResetForNextTruck}
-              className="w-full sm:flex-1 py-3.5 px-4 bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2"
+              className="w-full sm:flex-1 py-3.5 px-4 bg-amber-500 hover:bg-amber-400 active:bg-amber-400 text-stone-950 rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2"
             >
               <RotateCcw className="w-4 h-4" />
               <span>{t("operations.receive_next_inbound_truck")}</span>
@@ -671,27 +673,27 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
   return (
     <div className="max-w-6xl mx-auto space-y-6 text-right pb-12" dir={isRTL ? 'rtl' : 'ltr'}>
       {/* Top Station Identity Banner */}
-      <div className="bg-white rounded-2xl border border-stone-200/80 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-stone-900 rounded-2xl border border-stone-800 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-800 border border-amber-500/20 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-300 border border-amber-500/20 flex items-center justify-center shrink-0">
             <Scale className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-base sm:text-lg font-black text-stone-900">{t("field_operations.unloading_station_title")}</h1>
-              <span className="bg-emerald-100 text-emerald-900 text-xs px-2.5 py-0.5 rounded-full font-bold">
+              <h1 className="text-base sm:text-lg font-black text-stone-50">{t("field_operations.unloading_station_title")}</h1>
+              <span className="bg-emerald-500/15 text-emerald-300 text-xs px-2.5 py-0.5 rounded-full font-bold">
                 {t("field_operations.unloading_operator")}
               </span>
             </div>
-            <p className="text-xs text-stone-500 mt-0.5">
+            <p className="text-xs text-stone-400 mt-0.5">
               {t("field_operations.unloading_station_desc")}</p>
           </div>
         </div>
 
         {/* Quick Stats: In-Transit Count */}
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-800 border border-stone-200">
-            <Truck className="w-3.5 h-3.5 text-amber-600" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-stone-800 text-stone-100 border border-stone-800">
+            <Truck className="w-3.5 h-3.5 text-amber-400" />
             <span>{t("operations.trucks_in_transit")}{inboundTrips.length}</span>
           </span>
         </div>
@@ -704,18 +706,18 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
         {/* SECTION 1: IDENTIFY & MATCH (البحث السريع + قائمة الشاحنات في المسار) */}
         {/* ========================================================================= */}
         <div className="lg:col-span-6 space-y-5">
-          <div className="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+          <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs space-y-4">
+            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center">1</span>
-                <h2 className="font-bold text-stone-900 text-sm">{t("field_operations.identify_unloading")}</h2>
+                <span className="w-6 h-6 rounded-full bg-amber-500 text-stone-950 text-xs font-bold flex items-center justify-center">1</span>
+                <h2 className="font-bold text-stone-50 text-sm">{t("field_operations.identify_unloading")}</h2>
               </div>
-              <span className="text-[11px] text-stone-400">{t("field_operations.barcode_or_select")}</span>
+              <span className="text-[11px] text-stone-500">{t("field_operations.barcode_or_select")}</span>
             </div>
 
             {/* Fast Search Input */}
             <div className="space-y-2">
-              <label className="block text-xs font-bold text-stone-700">
+              <label className="block text-xs font-bold text-stone-200">
                 {t("field_operations.search_trip_input_label")}</label>
               <div className="flex gap-2">
                 <div className="relative flex-1">
@@ -725,14 +727,14 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
                     onChange={(e) => setSearchQuery(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleSearchTrip()}
                     placeholder={t("field_operations.search_placeholder")}
-                    className="w-full bg-stone-50 border border-stone-300 rounded-xl ps-9 pe-4 py-3 text-xs font-mono font-bold text-stone-900 focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                    className="w-full bg-stone-950/60 border border-stone-700 rounded-xl ps-9 pe-4 py-3 text-xs font-mono font-bold text-stone-50 focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
                   />
-                  <Search className="w-4 h-4 text-stone-400 absolute start-3 top-3.5" />
+                  <Search className="w-4 h-4 text-stone-500 absolute start-3 top-3.5" />
                 </div>
                 <button
                   type="button"
                   onClick={() => handleSearchTrip()}
-                  className="px-4 py-3 bg-stone-900 hover:bg-black text-white rounded-xl text-xs font-bold transition-all shrink-0"
+                  className="px-4 py-3 bg-stone-900 hover:bg-stone-700 text-white rounded-xl text-xs font-bold transition-all shrink-0"
                 >
                   {t("field_operations.search_button")}</button>
               </div>
@@ -741,15 +743,15 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
               {searchFeedback && (
                 <div className={`p-2.5 rounded-xl text-xs flex items-center gap-2 ${
                   searchFeedback.status === 'CONTINUE'
-                    ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
+                    ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30'
                     : searchFeedback.status === 'SECURITY'
-                    ? 'bg-amber-50 text-amber-950 border border-amber-300'
-                    : 'bg-rose-50 text-rose-900 border border-rose-200'
+                    ? 'bg-amber-500/10 text-amber-300 border border-amber-500/40'
+                    : 'bg-rose-500/10 text-rose-300 border border-rose-500/30'
                 }`}>
                   {searchFeedback.status === 'CONTINUE' ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                   ) : (
-                    <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
+                    <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0" />
                   )}
                   <span>{searchFeedback.message}</span>
                 </div>
@@ -759,13 +761,13 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
             {/* In-Transit Quick Picker (Zero Typing!) */}
             <div className="pt-1">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-stone-700">{t("operations.arriving_and_dispatched_trucks_tap_to_select")}</span>
-                <span className="text-[10px] text-stone-400">{inboundTrips.length} {t("operations.truck")}</span>
+                <span className="text-xs font-bold text-stone-200">{t("operations.arriving_and_dispatched_trucks_tap_to_select")}</span>
+                <span className="text-[10px] text-stone-500">{inboundTrips.length} {t("operations.truck")}</span>
               </div>
 
               <div className="space-y-2 max-h-56 overflow-y-auto p-0.5">
                 {inboundTrips.length === 0 ? (
-                  <p className="text-xs text-stone-400 py-4 text-center">{t("field_operations.no_inbound_trips")}</p>
+                  <p className="text-xs text-stone-500 py-4 text-center">{t("field_operations.no_inbound_trips")}</p>
                 ) : (
                   inboundTrips.map(trip => {
                     const isSelected = activeTrip?.tripId === trip.tripId;
@@ -779,23 +781,23 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
                         }}
                         className={`w-full p-3 rounded-xl border text-right transition-all flex items-center justify-between ${
                           isSelected
-                            ? 'bg-amber-50/80 border-amber-600 ring-2 ring-amber-500/20 text-amber-950'
-                            : 'bg-white border-stone-200 text-stone-700 hover:bg-stone-50'
+                            ? 'bg-amber-500/10 border-amber-600 ring-2 ring-amber-500/20 text-amber-300'
+                            : 'bg-stone-900 border-stone-800 text-stone-200 hover:bg-stone-800'
                         }`}
                       >
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-mono font-bold text-xs text-stone-900">{trip.tripSerial}</span>
+                            <span className="font-mono font-bold text-xs text-stone-50">{trip.tripSerial}</span>
                             <span className={`text-[10px] px-2 py-0.2 rounded font-bold ${
-                              trip.status === 'IN_TRANSIT' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'
+                              trip.status === 'IN_TRANSIT' ? 'bg-amber-500/15 text-amber-300' : 'bg-sky-500/15 text-sky-300'
                             }`}>
-                              {trip.status}
+                              {statusLabel('trip', trip.status, locale).text}
                             </span>
                           </div>
-                          <span className="text-[11px] text-stone-500 block mt-0.5 font-mono">
-                            {trip.truckId} {t("operations.net")}{trip.netWeight.toLocaleString()} {t("shared.units.kg")}</span>
+                          <span className="text-[11px] text-stone-400 block mt-0.5 font-mono">
+                            {tripNames(trip).truck} {t("operations.net")}{trip.netWeight.toLocaleString()} {t("shared.units.kg")}</span>
                         </div>
-                        {isSelected && <Check className="w-4 h-4 text-amber-600 shrink-0" />}
+                        {isSelected && <Check className="w-4 h-4 text-amber-400 shrink-0" />}
                       </button>
                     );
                   })
@@ -806,42 +808,42 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
 
           {/* Active Trip Cargo Card */}
           {activeTrip && (
-            <div className="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-xs space-y-3">
-              <div className="flex items-center justify-between border-b border-stone-100 pb-2.5">
-                <span className="text-xs font-bold text-stone-900 flex items-center gap-1.5">
-                  <Truck className="w-4 h-4 text-amber-700" />
+            <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs space-y-3">
+              <div className="flex items-center justify-between border-b border-stone-800 pb-2.5">
+                <span className="text-xs font-bold text-stone-50 flex items-center gap-1.5">
+                  <Truck className="w-4 h-4 text-amber-300" />
                   <span>{t("operations.origin_shipment_details")}</span>
                 </span>
-                <span className="text-[10px] font-mono text-stone-500">{t("operations.ticket")}{activeTrip.ticketId}</span>
+                <span className="text-[10px] font-mono text-stone-400">{t("operations.ticket")}{activeTrip.ticketId}</span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 text-xs bg-stone-50 p-3 rounded-xl border border-stone-200">
+              <div className="grid grid-cols-2 gap-3 text-xs bg-stone-950/60 p-3 rounded-xl border border-stone-800">
                 <div>
-                  <span className="text-stone-400 block text-[10px]">{t("operations.truck_plate")}</span>
-                  <span className="font-bold text-stone-900 font-mono">{activeTrip.truckId}</span>
+                  <span className="text-stone-500 block text-[10px]">{t("operations.truck_plate")}</span>
+                  <span className="font-bold text-stone-50 font-mono">{tripNames(activeTrip).truck}</span>
                 </div>
                 <div>
-                  <span className="text-stone-400 block text-[10px]">{t("entityResolution.labels.carrier_3")}</span>
-                  <span className="font-bold text-stone-900 truncate block">{activeTrip.carrierId}</span>
+                  <span className="text-stone-500 block text-[10px]">{t("entityResolution.labels.carrier_3")}</span>
+                  <span className="font-bold text-stone-50 truncate block">{tripNames(activeTrip).carrier}</span>
                 </div>
                 <div>
-                  <span className="text-stone-400 block text-[10px]">{t("entityResolution.labels.driver_2")}</span>
-                  <span className="font-bold text-stone-900 truncate block">{activeTrip.driverId}</span>
+                  <span className="text-stone-500 block text-[10px]">{t("entityResolution.labels.driver_2")}</span>
+                  <span className="font-bold text-stone-50 truncate block">{tripNames(activeTrip).driver}</span>
                 </div>
                 <div>
-                  <span className="text-stone-400 block text-[10px]">{t("field_operations.supplied_material")}</span>
-                  <span className="font-bold text-stone-900 truncate block">{activeTrip.materialId}</span>
+                  <span className="text-stone-500 block text-[10px]">{t("field_operations.supplied_material")}</span>
+                  <span className="font-bold text-stone-50 truncate block">{tripNames(activeTrip).material}</span>
                 </div>
               </div>
 
-              <div className="bg-amber-50 p-3 rounded-xl border border-amber-200 flex items-center justify-between">
+              <div className="bg-amber-500/10 p-3 rounded-xl border border-amber-500/30 flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] font-bold text-amber-950 block">{t("operations.origin_net_weight_2")}</span>
-                  <span className="text-[10px] text-amber-700 block">{t("operations.recorded_by_the_origin_scale")}</span>
+                  <span className="text-[11px] font-bold text-amber-300 block">{t("operations.origin_net_weight_2")}</span>
+                  <span className="text-[10px] text-amber-300 block">{t("operations.recorded_by_the_origin_scale")}</span>
                 </div>
                 <div className="text-left font-mono">
-                  <div className="text-lg font-black text-amber-950">{activeTrip.netWeight.toLocaleString()} {t("shared.units.kg")}</div>
-                  <div className="text-[11px] text-amber-800 font-semibold">({(activeTrip.netWeight / 1000).toFixed(3)} {t("operations.tons")}</div>
+                  <div className="text-lg font-black text-amber-300">{activeTrip.netWeight.toLocaleString()} {t("shared.units.kg")}</div>
+                  <div className="text-[11px] text-amber-300 font-semibold">({(activeTrip.netWeight / 1000).toFixed(3)} {t("operations.tons")}</div>
                 </div>
               </div>
             </div>
@@ -853,25 +855,25 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
         {/* ========================================================================= */}
         <div className="lg:col-span-6 space-y-5">
           {!activeTrip ? (
-            <div className="bg-white rounded-2xl border border-dashed border-stone-300 p-12 text-center text-stone-400">
+            <div className="bg-stone-900 rounded-2xl border border-dashed border-stone-700 p-12 text-center text-stone-500">
               <Scale className="w-12 h-12 mx-auto mb-3 text-stone-300" />
-              <p className="text-sm font-bold text-stone-600">{t("field_operations.select_trip_prompt")}</p>
-              <p className="text-xs text-stone-400 mt-1">{t("field_operations.select_trip_subprompt")}</p>
+              <p className="text-sm font-bold text-stone-300">{t("field_operations.select_trip_prompt")}</p>
+              <p className="text-xs text-stone-500 mt-1">{t("field_operations.select_trip_subprompt")}</p>
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-xs space-y-5">
-              <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+            <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs space-y-5">
+              <div className="flex items-center justify-between border-b border-stone-800 pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center">2</span>
-                  <h2 className="font-bold text-stone-900 text-sm">{t("field_operations.capture_validate_dest")}</h2>
+                  <span className="w-6 h-6 rounded-full bg-amber-500 text-stone-950 text-xs font-bold flex items-center justify-center">2</span>
+                  <h2 className="font-bold text-stone-50 text-sm">{t("field_operations.capture_validate_dest")}</h2>
                 </div>
                 {/* Weight Mode Switcher */}
-                <div className="flex items-center bg-stone-100 p-1 rounded-lg text-xs font-bold">
+                <div className="flex items-center bg-stone-800 p-1 rounded-lg text-xs font-bold">
                   <button
                     type="button"
                     onClick={() => setWeightEntryMode('DIRECT')}
                     className={`px-2.5 py-1 rounded-md transition-all ${
-                      weightEntryMode === 'DIRECT' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-500'
+                      weightEntryMode === 'DIRECT' ? 'bg-stone-900 text-stone-50 shadow-xs' : 'text-stone-400'
                     }`}
                   >
                     {t("field_operations.direct_net_btn")}</button>
@@ -879,7 +881,7 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
                     type="button"
                     onClick={() => setWeightEntryMode('DUAL_SCALE')}
                     className={`px-2.5 py-1 rounded-md transition-all ${
-                      weightEntryMode === 'DUAL_SCALE' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-500'
+                      weightEntryMode === 'DUAL_SCALE' ? 'bg-stone-900 text-stone-50 shadow-xs' : 'text-stone-400'
                     }`}
                   >
                     {t("field_operations.gross_tare_btn")}</button>
@@ -889,32 +891,32 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
               {/* Weight Inputs */}
               {weightEntryMode === 'DUAL_SCALE' ? (
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-stone-50 p-3 rounded-xl border border-stone-200 space-y-1">
-                    <label className="text-[11px] font-bold text-stone-700 block">{t("field_operations.arrival_gross_kg")}</label>
+                  <div className="bg-stone-950/60 p-3 rounded-xl border border-stone-800 space-y-1">
+                    <label className="text-[11px] font-bold text-stone-200 block">{t("field_operations.arrival_gross_kg")}</label>
                     <input
                       type="number"
                       value={destGrossInput || ''}
                       onChange={(e) => { setAcceptOriginNet(false); setDestGrossInput(Number(e.target.value)); }}
-                      className="w-full bg-white border border-stone-300 rounded-lg p-2.5 text-base font-black font-mono text-stone-900"
+                      className="w-full bg-stone-900 border border-stone-700 rounded-lg p-2.5 text-base font-black font-mono text-stone-50"
                     />
                   </div>
-                  <div className="bg-stone-50 p-3 rounded-xl border border-stone-200 space-y-1">
-                    <label className="text-[11px] font-bold text-stone-700 block">{t("field_operations.tare_after_unload_kg")}</label>
+                  <div className="bg-stone-950/60 p-3 rounded-xl border border-stone-800 space-y-1">
+                    <label className="text-[11px] font-bold text-stone-200 block">{t("field_operations.tare_after_unload_kg")}</label>
                     <input
                       type="number"
                       value={destTareInput || ''}
                       onChange={(e) => { setAcceptOriginNet(false); setDestTareInput(Number(e.target.value)); }}
-                      className="w-full bg-white border border-stone-300 rounded-lg p-2.5 text-base font-black font-mono text-stone-900"
+                      className="w-full bg-stone-900 border border-stone-700 rounded-lg p-2.5 text-base font-black font-mono text-stone-50"
                     />
                   </div>
                 </div>
               ) : (
-                <div className="bg-stone-50 p-4 rounded-xl border border-stone-200/80 space-y-3">
+                <div className="bg-stone-950/60 p-4 rounded-xl border border-stone-800 space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-stone-800">
+                    <label className="text-xs font-bold text-stone-100">
                       {t("field_operations.dest_net_weight")}
                     </label>
-                    <span className="text-[10px] text-stone-400 font-mono">KG</span>
+                    <span className="text-[10px] text-stone-500 font-mono">KG</span>
                   </div>
 
                   <div className="flex items-center gap-3">
@@ -922,13 +924,13 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
                       type="number"
                       value={destNetWeightInput || ''}
                       onChange={(e) => { setAcceptOriginNet(false); setDestNetWeightInput(e.target.value === '' ? '' : Number(e.target.value)); }}
-                      className="flex-1 bg-white border border-stone-300 rounded-xl px-4 py-3 text-xl font-black text-stone-900 font-mono focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                      className="flex-1 bg-stone-900 border border-stone-700 rounded-xl px-4 py-3 text-xl font-black text-stone-50 font-mono focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
                     />
                     <div className="flex items-center gap-1">
                       <button
                         type="button"
                         onClick={() => setDestNetWeightInput(prev => typeof prev === 'number' ? Math.max(0, prev - 100) : 0)}
-                        className="w-10 h-10 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-700 font-bold"
+                        className="w-10 h-10 rounded-xl bg-stone-900 border border-stone-800 hover:bg-stone-800 flex items-center justify-center text-stone-200 font-bold"
                         title={t("field_operations.adjust_minus_100")}
                       >
                         <Minus className="w-4 h-4" />
@@ -936,7 +938,7 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setDestNetWeightInput(prev => typeof prev === 'number' ? prev + 100 : 100)}
-                        className="w-10 h-10 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-700 font-bold"
+                        className="w-10 h-10 rounded-xl bg-stone-900 border border-stone-800 hover:bg-stone-800 flex items-center justify-center text-stone-200 font-bold"
                         title={t("field_operations.adjust_plus_100")}
                       >
                         <Plus className="w-4 h-4" />
@@ -946,17 +948,17 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
 
                   {/* Quick Tolerance Simulation Presets */}
                   <div className="flex gap-2 flex-wrap pt-1">
-                    <span className="text-[10px] text-stone-400 py-1">{t("operations.simulation")}</span>
+                    <span className="text-[10px] text-stone-500 py-1">{t("operations.simulation")}</span>
                     <button
                       type="button"
                       onClick={() => setDestNetWeightInput(activeTrip.netWeight - 150)}
-                      className="text-[10px] bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded font-semibold"
+                      className="text-[10px] bg-stone-900 hover:bg-emerald-500/10 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded font-semibold"
                     >
                       {t("operations.acceptable_variance_150_kg")}</button>
                     <button
                       type="button"
                       onClick={() => setDestNetWeightInput(activeTrip.netWeight - 2500)}
-                      className="text-[10px] bg-white hover:bg-rose-50 text-rose-800 border border-rose-300 px-2 py-0.5 rounded font-semibold"
+                      className="text-[10px] bg-stone-900 hover:bg-rose-500/10 text-rose-300 border border-rose-500/40 px-2 py-0.5 rounded font-semibold"
                     >
                       {t("operations.excessive_variance_2_500_kg")}</button>
                   </div>
@@ -966,51 +968,51 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
               {/* ========================================================================= */}
               {/* EXPLICIT BUTTON: ACCEPT ORIGIN NET AS DESTINATION (DECISION RECORDING) */}
               {/* ========================================================================= */}
-              <div className="bg-stone-50 border border-stone-200 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="bg-stone-950/60 border border-stone-800 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="text-right">
-                  <span className="text-xs font-bold text-stone-800 block">{t("operations.match_origin_weight_directly")}</span>
-                  <span className="text-[10px] text-stone-500 block">{t("operations.approve_origin_weight_when_no_destination_scale_is_available")}</span>
+                  <span className="text-xs font-bold text-stone-100 block">{t("operations.match_origin_weight_directly")}</span>
+                  <span className="text-[10px] text-stone-400 block">{t("operations.approve_origin_weight_when_no_destination_scale_is_available")}</span>
                 </div>
                 <button
                   type="button"
                   onClick={handleAcceptOriginNet}
-                  className="w-full sm:w-auto px-4 py-2 bg-white hover:bg-stone-100 text-stone-900 border border-stone-300 rounded-xl text-xs font-bold transition-all shrink-0 shadow-2xs"
+                  className="w-full sm:w-auto px-4 py-2 bg-stone-900 hover:bg-stone-800 text-stone-50 border border-stone-700 rounded-xl text-xs font-bold transition-all shrink-0 shadow-2xs"
                 >
                   {t("operations.approve_origin_net_as_receiving_weight")}</button>
               </div>
 
               {/* Live Variance Calculation & Tolerance Gauge */}
               <div className={`p-4 rounded-xl border space-y-2 ${
-                isOutOfTolerance ? 'bg-rose-50/70 border-rose-200' : 'bg-emerald-50/70 border-emerald-200'
+                isOutOfTolerance ? 'bg-rose-500/10 border-rose-500/30' : 'bg-emerald-500/10 border-emerald-500/30'
               }`}>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     {isOutOfTolerance ? (
-                      <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0" />
+                      <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0" />
                     ) : (
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                     )}
                     <div>
-                      <span className="text-xs font-bold text-stone-900 block">{t("operations.calculated_weight_variance")}</span>
-                      <span className="text-[10px] text-stone-500">
+                      <span className="text-xs font-bold text-stone-50 block">{t("operations.calculated_weight_variance")}</span>
+                      <span className="text-[10px] text-stone-400">
                         {t("operations.allowed_tolerance")}{tolerancePercent}{t("operations.maximum")}{effectiveTolerance.toLocaleString()} {t("operations.kg")}</span>
                     </div>
                   </div>
                   <div className="text-left font-mono">
-                    <div className={`text-xl font-black ${isOutOfTolerance ? 'text-rose-900' : 'text-emerald-950'}`}>
+                    <div className={`text-xl font-black ${isOutOfTolerance ? 'text-rose-300' : 'text-emerald-300'}`}>
                       {liveVariance !== null && liveVariance > 0 ? `+${liveVariance.toLocaleString()}` : liveVariance?.toLocaleString()} {t("shared.units.kg")}</div>
-                    <div className="text-xs font-bold text-stone-600">
+                    <div className="text-xs font-bold text-stone-300">
                       {liveVariancePct !== null ? `${liveVariancePct}%` : '0%'}
                     </div>
                   </div>
                 </div>
 
-                <div className="text-[11px] font-semibold text-stone-600">
+                <div className="text-[11px] font-semibold text-stone-300">
                   {isOutOfTolerance ? (
-                    <span className="text-rose-800">
+                    <span className="text-rose-300">
                       {t("field_operations.variance_warning_excess")}</span>
                   ) : (
-                    <span className="text-emerald-800">
+                    <span className="text-emerald-300">
                       {t("field_operations.variance_ok")}</span>
                   )}
                 </div>
@@ -1018,13 +1020,13 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
 
               {/* Notes Input */}
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">{t("field_operations.unloader_notes_label")}</label>
+                <label className="block text-xs font-bold text-stone-200 mb-1">{t("field_operations.unloader_notes_label")}</label>
                 <input
                   type="text"
                   value={notesInput}
                   onChange={(e) => setNotesInput(e.target.value)}
                   placeholder={t("field_operations.unloader_notes_placeholder")}
-                  className="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                  className="w-full bg-stone-950/60 border border-stone-700 rounded-xl px-3.5 py-2.5 text-xs text-stone-100 focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
                 />
               </div>
 
@@ -1036,7 +1038,7 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
                   <button
                     type="button"
                     onClick={handleRecordArrival}
-                    className="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center justify-center gap-2 min-h-[48px]"
+                    className="w-full py-3.5 px-4 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center justify-center gap-2 min-h-[48px]"
                   >
                     <Clock className="w-4 h-4" />
                     <span>{t("operations.record_truck_arrival_at_site_arrived")}</span>
@@ -1047,7 +1049,7 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
                   <button
                     type="button"
                     onClick={handleStartUnloading}
-                    className="w-full py-3.5 px-4 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center justify-center gap-2 min-h-[48px]"
+                    className="w-full py-3.5 px-4 bg-amber-500 hover:bg-amber-400 text-stone-950 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center justify-center gap-2 min-h-[48px]"
                   >
                     <Boxes className="w-4 h-4" />
                     <span>{t("operations.start_unloading_at_site_unloading")}</span>
@@ -1063,8 +1065,8 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
                     activeTrip.status === 'UNLOADING'
                       ? 'bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white'
                       : activeTrip.status === 'COMPLETED'
-                      ? 'bg-stone-200 text-stone-500 cursor-default'
-                      : 'bg-stone-200 text-stone-400 cursor-not-allowed border border-stone-300'
+                      ? 'bg-stone-700 text-stone-400 cursor-default'
+                      : 'bg-stone-700 text-stone-500 cursor-not-allowed border border-stone-700'
                   }`}
                 >
                   {isSubmitting ? (
@@ -1074,7 +1076,7 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
                     </>
                   ) : activeTrip.status === 'COMPLETED' ? (
                     <>
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                      <CheckCircle2 className="w-5 h-5 text-emerald-400" />
                       <span>{t("operations.trip_already_unloaded_and_completed_completed")}</span>
                     </>
                   ) : (

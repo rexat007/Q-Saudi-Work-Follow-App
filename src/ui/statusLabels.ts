@@ -44,7 +44,30 @@ const EXCEPTION: Record<string, Label> = {
   REJECTED: { ar: 'مرفوض', en: 'Rejected', ur: 'مسترد', tone: 'neutral' },
 };
 
-export const STATUS_LABELS = { project: PROJECT, trip: TRIP, exception: EXCEPTION } as const;
+const EXCEPTION_TYPE: Record<string, Label> = {
+  WEIGHT_VARIANCE: { ar: 'فرق في الوزن', en: 'Weight variance', ur: 'وزن میں فرق', tone: 'attention' },
+  TRUCK_CARRIER_CONFLICT: { ar: 'تعارض الشاحنة مع الناقل', en: 'Truck/carrier conflict', ur: 'ٹرک اور کیریئر میں تضاد', tone: 'danger' },
+  DRIVER_CARRIER_CONFLICT: { ar: 'تعارض السائق مع الناقل', en: 'Driver/carrier conflict', ur: 'ڈرائیور اور کیریئر میں تضاد', tone: 'danger' },
+  MATERIAL_NOT_ALLOWED: { ar: 'مادة غير مسموحة', en: 'Material not allowed', ur: 'مواد کی اجازت نہیں', tone: 'danger' },
+  CARRIER_NOT_ALLOWED: { ar: 'ناقل غير مسموح', en: 'Carrier not allowed', ur: 'کیریئر کی اجازت نہیں', tone: 'danger' },
+  AMBIGUOUS_TRIP: { ar: 'رحلة غير واضحة', en: 'Ambiguous trip', ur: 'غیر واضح سفر', tone: 'attention' },
+  DUPLICATE_TRIP: { ar: 'رحلة مكررة', en: 'Duplicate trip', ur: 'دہرایا گیا سفر', tone: 'attention' },
+  INVALID_WEIGHT: { ar: 'وزن غير صالح', en: 'Invalid weight', ur: 'غلط وزن', tone: 'danger' },
+  MISSING_PRICING: { ar: 'تسعيرة ناقصة', en: 'Missing pricing', ur: 'قیمت موجود نہیں', tone: 'attention' },
+  PRICING_CONFLICT: { ar: 'تعارض في التسعيرة', en: 'Pricing conflict', ur: 'قیمت میں تضاد', tone: 'attention' },
+  SYNC_FAILURE: { ar: 'فشل المزامنة', en: 'Sync failure', ur: 'ہم آہنگی ناکام', tone: 'danger' },
+  VERSION_CONFLICT: { ar: 'تعارض في النسخة', en: 'Version conflict', ur: 'ورژن میں تضاد', tone: 'attention' },
+};
+
+const SEVERITY: Record<string, Label> = {
+  LOW: { ar: 'منخفضة', en: 'Low', ur: 'کم', tone: 'neutral' },
+  MEDIUM: { ar: 'متوسطة', en: 'Medium', ur: 'درمیانی', tone: 'attention' },
+  HIGH: { ar: 'عالية', en: 'High', ur: 'زیادہ', tone: 'danger' },
+  BLOCKING: { ar: 'مانعة', en: 'Blocking', ur: 'رکاوٹ', tone: 'danger' },
+  CRITICAL: { ar: 'حرجة', en: 'Critical', ur: 'نازک', tone: 'danger' },
+};
+
+export const STATUS_LABELS = { project: PROJECT, trip: TRIP, exception: EXCEPTION, exceptionType: EXCEPTION_TYPE, severity: SEVERITY } as const;
 export type StatusKind = keyof typeof STATUS_LABELS;
 
 export function statusLabel(kind: StatusKind, code: string | null | undefined, locale: Locale): { text: string; tone: StatusTone } {

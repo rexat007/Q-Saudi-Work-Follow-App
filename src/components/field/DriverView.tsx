@@ -1,4 +1,5 @@
 import { tripCommandErrorKey } from '../../i18n/tripCommandErrors';
+import { tripNames } from '../../ui/tripNames';
 import { operationalTripProjection } from '../../utils/operationalTripProjection';
 import { filterProjectScope } from '../../utils/projectScope';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
@@ -86,11 +87,11 @@ export const DriverView: React.FC<DriverViewProps> = ({ authContext }) => {
   // Role Guard
   if (authContext.role !== 'DRIVER') {
     return (
-      <div className="bg-rose-50 border border-rose-200 p-6 rounded-2xl flex flex-col items-center justify-center text-center">
+      <div className="bg-rose-500/10 border border-rose-500/30 p-6 rounded-2xl flex flex-col items-center justify-center text-center">
         <ShieldAlert className="w-12 h-12 text-rose-500 mb-4" />
-        <h2 className="text-xl font-bold text-rose-900 mb-2">{t("driver.unauthorized_title")}</h2>
-        <p className="text-sm text-rose-600 mb-4">
-          {t("operations.this_interface_is_for_drivers_only_your_role_does")}{authContext.role}.
+        <h2 className="text-xl font-bold text-rose-300 mb-2">{t("driver.unauthorized_title")}</h2>
+        <p className="text-sm text-rose-400 mb-4">
+          {t("operations.this_interface_is_for_drivers_only_your_role_does")}{t(`navigation.roles.${String(authContext.role).toLowerCase()}`)}.
         </p>
       </div>
     );
@@ -143,12 +144,12 @@ export const DriverView: React.FC<DriverViewProps> = ({ authContext }) => {
       {actionError && <p role="alert">{t(actionError)}</p>}
       {/* Offline Indicator */}
       {(!isOnline || isSimulatedOffline) && (
-        <div className="bg-amber-100 text-amber-900 px-4 py-2 rounded-xl flex items-center justify-between text-xs font-bold border border-amber-300">
+        <div className="bg-amber-500/15 text-amber-300 px-4 py-2 rounded-xl flex items-center justify-between text-xs font-bold border border-amber-500/40">
           <div className="flex items-center gap-2">
             <WifiOff className="w-4 h-4" />
             <span>{t("field_operations.simulated_offline_active")}</span>
           </div>
-          <span className="text-amber-700">{t("operations.offline_mode")}</span>
+          <span className="text-amber-300">{t("operations.offline_mode")}</span>
         </div>
       )}
 
@@ -160,68 +161,67 @@ export const DriverView: React.FC<DriverViewProps> = ({ authContext }) => {
           </div>
           <div>
             <h2 className="text-sm font-bold">{authContext.displayName || t("driver.field_driver")}</h2>
-            <div className="text-xs text-stone-400 font-mono">{authContext.userId}</div>
           </div>
         </div>
       </div>
 
       {/* Current Trip */}
       {!activeTrip ? (
-        <div className="bg-white p-8 rounded-2xl shadow-sm border border-stone-200 text-center space-y-3">
+        <div className="bg-stone-900 p-8 rounded-2xl shadow-sm border border-stone-800 text-center space-y-3">
           <Truck className="w-12 h-12 text-stone-300 mx-auto" />
-          <h3 className="text-base font-bold text-stone-900">{t("driver.no_active_trip_title")}</h3>
-          <p className="text-xs text-stone-500 max-w-xs mx-auto">
+          <h3 className="text-base font-bold text-stone-50">{t("driver.no_active_trip_title")}</h3>
+          <p className="text-xs text-stone-400 max-w-xs mx-auto">
             {t("driver.no_active_trip_desc")}</p>
         </div>
       ) : (
         <>
-          <div className="bg-white p-5 rounded-2xl shadow-sm border border-stone-200">
+          <div className="bg-stone-900 p-5 rounded-2xl shadow-sm border border-stone-800">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                <Navigation className="w-4 h-4 text-indigo-600" />
+              <h3 className="text-sm font-bold text-stone-50 flex items-center gap-2">
+                <Navigation className="w-4 h-4 text-amber-400" />
                 <span>{t("driver.current_trip_title")}</span>
               </h3>
-              <span className="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-1 rounded border border-blue-200">
+              <span className="bg-sky-500/15 text-sky-300 text-[10px] font-bold px-2 py-1 rounded border border-sky-500/30">
                 {activeTrip.status === 'IN_TRANSIT' ? t("driver.status_in_transit") : activeTrip.status}
               </span>
             </div>
 
             <div className="space-y-4">
-              <div className="flex items-center justify-between bg-stone-50 p-3 rounded-xl border border-stone-100">
+              <div className="flex items-center justify-between bg-stone-950/60 p-3 rounded-xl border border-stone-800">
                 <div>
-                  <div className="text-[10px] text-stone-500 mb-0.5">{t("driver.trip_ticket_no")}</div>
-                  <div className="text-sm font-bold text-stone-900 font-mono">{activeTrip.tripSerial || activeTrip.tripId}</div>
+                  <div className="text-[10px] text-stone-400 mb-0.5">{t("driver.trip_ticket_no")}</div>
+                  <div className="text-sm font-bold text-stone-50 font-mono">{activeTrip.tripSerial || activeTrip.tripId}</div>
                 </div>
-                <div className="text-left font-mono text-xs font-bold text-stone-600">
+                <div className="text-left font-mono text-xs font-bold text-stone-300">
                   {activeTrip.ticketId || '-'}
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div>
-                  <div className="text-stone-500 mb-0.5">{t("entityResolution.labels.carrier_3")}</div>
-                  <div className="font-bold text-stone-900">{activeTrip.carrierId}</div>
+                  <div className="text-stone-400 mb-0.5">{t("entityResolution.labels.carrier_3")}</div>
+                  <div className="font-bold text-stone-50">{tripNames(activeTrip).carrier}</div>
                 </div>
                 <div>
-                  <div className="text-stone-500 mb-0.5">{t("legacyMigration.labels.truck_2")}</div>
-                  <div className="font-bold text-stone-900 font-mono">{activeTrip.truckId}</div>
+                  <div className="text-stone-400 mb-0.5">{t("legacyMigration.labels.truck_2")}</div>
+                  <div className="font-bold text-stone-50">{tripNames(activeTrip).truck}</div>
                 </div>
                 <div className="col-span-2">
-                  <div className="text-stone-500 mb-0.5">{t("field_operations.loaded_material")}</div>
-                  <div className="font-bold text-stone-900">{activeTrip.materialId} ({activeTrip.operationalSnapshot ? activeTrip.operationalWeights?.loadingEffectiveWeight!=null ? <>{activeTrip.operationalWeights.loadingEffectiveWeight} {t('shared.units.ton')} · {t(`op.${activeTrip.operationalWeights.loadingWeightBasis}`)}</> : t('op.UNAVAILABLE') : <>{(activeTrip.netWeight || 0).toLocaleString()} {t("operations.kg")}</>}</div>
+                  <div className="text-stone-400 mb-0.5">{t("field_operations.loaded_material")}</div>
+                  <div className="font-bold text-stone-50">{tripNames(activeTrip).material} ({activeTrip.operationalSnapshot ? activeTrip.operationalWeights?.loadingEffectiveWeight!=null ? <>{activeTrip.operationalWeights.loadingEffectiveWeight} {t('shared.units.ton')} · {t(`op.${activeTrip.operationalWeights.loadingWeightBasis}`)}</> : t('op.UNAVAILABLE') : <>{(activeTrip.netWeight || 0).toLocaleString()} {t("operations.kg")}</>}</div>
                 </div>
               </div>
 
-              <div className="relative pr-4 border-r-2 border-stone-200 space-y-4 py-2">
+              <div className="relative pr-4 border-r-2 border-stone-800 space-y-4 py-2">
                 <div className="relative">
                   <div className="absolute -right-[21px] top-1 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white shadow-xs" />
-                  <div className="text-[10px] text-stone-500 mb-0.5">{t("driver.origin_loaded")}</div>
-                  <div className="text-xs font-bold text-stone-900">{t("driver.loading_station")}</div>
+                  <div className="text-[10px] text-stone-400 mb-0.5">{t("driver.origin_loaded")}</div>
+                  <div className="text-xs font-bold text-stone-50">{t("driver.loading_station")}</div>
                 </div>
                 <div className="relative">
-                  <div className="absolute -right-[21px] top-1 w-3 h-3 rounded-full bg-stone-300 border-2 border-white shadow-xs" />
-                  <div className="text-[10px] text-stone-500 mb-0.5">{t("driver.destination_heading")}</div>
-                  <div className="text-xs font-bold text-stone-900">{activeTrip.projectId || t("driver.project_site")}</div>
+                  <div className="absolute -right-[21px] top-1 w-3 h-3 rounded-full bg-stone-600 border-2 border-white shadow-xs" />
+                  <div className="text-[10px] text-stone-400 mb-0.5">{t("driver.destination_heading")}</div>
+                  <div className="text-xs font-bold text-stone-50">{activeTrip.projectId || t("driver.project_site")}</div>
                 </div>
               </div>
             </div>
@@ -231,7 +231,7 @@ export const DriverView: React.FC<DriverViewProps> = ({ authContext }) => {
           {activeTrip.status === 'IN_TRANSIT' && (
             <button 
               onClick={handleRecordArrival}
-              className="w-full bg-indigo-600 text-white font-bold py-3.5 rounded-xl shadow-xs flex items-center justify-center gap-2 hover:bg-indigo-700 transition-colors"
+              className="w-full bg-amber-500 text-white font-bold py-3.5 rounded-xl shadow-xs flex items-center justify-center gap-2 hover:bg-amber-400 transition-colors"
             >
               <MapPin className="w-5 h-5" />
               <span>{t("driver.record_arrival")}</span>
@@ -239,10 +239,10 @@ export const DriverView: React.FC<DriverViewProps> = ({ authContext }) => {
           )}
 
           {/* QR Waybill */}
-          <div className="bg-white p-5 rounded-2xl shadow-sm border border-stone-200 flex flex-col items-center justify-center text-center">
-            <QrCode className="w-32 h-32 text-stone-900 mb-3" />
-            <h3 className="text-sm font-bold text-stone-900 mb-1">{t("driver.qr_waybill_title")}</h3>
-            <p className="text-xs text-stone-500">
+          <div className="bg-stone-900 p-5 rounded-2xl shadow-sm border border-stone-800 flex flex-col items-center justify-center text-center">
+            <QrCode className="w-32 h-32 text-stone-50 mb-3" />
+            <h3 className="text-sm font-bold text-stone-50 mb-1">{t("driver.qr_waybill_title")}</h3>
+            <p className="text-xs text-stone-400">
               {t("driver.qr_waybill_desc")}</p>
           </div>
         </>
