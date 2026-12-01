@@ -7,11 +7,11 @@ import { onCommittedPaths } from '../src/firebase/foundationRevisionHook';
 
 /**
  * Account documents change only through server commands (Firestore rules deny client
- * updates), so the server keeps each account for up to a minute instead of reading it
+ * updates), so the server keeps each account for up to ten minutes instead of reading it
  * on every API request. A committed write to users/{uid} drops it at once. Active only
  * when the commit hook is installed (it is what reports those writes).
  */
-export const ACCOUNT_CACHE_MS = 60_000;
+export const ACCOUNT_CACHE_MS = 10 * 60_000;
 const accountCache = new Map<string, { at: number; data: any }>();
 const accountGenerations = new Map<string, number>();
 onCommittedPaths(paths => {
