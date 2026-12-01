@@ -1,4 +1,5 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
+import { statusLabel } from '../../ui/statusLabels';
 import type {ProjectEntity,TripEntity,PricingRuleEntity} from '../../types/entities';
 import type {AuthUserContext} from '../../types/common';
 import type {ProjectFleetReadModelResponse} from '../../types/projectFleetReadModel';
@@ -26,7 +27,7 @@ export function AdaptiveOperationsView(props:Props){
  return <TripEntryWorkspace key={scope} {...props}/>;
 }
 function TripEntryWorkspace({project,authContext,onManageRoster}:Props){
- const {t,direction}=useI18n();
+ const {t,direction,locale}=useI18n();
  const [trips,setTrips]=useState<TripEntity[]>([]),[fleet,setFleet]=useState<ProjectFleetReadModelResponse|null>(null),[rules,setRules]=useState<PricingRuleEntity[]>([]);
  const [truck,setTruck]=useState(''),[selected,setSelected]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const [fleetState,setFleetState]=useState<ReadState>('LOADING'),[pricingState,setPricingState]=useState<ReadState>('LOADING'),[tripState,setTripState]=useState<ReadState>('LOADING'),[pendingState,setPendingState]=useState<ReadState>('LOADING');
@@ -85,7 +86,7 @@ function TripEntryWorkspace({project,authContext,onManageRoster}:Props){
  let delayStatus='UNKNOWN';try{if(trip)delayStatus=String(profileTripRow(trip).delayStatus);}catch{/* Invalid canonical facts are explained by the action panel; never synthesize metrics. */}
  const canManage=Boolean(onManageRoster&&tripEntryTarget(authContext,project,'FLEET'));
  return <section dir={direction} className="min-w-0 space-y-5 rounded-2xl border border-stone-700 bg-stone-950 p-4 sm:p-6 text-stone-100 leading-relaxed" aria-label={t('ui1.title')}>
-  <header className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-xl font-bold">{t('ui1.title')}</h2><p className="text-sm text-stone-300">{project.nameAr} · {t('ui1.help')}</p><p className="text-sm text-stone-300">{t('rb2.project_status')}: {project.status==='ACTIVE'?t('setup.status.ACTIVE'):<bdi dir="ltr">{project.status}</bdi>}</p></div>
+  <header className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-xl font-bold">{t('ui1.title')}</h2><p className="text-sm text-stone-300">{project.nameAr} · {t('ui1.help')}</p><p className="text-sm text-stone-300">{t('rb2.project_status')}: {statusLabel('project',project.status,locale).text}</p></div>
    {canManage?<button className={tripEntryAction} type="button" onClick={onManageRoster}>{t('op.manage_roster')}</button>:<p className="text-sm text-stone-400">{t('ui1.manage_handoff')}</p>}
   </header>
   {pendingOperations.length>0&&<TripEntryNotice id="ui1-recovery"><div data-testid="adaptive-receipt-recovery"><h3 className="font-bold">{t(pendingOperations.some(op=>op.payload.command==='DISPATCH_TRIP')?'ui1.awaiting':'offline.recovery.awaiting_receipt')}</h3><p>{t('ui1.recovery_help')}</p>{pendingOperations.map(op=><div key={op.operationId} className="mt-3 flex flex-wrap items-center gap-3"><bdi dir="ltr" className="break-all text-xs">{op.operationId}</bdi><button className={tripEntryAction} type="button" disabled={busy} onClick={()=>void recover(op)}>{t('ui1.recover')}</button></div>)}</div></TripEntryNotice>}

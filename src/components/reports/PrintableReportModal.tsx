@@ -1,4 +1,6 @@
 import {ImportOverlay} from '../import/ImportOverlay';
+import { shortId } from '../../ui/tripNames';
+import { statusLabel } from '../../ui/statusLabels';
 import { presentAnalyticsText, presentReportCell } from '../../i18n/analyticsPresentation';
 import { useI18n } from '../../i18n';
 import React from 'react';
@@ -9,9 +11,11 @@ interface PrintableReportModalProps {
   dataset: ReportDataset;
   onClose: () => void;
   sourceReadAt?: string;
+  carrierLabel?: string;
+  materialLabel?: string;
 }
 
-export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({ dataset, onClose, sourceReadAt }) => {
+export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({ dataset, onClose, sourceReadAt, carrierLabel, materialLabel }) => {
   const { t: translate, isRTL, locale } = useI18n();
   const projectId = dataset.filtersApplied.projectId || dataset.historicalProjectInfo?.projectId || 'ALL';
   const projectInfo=dataset.historicalProjectInfo;
@@ -102,16 +106,16 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({ data
                 {translate("analytics.ui.period")}{" "}<strong>{dataset.filtersApplied.dateFrom || dataset.filtersApplied.shiftDateFrom || translate("analytics.ui.start")} {" "}{translate("operations.to")}{" "}{dataset.filtersApplied.dateTo || dataset.filtersApplied.shiftDateTo || translate("analytics.ui.end")}</strong>
               </span>
               {dataset.filtersApplied.carrierId && dataset.filtersApplied.carrierId !== 'ALL' && (
-                <span className="text-stone-600">{translate("operations.carrier")}{" "}<strong>{dataset.filtersApplied.carrierId}</strong></span>
+                <span className="text-stone-600">{translate("operations.carrier")}{" "}<strong>{carrierLabel || shortId(dataset.filtersApplied.carrierId)}</strong></span>
               )}
               {dataset.filtersApplied.materialId && dataset.filtersApplied.materialId !== 'ALL' && (
-                <span className="text-stone-600">{translate("loading.labels.material_2")}{" "}<strong>{dataset.filtersApplied.materialId}</strong></span>
+                <span className="text-stone-600">{translate("loading.labels.material_2")}{" "}<strong>{materialLabel || shortId(dataset.filtersApplied.materialId)}</strong></span>
               )}
               {dataset.filtersApplied.pricingType && dataset.filtersApplied.pricingType !== 'ALL' && (
-                <span className="text-stone-600">{translate("analytics.ui.pricing_model")}{" "}<strong>{dataset.filtersApplied.pricingType}</strong></span>
+                <span className="text-stone-600">{translate("analytics.ui.pricing_model")}{" "}<strong>{dataset.filtersApplied.pricingType === 'PER_TON' ? translate("field_operations.pricing_per_ton") : dataset.filtersApplied.pricingType === 'PER_TRIP' ? translate("field_operations.pricing_per_trip") : dataset.filtersApplied.pricingType}</strong></span>
               )}
               {dataset.filtersApplied.status && dataset.filtersApplied.status !== 'ALL' && (
-                <span className="text-stone-600">{translate("analytics.ui.trip_status_151")}{" "}<strong>{dataset.filtersApplied.status}</strong></span>
+                <span className="text-stone-600">{translate("analytics.ui.trip_status_151")}{" "}<strong>{statusLabel('trip', dataset.filtersApplied.status, locale).text}</strong></span>
               )}
             </div>
           </div>

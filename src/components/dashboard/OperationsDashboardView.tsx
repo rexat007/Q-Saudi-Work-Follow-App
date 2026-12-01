@@ -1,4 +1,5 @@
 import {auth} from '../../firebase/config';
+import { shortId } from '../../ui/tripNames';
 import {dashboardSourceIds,dashboardSourceNames,dashboardStateLabels,emptyDashboardSources,completedDashboardSource,failedDashboardSource,dashboardWidgetState,hasDashboardDataAccess,type DashboardSources,type DashboardSourceId} from './dashboardPresentation';
 import {ProjectOperationalReadiness} from '../wizard/ProjectOperationalReadiness';
 import { filterProjectScope } from '../../utils/projectScope';
@@ -65,12 +66,12 @@ export const OperationsDashboardView: React.FC<OperationsDashboardViewProps> = (
   if(!authContext){
     return (
       <div data-ui7-access="unavailable" className="border border-stone-800 bg-stone-950 rounded-2xl p-12 text-center max-w-xl mx-auto space-y-6 shadow-xl my-12" dir={isRTL ? 'rtl' : 'ltr'}>
-        <div className="w-16 h-16 bg-stone-900 border border-stone-800 text-stone-500 rounded-full flex items-center justify-center mx-auto">
+        <div className="w-16 h-16 bg-stone-900 border border-stone-800 text-stone-400 rounded-full flex items-center justify-center mx-auto">
           <ShieldAlert className="w-8 h-8 text-rose-500" />
         </div>
         <div className="space-y-2">
           <h3 className="text-lg font-bold text-white uppercase tracking-wider">{translate("dashboard.login_required_title")}</h3>
-          <p className="text-xs text-stone-400 max-w-xs mx-auto leading-relaxed">
+          <p className="text-xs text-stone-500 max-w-xs mx-auto leading-relaxed">
             {translate("dashboard.login_required_desc")}</p>
         </div>
       </div>
@@ -426,7 +427,7 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
     <div data-ui7-dashboard className="space-y-6 min-w-0" dir={isRTL ? 'rtl' : 'ltr'}>
       
       <ProjectOperationalReadiness projectId={globalFilters.projectId} status={canonicalProjects.find(p=>p.projectId===globalFilters.projectId)?.status} scopeKey={JSON.stringify([authContext.userId,authContext.role,authContext.assignedProjectIds])}/>
-      <section aria-label={translate('ui7.sources')} className="rounded-xl border border-stone-300 bg-white p-3 space-y-2 min-w-0">
+      <section aria-label={translate('ui7.sources')} className="rounded-xl border border-stone-700 bg-stone-900 p-3 space-y-2 min-w-0">
         <p role="status" className="text-sm">{translate('ui7.snapshot')}</p>
         <button type="button" data-ui7-refresh disabled={dashboardSourceIds.some(id=>sources[id].availability==='LOADING')} onClick={()=>void loadCanonicalData()} className="rounded border px-3 py-2 disabled:opacity-50">{translate('ui7.read_again')}</button>
         <details><summary className="cursor-pointer py-2">{translate('ui7.sources')}</summary><div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{dashboardSourceIds.map(id=><section key={id} data-ui7-source={id} data-state={sources[id].state} data-availability={sources[id].availability} data-provenance={sources[id].provenance} className="rounded border p-2 text-xs min-w-0" aria-busy={sources[id].availability==='LOADING'}>
@@ -439,20 +440,20 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
       </section>
 
       {/* 1. Header & Security Role Switcher (Project Authorization Enforcement) */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-6 shadow-xs">
+      <div className="bg-stone-900 rounded-2xl border border-stone-800 p-6 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-700">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-300">
                 <LayoutDashboard className="w-5 h-5" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                <h1 className="text-xl font-bold text-stone-50 flex items-center gap-2">
                   <span>{translate("dashboard.labels.txt_7d6fcd")}</span>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold border border-emerald-200">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-bold border border-emerald-500/30">
                     {translate("ui7.local_badge")}</span>
                 </h1>
-                <p className="text-xs text-stone-500 mt-0.5">
+                <p className="text-xs text-stone-400 mt-0.5">
                   {translate("ui7.snapshot")}</p>
               </div>
             </div>
@@ -460,17 +461,17 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
         </div>
 
         {/* Security Boundary Active Notice */}
-        <div className="mt-4 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
+        <div className="mt-4 pt-3 border-t border-stone-800 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-300">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span>{translate("dashboard.labels.projects_2")}</span>
             {activeProfile.authorizedProjectIds.includes('ALL') ? (
-              <span className="font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
+              <span className="font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-md">
                 {translate("dashboard.labels.projects_3")}</span>
             ) : (
               <div className="flex flex-wrap gap-1">
                 {authorizedProjects.map(p => (
-                  <span key={p.projectId} className="font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md text-[11px]">
+                  <span key={p.projectId} className="font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-md text-[11px]">
                     {p.nameAr} ({p.projectCode})
                   </span>
                 ))}
@@ -478,25 +479,25 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
             )}
           </div>
 
-          <div className="text-[11px] text-stone-500">
+          <div className="text-[11px] text-stone-400">
             {activeProfile.isRestricted ? (
-              <span className="text-amber-800 font-bold flex items-center gap-1">
+              <span className="text-amber-300 font-bold flex items-center gap-1">
                 <ShieldAlert className="w-3 h-3" />
                 {translate("analytics.correction.restricted_to_assigned_projects")}</span>
             ) : (
-              <span className="text-stone-500">{translate("dashboard.labels.txt_11a6ad")}</span>
+              <span className="text-stone-400">{translate("dashboard.labels.txt_11a6ad")}</span>
             )}
           </div>
         </div>
       </div>
 
       {/* 2. Global Dashboard Filter Bar */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs">
+      <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs">
         <div className="flex items-center justify-between mb-3 text-xs">
-          <div className="flex items-center gap-2 font-bold text-stone-800">
-            <Filter className="w-4 h-4 text-amber-600" />
+          <div className="flex items-center gap-2 font-bold text-stone-100">
+            <Filter className="w-4 h-4 text-amber-400" />
             <span className="text-sm">{translate("dashboard.labels.txt_52e654")}</span>
-            <span className="text-[11px] font-normal text-stone-500">
+            <span className="text-[11px] font-normal text-stone-400">
               {translate("dashboard.labels.txt_36b0b2")}</span>
           </div>
 
@@ -512,7 +513,7 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
               });
               setWidgetFilterOverrides({});
             }}
-            className="flex items-center gap-1.5 text-xs text-stone-600 hover:text-stone-900 font-bold cursor-pointer"
+            className="flex items-center gap-1.5 text-xs text-stone-300 hover:text-stone-50 font-bold cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>{translate("dashboard.labels.txt_38efc7")}</span>
@@ -522,14 +523,14 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3 text-xs">
           {/* Project Filter */}
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1 flex items-center gap-1">
-              <Building2 className="w-3 h-3 text-stone-400" />
+            <label className="block text-[11px] font-bold text-stone-300 mb-1 flex items-center gap-1">
+              <Building2 className="w-3 h-3 text-stone-500" />
               <span>{translate("dashboard.labels.project")}</span>
             </label>
             <select
               value={globalFilters.projectId}
               onChange={(e) => setGlobalFilters(prev => ({ ...prev, projectId: e.target.value }))}
-              className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:bg-white focus:border-amber-500 outline-none"
+              className="w-full bg-stone-950/60 border border-stone-800 rounded-xl px-3 py-2 text-xs font-semibold text-stone-100 focus:bg-stone-900 focus:border-amber-500 outline-none"
             >
               {!activeProfile.isRestricted && (
                 <option value="ALL">{translate("dashboard.labels.projects_7")}</option>
@@ -544,28 +545,28 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
 
           {/* Shift Date Filter */}
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1 flex items-center gap-1">
-              <Calendar className="w-3 h-3 text-stone-400" />
+            <label className="block text-[11px] font-bold text-stone-300 mb-1 flex items-center gap-1">
+              <Calendar className="w-3 h-3 text-stone-500" />
               <span>{translate("dashboard.labels.shift_date")}</span>
             </label>
             <input
               type="date"
               value={globalFilters.shiftDateFrom}
               onChange={(e) => setGlobalFilters(prev => ({ ...prev, shiftDateFrom: e.target.value }))}
-              className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs text-stone-800 focus:bg-white focus:border-amber-500 outline-none"
+              className="w-full bg-stone-950/60 border border-stone-800 rounded-xl px-3 py-2 text-xs text-stone-100 focus:bg-stone-900 focus:border-amber-500 outline-none"
             />
           </div>
 
           {/* Carrier Filter */}
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1 flex items-center gap-1">
-              <Truck className="w-3 h-3 text-stone-400" />
+            <label className="block text-[11px] font-bold text-stone-300 mb-1 flex items-center gap-1">
+              <Truck className="w-3 h-3 text-stone-500" />
               <span>{translate("analytics.ui.carrier")}</span>
             </label>
             <select
               value={globalFilters.carrierId}
               onChange={(e) => setGlobalFilters(prev => ({ ...prev, carrierId: e.target.value }))}
-              className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs text-stone-800 focus:bg-white focus:border-amber-500 outline-none"
+              className="w-full bg-stone-950/60 border border-stone-800 rounded-xl px-3 py-2 text-xs text-stone-100 focus:bg-stone-900 focus:border-amber-500 outline-none"
             >
               <option value="ALL">{translate("dashboard.labels.all_carriers")}</option>
               {availableCarriers.map(c => (
@@ -578,14 +579,14 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
 
           {/* Material Filter */}
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1 flex items-center gap-1">
-              <Layers className="w-3 h-3 text-stone-400" />
+            <label className="block text-[11px] font-bold text-stone-300 mb-1 flex items-center gap-1">
+              <Layers className="w-3 h-3 text-stone-500" />
               <span>{translate("analytics.ui.material")}</span>
             </label>
             <select
               value={globalFilters.materialId}
               onChange={(e) => setGlobalFilters(prev => ({ ...prev, materialId: e.target.value }))}
-              className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs text-stone-800 focus:bg-white focus:border-amber-500 outline-none"
+              className="w-full bg-stone-950/60 border border-stone-800 rounded-xl px-3 py-2 text-xs text-stone-100 focus:bg-stone-900 focus:border-amber-500 outline-none"
             >
               <option value="ALL">{translate("dashboard.labels.all_materials")}</option>
               {availableMaterials.map(m => (
@@ -598,14 +599,14 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
 
           {/* Pricing Type Filter */}
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1 flex items-center gap-1">
-              <Calculator className="w-3 h-3 text-stone-400" />
+            <label className="block text-[11px] font-bold text-stone-300 mb-1 flex items-center gap-1">
+              <Calculator className="w-3 h-3 text-stone-500" />
               <span>{translate("loading.labels.pricing_2")}</span>
             </label>
             <select
               value={globalFilters.pricingType}
               onChange={(e) => setGlobalFilters(prev => ({ ...prev, pricingType: e.target.value as any }))}
-              className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs text-stone-800 focus:bg-white focus:border-amber-500 outline-none"
+              className="w-full bg-stone-950/60 border border-stone-800 rounded-xl px-3 py-2 text-xs text-stone-100 focus:bg-stone-900 focus:border-amber-500 outline-none"
             >
               <option value="ALL">{translate("dashboard.labels.txt_6f8552")}</option>
               <option value="PER_TRIP">{translate("dashboard.labels.txt_176fe6")}</option>
@@ -616,17 +617,17 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
       </div>
 
       {/* 3. SECTION ONE: Trips Volume & Status Cards */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs space-y-4">
+      <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Activity className="w-4 h-4 text-amber-600" />
-            <h3 className="text-sm font-bold text-stone-900">
+            <Activity className="w-4 h-4 text-amber-400" />
+            <h3 className="text-sm font-bold text-stone-50">
               {translate("dashboard.labels.trips")}</h3>
           </div>
 
           <button
             onClick={() => toggleWidgetFilter('tripsCard')}
-            className="flex items-center gap-1.5 text-xs text-stone-600 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 px-2.5 py-1.5 rounded-lg font-bold transition-all cursor-pointer"
+            className="flex items-center gap-1.5 text-xs text-stone-300 hover:text-stone-50 bg-stone-800 hover:bg-stone-700 px-2.5 py-1.5 rounded-lg font-bold transition-all cursor-pointer"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span>{translate("dashboard.labels.txt_4ab700")}</span>
@@ -655,83 +656,83 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
         {/* 5 Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {/* Total Trips */}
-          <div className="bg-stone-50 border border-stone-200/80 rounded-xl p-4 flex flex-col justify-between">
-            <span className="text-xs font-bold text-stone-500">{translate("analytics.ui.total_trips")}</span>
+          <div className="bg-stone-950/60 border border-stone-800 rounded-xl p-4 flex flex-col justify-between">
+            <span className="text-xs font-bold text-stone-400">{translate("analytics.ui.total_trips")}</span>
             <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-black text-stone-900 font-mono">
+              <span className="text-2xl font-black text-stone-50 font-mono">
                 {tripsData.metrics.totalTrips}
               </span>
-              <span className="text-xs text-stone-500">{translate("analytics.correction.restricted_to_assigned_projects")}</span>
+              <span className="text-xs text-stone-400">{translate("analytics.correction.restricted_to_assigned_projects")}</span>
             </div>
-            <div className="mt-2 text-[11px] text-stone-600 font-medium">
+            <div className="mt-2 text-[11px] text-stone-300 font-medium">
               {translate("dashboard.labels.txt_196321")}</div>
           </div>
 
           {/* Completed */}
-          <div className="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-4 flex flex-col justify-between">
+          <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-emerald-900">{translate("dashboard.status.txt_4f5139")}</span>
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <span className="text-xs font-bold text-emerald-300">{translate("dashboard.status.txt_4f5139")}</span>
+              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
             </div>
             <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-black text-emerald-900 font-mono">
+              <span className="text-2xl font-black text-emerald-300 font-mono">
                 {tripsData.metrics.completedTrips}
               </span>
-              <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded">
+              <span className="text-xs font-bold text-emerald-300 bg-emerald-500/15 px-1.5 py-0.2 rounded">
                 {tripsData.metrics.completedRatePercent}%
               </span>
             </div>
-            <div className="mt-2 text-[11px] text-emerald-800">
+            <div className="mt-2 text-[11px] text-emerald-300">
               {translate("dashboard.labels.txt_7a5a12")}</div>
           </div>
 
           {/* In Transit */}
-          <div className="bg-blue-50/70 border border-blue-200/80 rounded-xl p-4 flex flex-col justify-between">
+          <div className="bg-sky-500/10 border border-sky-500/30 rounded-xl p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-blue-900">{translate("dashboard.labels.txt_44dad6")}</span>
-              <Clock className="w-4 h-4 text-blue-600 animate-spin" />
+              <span className="text-xs font-bold text-sky-300">{translate("dashboard.labels.txt_44dad6")}</span>
+              <Clock className="w-4 h-4 text-sky-400 animate-spin" />
             </div>
             <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-black text-blue-900 font-mono">
+              <span className="text-2xl font-black text-sky-300 font-mono">
                 {tripsData.metrics.inTransitTrips}
               </span>
-              <span className="text-xs text-blue-700">{translate("dashboard.labels.txt_77aa19")}</span>
+              <span className="text-xs text-sky-300">{translate("dashboard.labels.txt_77aa19")}</span>
             </div>
-            <div className="mt-2 text-[11px] text-blue-800">
+            <div className="mt-2 text-[11px] text-sky-300">
               {translate("dashboard.labels.download")}</div>
           </div>
 
           {/* Returned */}
-          <div className="bg-rose-50/70 border border-rose-200/80 rounded-xl p-4 flex flex-col justify-between">
+          <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-rose-900">{translate("dashboard.labels.txt_2ca1cc")}</span>
-              <RotateCw className="w-4 h-4 text-rose-600" />
+              <span className="text-xs font-bold text-rose-300">{translate("dashboard.labels.txt_2ca1cc")}</span>
+              <RotateCw className="w-4 h-4 text-rose-400" />
             </div>
             <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-black text-rose-900 font-mono">
+              <span className="text-2xl font-black text-rose-300 font-mono">
                 {tripsData.metrics.returnedTrips}
               </span>
-              <span className="text-xs font-bold text-rose-700 bg-rose-100 px-1.5 py-0.2 rounded">
+              <span className="text-xs font-bold text-rose-300 bg-rose-500/15 px-1.5 py-0.2 rounded">
                 {tripsData.metrics.returnedRatePercent}%
               </span>
             </div>
-            <div className="mt-2 text-[11px] text-rose-800">
+            <div className="mt-2 text-[11px] text-rose-300">
               {translate("dashboard.labels.location")}</div>
           </div>
 
           {/* Exceptions */}
-          <div className="bg-amber-50/70 border border-amber-200/80 rounded-xl p-4 flex flex-col justify-between">
+          <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-amber-900">{translate("dashboard.labels.txt_1137e3")}</span>
-              <AlertTriangle className="w-4 h-4 text-amber-600" />
+              <span className="text-xs font-bold text-amber-300">{translate("dashboard.labels.txt_1137e3")}</span>
+              <AlertTriangle className="w-4 h-4 text-amber-400" />
             </div>
             <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-black text-amber-900 font-mono">
+              <span className="text-2xl font-black text-amber-300 font-mono">
                 {tripsData.metrics.exceptionTrips}
               </span>
-              <span className="text-xs text-amber-700">{translate("dashboard.labels.pending_suffix")}</span>
+              <span className="text-xs text-amber-300">{translate("dashboard.labels.pending_suffix")}</span>
             </div>
-            <div className="mt-2 text-[11px] text-amber-800">
+            <div className="mt-2 text-[11px] text-amber-300">
               {translate("dashboard.labels.txt_5ac4f2")}</div>
           </div>
         </div>
@@ -739,17 +740,17 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
       </div>
 
       {/* 4. SECTION TWO: Tonnage & Weighbridge Variance Cards */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs space-y-4">
+      <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Scale className="w-4 h-4 text-amber-600" />
-            <h3 className="text-sm font-bold text-stone-900">
+            <Scale className="w-4 h-4 text-amber-400" />
+            <h3 className="text-sm font-bold text-stone-50">
               {translate("dashboard.labels.txt_125b36")}</h3>
           </div>
 
           <button
             onClick={() => toggleWidgetFilter('tonnageCard')}
-            className="flex items-center gap-1.5 text-xs text-stone-600 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 px-2.5 py-1.5 rounded-lg font-bold transition-all cursor-pointer"
+            className="flex items-center gap-1.5 text-xs text-stone-300 hover:text-stone-50 bg-stone-800 hover:bg-stone-700 px-2.5 py-1.5 rounded-lg font-bold transition-all cursor-pointer"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span>{translate("dashboard.labels.txt_4ab700")}</span>
@@ -778,61 +779,61 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
 <DashboardValues {...widgetProps('tonnageCard',tonnageFilters)}>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {/* Total Loaded Tons */}
-          <div className="bg-stone-50 border border-stone-200/80 rounded-xl p-4">
-            <span className="text-xs font-bold text-stone-500">{translate("dashboard.labels.download_2")}</span>
+          <div className="bg-stone-950/60 border border-stone-800 rounded-xl p-4">
+            <span className="text-xs font-bold text-stone-400">{translate("dashboard.labels.download_2")}</span>
             <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-black text-stone-900 font-mono">
+              <span className="text-2xl font-black text-stone-50 font-mono">
                 {tonnageData.metrics.totalLoadedTons.toLocaleString()}
               </span>
-              <span className="text-xs font-bold text-stone-600">{translate("dashboard.labels.metric_ton")}</span>
+              <span className="text-xs font-bold text-stone-300">{translate("dashboard.labels.metric_ton")}</span>
             </div>
-            <div className="mt-1 text-[11px] text-stone-500">
+            <div className="mt-1 text-[11px] text-stone-400">
               {translate("dashboard.labels.txt_7caf8b")}</div>
           </div>
 
           {/* Total Received Tons */}
-          <div className="bg-stone-50 border border-stone-200/80 rounded-xl p-4">
-            <span className="text-xs font-bold text-stone-500">{translate("dashboard.labels.location_2")}</span>
+          <div className="bg-stone-950/60 border border-stone-800 rounded-xl p-4">
+            <span className="text-xs font-bold text-stone-400">{translate("dashboard.labels.location_2")}</span>
             <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-black text-stone-900 font-mono">
+              <span className="text-2xl font-black text-stone-50 font-mono">
                 {tonnageData.metrics.totalReceivedTons.toLocaleString()}
               </span>
-              <span className="text-xs font-bold text-stone-600">{translate("dashboard.labels.metric_ton")}</span>
+              <span className="text-xs font-bold text-stone-300">{translate("dashboard.labels.metric_ton")}</span>
             </div>
-            <div className="mt-1 text-[11px] text-stone-500">
+            <div className="mt-1 text-[11px] text-stone-400">
               {translate("dashboard.labels.txt_18b638")}</div>
           </div>
 
           {/* Total Variance */}
           <div className={`rounded-xl p-4 border ${
             tonnageData.metrics.isVarianceAcceptable 
-              ? 'bg-emerald-50/70 border-emerald-200' 
-              : 'bg-rose-50/70 border-rose-200'
+              ? 'bg-emerald-500/10 border-emerald-500/30' 
+              : 'bg-rose-500/10 border-rose-500/30'
           }`}>
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-stone-700">{translate("dashboard.labels.txt_1b110d")}</span>
+              <span className="text-xs font-bold text-stone-200">{translate("dashboard.labels.txt_1b110d")}</span>
               <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                 tonnageData.metrics.isVarianceAcceptable 
-                  ? 'bg-emerald-100 text-emerald-800' 
-                  : 'bg-rose-100 text-rose-800'
+                  ? 'bg-emerald-500/15 text-emerald-300' 
+                  : 'bg-rose-500/15 text-rose-300'
               }`}>
                 {tonnageData.metrics.isVarianceAcceptable ? translate("dashboard.labels.within_tolerance_1pct") : translate("dashboard.labels.out_of_tolerance_1pct")}
               </span>
             </div>
             <div className="mt-2 flex items-baseline gap-2">
               <span className={`text-2xl font-black font-mono ${
-                tonnageData.metrics.isVarianceAcceptable ? 'text-emerald-950' : 'text-rose-950'
+                tonnageData.metrics.isVarianceAcceptable ? 'text-emerald-300' : 'text-rose-300'
               }`}>
                 {tonnageData.metrics.totalVarianceTons > 0 ? `+${tonnageData.metrics.totalVarianceTons}` : tonnageData.metrics.totalVarianceTons}
               </span>
-              <span className="text-xs font-bold text-stone-600">{translate("shared.units.ton")}</span>
+              <span className="text-xs font-bold text-stone-300">{translate("shared.units.ton")}</span>
               <span className={`text-xs font-bold font-mono ${
-                tonnageData.metrics.isVarianceAcceptable ? 'text-emerald-700' : 'text-rose-700'
+                tonnageData.metrics.isVarianceAcceptable ? 'text-emerald-300' : 'text-rose-300'
               }`}>
                 ({tonnageData.metrics.variancePercent}%)
               </span>
             </div>
-            <div className="mt-1 text-[11px] text-stone-500">
+            <div className="mt-1 text-[11px] text-stone-400">
               {translate("dashboard.labels.variance_diff_desc")}</div>
           </div>
         </div>
@@ -840,17 +841,17 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
       </div>
 
       {/* 5. SECTION THREE: Financial Settlement Cards */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs space-y-4">
+      <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Banknote className="w-4 h-4 text-amber-600" />
-            <h3 className="text-sm font-bold text-stone-900">
+            <Banknote className="w-4 h-4 text-amber-400" />
+            <h3 className="text-sm font-bold text-stone-50">
               {translate("dashboard.labels.txt_18193c")}</h3>
           </div>
 
           <button
             onClick={() => toggleWidgetFilter('settlementCard')}
-            className="flex items-center gap-1.5 text-xs text-stone-600 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 px-2.5 py-1.5 rounded-lg font-bold transition-all cursor-pointer"
+            className="flex items-center gap-1.5 text-xs text-stone-300 hover:text-stone-50 bg-stone-800 hover:bg-stone-700 px-2.5 py-1.5 rounded-lg font-bold transition-all cursor-pointer"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span>{translate("dashboard.labels.txt_4ab700")}</span>
@@ -880,54 +881,54 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {/* Total Settlement */}
           <div className="bg-stone-900 text-white rounded-xl p-4 shadow-sm flex flex-col justify-between">
-            <span className="text-xs font-bold text-stone-400">{translate("dashboard.labels.txt_588cfc")}</span>
+            <span className="text-xs font-bold text-stone-500">{translate("dashboard.labels.txt_588cfc")}</span>
             <div className="mt-3 flex items-baseline gap-2">
               <span className="text-2xl font-black font-mono text-amber-400">
                 {settlementData.metrics.totalSettlementAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </span>
               <span className="text-xs font-bold text-stone-300">{translate("shared.units.sar")}</span>
             </div>
-            <div className="mt-2 text-[11px] text-stone-400">
+            <div className="mt-2 text-[11px] text-stone-500">
               {translate("dashboard.labels.pricing_2")}</div>
           </div>
 
           {/* Trip-based Settlement */}
-          <div className="bg-stone-50 border border-stone-200/80 rounded-xl p-4 flex flex-col justify-between">
+          <div className="bg-stone-950/60 border border-stone-800 rounded-xl p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-stone-600">{translate("dashboard.labels.txt_42b243")}</span>
-              <span className="text-[10px] font-mono bg-blue-100 text-blue-900 px-1.5 py-0.2 rounded font-bold">
+              <span className="text-xs font-bold text-stone-300">{translate("dashboard.labels.txt_42b243")}</span>
+              <span className="text-[10px] font-mono bg-sky-500/15 text-sky-300 px-1.5 py-0.2 rounded font-bold">
                 PER_TRIP
               </span>
             </div>
             <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-2xl font-black font-mono text-stone-900">
+              <span className="text-2xl font-black font-mono text-stone-50">
                 {settlementData.metrics.tripBasedSettlementAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </span>
-              <span className="text-xs font-bold text-stone-500">{translate("shared.units.sar")}</span>
+              <span className="text-xs font-bold text-stone-400">{translate("shared.units.sar")}</span>
             </div>
-            <div className="mt-2 text-[11px] text-stone-600 flex items-center justify-between">
+            <div className="mt-2 text-[11px] text-stone-300 flex items-center justify-between">
               <span>{settlementData.metrics.tripBasedTripsCount} {" "}{translate("analytics.ui.fixed_rate_trips")}</span>
-              <span className="font-mono text-[10px] text-stone-400">{translate("dashboard.labels.trip_based_rate_sub")}</span>
+              <span className="font-mono text-[10px] text-stone-500">{translate("dashboard.labels.trip_based_rate_sub")}</span>
             </div>
           </div>
 
           {/* Ton-based Settlement */}
-          <div className="bg-stone-50 border border-stone-200/80 rounded-xl p-4 flex flex-col justify-between">
+          <div className="bg-stone-950/60 border border-stone-800 rounded-xl p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-stone-600">{translate("dashboard.labels.txt_b1749a")}</span>
-              <span className="text-[10px] font-mono bg-emerald-100 text-emerald-900 px-1.5 py-0.2 rounded font-bold">
+              <span className="text-xs font-bold text-stone-300">{translate("dashboard.labels.txt_b1749a")}</span>
+              <span className="text-[10px] font-mono bg-emerald-500/15 text-emerald-300 px-1.5 py-0.2 rounded font-bold">
                 PER_TON
               </span>
             </div>
             <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-2xl font-black font-mono text-stone-900">
+              <span className="text-2xl font-black font-mono text-stone-50">
                 {settlementData.metrics.tonBasedSettlementAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </span>
-              <span className="text-xs font-bold text-stone-500">{translate("shared.units.sar")}</span>
+              <span className="text-xs font-bold text-stone-400">{translate("shared.units.sar")}</span>
             </div>
-            <div className="mt-2 text-[11px] text-stone-600 flex items-center justify-between">
+            <div className="mt-2 text-[11px] text-stone-300 flex items-center justify-between">
               <span>{settlementData.metrics.tonBasedTripsCount} {" "}{translate("analytics.ui.weight_based_trips")}</span>
-              <span className="font-mono text-[10px] text-stone-400">{translate("dashboard.labels.ton_based_rate_sub")}</span>
+              <span className="font-mono text-[10px] text-stone-500">{translate("dashboard.labels.ton_based_rate_sub")}</span>
             </div>
           </div>
         </div>
@@ -938,18 +939,18 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
         {/* Carrier Performance Widget */}
-        <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs space-y-4 flex flex-col justify-between">
+        <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs space-y-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
-                <Truck className="w-4 h-4 text-amber-600" />
-                <h3 className="text-sm font-bold text-stone-900">
+                <Truck className="w-4 h-4 text-amber-400" />
+                <h3 className="text-sm font-bold text-stone-50">
                   {translate("dashboard.labels.txt_45844d")}</h3>
               </div>
 
               <button
                 onClick={() => toggleWidgetFilter('carrierPerf')}
-                className="flex items-center gap-1 text-xs text-stone-600 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 px-2 py-1 rounded-lg font-bold cursor-pointer"
+                className="flex items-center gap-1 text-xs text-stone-300 hover:text-stone-50 bg-stone-800 hover:bg-stone-700 px-2 py-1 rounded-lg font-bold cursor-pointer"
               >
                 <SlidersHorizontal className="w-3 h-3" />
                 <span>{translate("dashboard.labels.txt_2f010a")}</span>
@@ -979,7 +980,7 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
             <div className="overflow-x-auto">
               <table className="w-full text-right text-xs">
                 <thead>
-                  <tr className="border-b border-stone-200 text-stone-500 font-bold">
+                  <tr className="border-b border-stone-800 text-stone-400 font-bold">
                     <th className="py-2 px-1">{translate("entityResolution.labels.carrier_3")}</th>
                     <th className="py-2 px-1 text-center">{translate("dashboard.labels.trips")}</th>
                     <th className="py-2 px-1 text-center">{translate("dashboard.labels.completed_col")}</th>
@@ -987,32 +988,31 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
                     <th className="py-2 px-1 text-left">{translate("dashboard.labels.txt_3b0cf8")}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-100 font-medium">
+                <tbody className="divide-y divide-stone-800 font-medium">
                   {carrierData.items.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="py-6 text-center text-stone-400">
+                      <td colSpan={5} className="py-6 text-center text-stone-500">
                         {translate("dashboard.labels.txt_15b1d1")}</td>
                     </tr>
                   ) : (
                     carrierData.items.map((c) => (
-                      <tr key={c.carrierId} className="hover:bg-stone-50/80">
-                        <td className="py-2.5 px-1 font-bold text-stone-800">
-                          <div>{c.carrierNameAr}</div>
-                          <span className="text-[10px] text-stone-400 font-mono">{c.carrierId}</span>
+                      <tr key={c.carrierId} className="hover:bg-stone-800/80">
+                        <td className="py-2.5 px-1 font-bold text-stone-100">
+                          <div>{c.carrierNameAr || shortId(c.carrierId)}</div>
                         </td>
-                        <td className="py-2.5 px-1 text-center font-mono font-bold text-stone-900">
+                        <td className="py-2.5 px-1 text-center font-mono font-bold text-stone-50">
                           {c.totalTrips}
                         </td>
                         <td className="py-2.5 px-1 text-center">
-                          <span className="font-mono font-bold text-emerald-700">
+                          <span className="font-mono font-bold text-emerald-300">
                             {c.completedTrips}
                           </span>
-                          <span className="text-[10px] text-stone-400 ml-1">({c.completionRatePercent}%)</span>
+                          <span className="text-[10px] text-stone-500 ml-1">({c.completionRatePercent}%)</span>
                         </td>
-                        <td className="py-2.5 px-1 text-center font-mono text-stone-700">
+                        <td className="py-2.5 px-1 text-center font-mono text-stone-200">
                           {c.loadedTons.toLocaleString()}
                         </td>
-                        <td className="py-2.5 px-1 text-left font-mono font-bold text-stone-900">
+                        <td className="py-2.5 px-1 text-left font-mono font-bold text-stone-50">
                           {c.settlementAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </td>
                       </tr>
@@ -1026,18 +1026,18 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
         </div>
 
         {/* Material Distribution Widget */}
-        <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs space-y-4 flex flex-col justify-between">
+        <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs space-y-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-amber-600" />
-                <h3 className="text-sm font-bold text-stone-900">
+                <Layers className="w-4 h-4 text-amber-400" />
+                <h3 className="text-sm font-bold text-stone-50">
                   {translate("analytics.correction.material_distribution")}</h3>
               </div>
 
               <button
                 onClick={() => toggleWidgetFilter('materialDist')}
-                className="flex items-center gap-1 text-xs text-stone-600 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 px-2 py-1 rounded-lg font-bold cursor-pointer"
+                className="flex items-center gap-1 text-xs text-stone-300 hover:text-stone-50 bg-stone-800 hover:bg-stone-700 px-2 py-1 rounded-lg font-bold cursor-pointer"
               >
                 <SlidersHorizontal className="w-3 h-3" />
                 <span>{translate("dashboard.labels.txt_2f010a")}</span>
@@ -1066,30 +1066,30 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
             {/* Material Items List */}
             <div className="space-y-3">
               {materialData.items.length === 0 ? (
-                <div className="py-8 text-center text-xs text-stone-400">
+                <div className="py-8 text-center text-xs text-stone-500">
                   {translate("dashboard.labels.txt_5fc7c1")}</div>
               ) : (
                 materialData.items.map((m) => (
-                  <div key={m.materialId} className="bg-stone-50 rounded-xl p-3 border border-stone-200/70 text-xs">
+                  <div key={m.materialId} className="bg-stone-950/60 rounded-xl p-3 border border-stone-800 text-xs">
                     <div className="flex items-center justify-between">
-                      <div className="font-bold text-stone-900 flex items-center gap-1.5">
+                      <div className="font-bold text-stone-50 flex items-center gap-1.5">
                         <span>{m.materialNameAr}</span>
-                        <span className="text-[10px] text-stone-500 font-mono">({m.code})</span>
+                        <span className="text-[10px] text-stone-400 font-mono">({m.code})</span>
                       </div>
-                      <div className="text-left font-mono font-bold text-stone-900">
-                        {m.loadedTons.toLocaleString()} {" "}{translate("shared.units.ton")}<span className="text-[10px] text-amber-800 mr-1.5">({m.sharePercent}%)</span>
+                      <div className="text-left font-mono font-bold text-stone-50">
+                        {m.loadedTons.toLocaleString()} {" "}{translate("shared.units.ton")}<span className="text-[10px] text-amber-300 mr-1.5">({m.sharePercent}%)</span>
                       </div>
                     </div>
 
                     {/* Visual Progress Bar */}
-                    <div className="w-full bg-stone-200 rounded-full h-2 mt-2 overflow-hidden">
+                    <div className="w-full bg-stone-700 rounded-full h-2 mt-2 overflow-hidden">
                       <div 
-                        className="bg-amber-600 h-full rounded-full transition-all duration-500"
+                        className="bg-amber-500 h-full rounded-full transition-all duration-500"
                         style={{ width: `${Math.min(100, Math.max(5, m.sharePercent))}%` }}
                       ></div>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-stone-500 mt-2">
+                    <div className="flex items-center justify-between text-[11px] text-stone-400 mt-2">
                       <span>{m.totalTrips} {" "}{translate("analytics.ui.transport_trips")}</span>
                       <span className="font-mono">{m.settlementAmount.toLocaleString()} {" "}{translate("shared.units.sar")}</span>
                     </div>
@@ -1104,17 +1104,17 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
       </div>
 
       {/* 7. SECTION SIX: Pricing Distribution Widget */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs space-y-4">
+      <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Calculator className="w-4 h-4 text-amber-600" />
-            <h3 className="text-sm font-bold text-stone-900">
+            <Calculator className="w-4 h-4 text-amber-400" />
+            <h3 className="text-sm font-bold text-stone-50">
               {translate("analytics.correction.pricing_model_distribution")}</h3>
           </div>
 
           <button
             onClick={() => toggleWidgetFilter('pricingDist')}
-            className="flex items-center gap-1.5 text-xs text-stone-600 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 px-2.5 py-1.5 rounded-lg font-bold transition-all cursor-pointer"
+            className="flex items-center gap-1.5 text-xs text-stone-300 hover:text-stone-50 bg-stone-800 hover:bg-stone-700 px-2.5 py-1.5 rounded-lg font-bold transition-all cursor-pointer"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span>{translate("dashboard.labels.txt_550c13")}</span>
@@ -1144,36 +1144,36 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
               key={p.pricingType} 
               className={`rounded-xl p-4 border flex flex-col justify-between ${
                 p.pricingType === 'PER_TRIP' 
-                  ? 'bg-blue-50/40 border-blue-200' 
-                  : 'bg-emerald-50/40 border-emerald-200'
+                  ? 'bg-sky-500/10 border-sky-500/30' 
+                  : 'bg-emerald-500/10 border-emerald-500/30'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-sm text-stone-900">{presentAnalyticsText(p.titleAr, translate)}</span>
-                  <span className="text-xs font-mono font-bold bg-white px-2 py-0.5 rounded border border-stone-200">
+                  <span className="font-bold text-sm text-stone-50">{presentAnalyticsText(p.titleAr, translate)}</span>
+                  <span className="text-xs font-mono font-bold bg-stone-900 px-2 py-0.5 rounded border border-stone-800">
                     {p.sharePercent}{translate("analytics.ui.of_total")}</span>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 mt-4 text-center">
-                  <div className="bg-white/80 p-2.5 rounded-lg border border-stone-200/60">
-                    <span className="block text-[10px] text-stone-500 font-bold">{translate("dashboard.labels.trips")}</span>
-                    <span className="text-lg font-black font-mono text-stone-900">{p.totalTrips}</span>
+                  <div className="bg-stone-900/80 p-2.5 rounded-lg border border-stone-800">
+                    <span className="block text-[10px] text-stone-400 font-bold">{translate("dashboard.labels.trips")}</span>
+                    <span className="text-lg font-black font-mono text-stone-50">{p.totalTrips}</span>
                   </div>
-                  <div className="bg-white/80 p-2.5 rounded-lg border border-stone-200/60">
-                    <span className="block text-[10px] text-stone-500 font-bold">{translate("dashboard.labels.txt_7ef999")}</span>
-                    <span className="text-lg font-black font-mono text-stone-900">{p.totalTons.toLocaleString()}</span>
+                  <div className="bg-stone-900/80 p-2.5 rounded-lg border border-stone-800">
+                    <span className="block text-[10px] text-stone-400 font-bold">{translate("dashboard.labels.txt_7ef999")}</span>
+                    <span className="text-lg font-black font-mono text-stone-50">{p.totalTons.toLocaleString()}</span>
                   </div>
-                  <div className="bg-white/80 p-2.5 rounded-lg border border-stone-200/60">
-                    <span className="block text-[10px] text-stone-500 font-bold">{translate("analytics.ui.average_rate")}</span>
-                    <span className="text-lg font-black font-mono text-stone-900">{p.averageRate}</span>
+                  <div className="bg-stone-900/80 p-2.5 rounded-lg border border-stone-800">
+                    <span className="block text-[10px] text-stone-400 font-bold">{translate("analytics.ui.average_rate")}</span>
+                    <span className="text-lg font-black font-mono text-stone-50">{p.averageRate}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-stone-200/60 flex items-center justify-between text-xs">
-                <span className="font-bold text-stone-600">{translate("dashboard.labels.txt_356679")}</span>
-                <span className="font-mono font-bold text-stone-900 text-sm">
+              <div className="mt-4 pt-3 border-t border-stone-800 flex items-center justify-between text-xs">
+                <span className="font-bold text-stone-300">{translate("dashboard.labels.txt_356679")}</span>
+                <span className="font-mono font-bold text-stone-50 text-sm">
                   {p.totalSettlementAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {" "}{translate("shared.units.sar")}</span>
               </div>
             </div>
@@ -1183,17 +1183,17 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
       </div>
 
       {/* 8. SECTION SEVEN: Live Terminal Board */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs space-y-4">
+      <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="w-2.5 h-2.5 rounded-full bg-stone-400"></div>
             <div>
-              <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2">
+              <h3 className="text-sm font-bold text-stone-50 flex items-center gap-2">
                 <span>{translate("ui7.terminal_title")}</span>
-                <span className="text-[10px] bg-stone-100 text-stone-700 px-2 py-0.5 rounded-full font-mono font-bold border border-stone-200">
+                <span className="text-[10px] bg-stone-800 text-stone-200 px-2 py-0.5 rounded-full font-mono font-bold border border-stone-800">
                   {sources.TRIPS.availability!=='AVAILABLE'&&!canonicalTrips.length?'—':terminalData.items.length} {" "}{translate("analytics.ui.active_movements")}</span>
               </h3>
-              <p className="text-[11px] text-stone-500">
+              <p className="text-[11px] text-stone-400">
                 {translate("ui7.snapshot")}</p>
             </div>
           </div>
@@ -1201,20 +1201,20 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
           {/* Search and Quick Filters */}
           <div className="flex flex-wrap items-center gap-2 min-w-0">
             <div className="relative min-w-0">
-              <Search className="w-3.5 h-3.5 absolute right-3 top-2.5 text-stone-400" />
+              <Search className="w-3.5 h-3.5 absolute right-3 top-2.5 text-stone-500" />
               <input
                 type="text"
                 placeholder={translate("dashboard.labels.search_placeholder")}
                 value={terminalSearch}
                 onChange={(e) => setTerminalSearch(e.target.value)}
-                className="pr-8 pl-3 py-1.5 bg-stone-50 border border-stone-200 rounded-xl text-xs focus:bg-white focus:border-amber-500 outline-none w-full sm:w-60"
+                className="pr-8 pl-3 py-1.5 bg-stone-950/60 border border-stone-800 rounded-xl text-xs focus:bg-stone-900 focus:border-amber-500 outline-none w-full sm:w-60"
               />
             </div>
 
             <select
               value={terminalStatusFilter}
               onChange={(e) => setTerminalStatusFilter(e.target.value)}
-              className="bg-stone-50 border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-stone-700 focus:bg-white focus:border-amber-500 outline-none cursor-pointer"
+              className="bg-stone-950/60 border border-stone-800 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-stone-200 focus:bg-stone-900 focus:border-amber-500 outline-none cursor-pointer"
             >
               <option value="ALL">{translate("dashboard.labels.txt_3318a9")}</option>
               <option value="IN_TRANSIT">{translate("dashboard.labels.status_in_transit")}</option>
@@ -1226,7 +1226,7 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
 
             <button
               onClick={() => toggleWidgetFilter('terminalBoard')}
-              className="p-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl cursor-pointer"
+              className="p-2 bg-stone-800 hover:bg-stone-700 text-stone-200 rounded-xl cursor-pointer"
               title={translate("dashboard.labels.txt_8d4f12")}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -1249,9 +1249,9 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
 
 <DashboardValues {...widgetProps('terminalBoard',terminalFilters,['PROJECTS','CARRIERS','MATERIALS','TRUCKS','DRIVERS'],terminalData.items.length)}>
         {/* Terminal Table */}
-        <div className="overflow-x-auto border border-stone-100 rounded-xl">
+        <div className="overflow-x-auto border border-stone-800 rounded-xl">
           <table className="w-full text-right text-xs">
-            <thead className="bg-stone-50 border-b border-stone-200 text-stone-500 font-bold">
+            <thead className="bg-stone-950/60 border-b border-stone-800 text-stone-400 font-bold">
               <tr>
                 <th className="py-2.5 px-3">{translate("driver.trip_ticket_no")}</th>
                 <th className="py-2.5 px-3">{translate("dashboard.labels.truckDriver")}</th>
@@ -1264,48 +1264,48 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
                 <th className="py-2.5 px-3 text-center">{translate("dashboard.labels.txt_7f63ed")}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100 font-medium">
+            <tbody className="divide-y divide-stone-800 font-medium">
               {terminalData.items.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="py-8 text-center text-stone-400">
+                  <td colSpan={9} className="py-8 text-center text-stone-500">
                     {translate("dashboard.labels.search")}</td>
                 </tr>
               ) : (
                 terminalData.items.map((row) => (
-                  <tr key={row.tripId} className="hover:bg-stone-50/80 transition-colors">
+                  <tr key={row.tripId} className="hover:bg-stone-800/80 transition-colors">
                     <td className="py-3 px-3">
-                      <span className="font-mono font-bold text-stone-900 block">{row.tripSerial}</span>
-                      <span className="text-[10px] text-stone-400 font-mono">{row.ticketId}</span>
+                      <span className="font-mono font-bold text-stone-50 block">{row.tripSerial}</span>
+                      <span className="text-[10px] text-stone-500 font-mono">{row.ticketId}</span>
                     </td>
 
                     <td className="py-3 px-3">
-                      <div className="font-bold text-stone-800 flex items-center gap-1">
-                        <Truck className="w-3 h-3 text-stone-400" />
+                      <div className="font-bold text-stone-100 flex items-center gap-1">
+                        <Truck className="w-3 h-3 text-stone-500" />
                         <span>{row.truckPlateAr}</span>
                       </div>
-                      <span className="text-[10px] text-stone-500 block">{row.driverNameAr}</span>
+                      <span className="text-[10px] text-stone-400 block">{row.driverNameAr}</span>
                     </td>
 
                     <td className="py-3 px-3">
-                      <span className="font-bold text-stone-800 block">{row.materialNameAr}</span>
-                      <span className="text-[10px] text-stone-400">{row.projectNameAr}</span>
+                      <span className="font-bold text-stone-100 block">{row.materialNameAr}</span>
+                      <span className="text-[10px] text-stone-500">{row.projectNameAr}</span>
                     </td>
 
-                    <td className="py-3 px-3 text-stone-700">
+                    <td className="py-3 px-3 text-stone-200">
                       {row.carrierNameAr}
                     </td>
 
                     <td className="py-3 px-3 text-center">
                       <span className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-bold ${
                         row.status === 'COMPLETED' 
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-emerald-500/15 text-emerald-300'
                           : row.status === 'IN_TRANSIT'
-                          ? 'bg-blue-100 text-blue-800 animate-pulse'
+                          ? 'bg-sky-500/15 text-sky-300 animate-pulse'
                           : row.status === 'LOADED'
-                          ? 'bg-purple-100 text-purple-800'
+                          ? 'bg-sky-500/15 text-sky-300'
                           : row.status === 'RETURNED'
-                          ? 'bg-rose-100 text-rose-800'
-                          : 'bg-amber-100 text-amber-800'
+                          ? 'bg-rose-500/15 text-rose-300'
+                          : 'bg-amber-500/15 text-amber-300'
                       }`}>
                         {row.status === 'COMPLETED' && translate("analytics.ui.completed")}
                         {row.status === 'IN_TRANSIT' && translate("analytics.ui.in_transit")}
@@ -1319,16 +1319,16 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
                     <td className="py-3 px-3 text-center font-mono">
                       <div>{(row.loadedWeightKg / 1000).toFixed(2)} {" "}{translate("shared.units.ton")}</div>
                       {row.receivedWeightKg !== null ? (
-                        <div className="text-[10px] text-stone-500">{translate("dashboard.labels.location")}{" "}{(row.receivedWeightKg / 1000).toFixed(2)} {" "}{translate("shared.units.ton")}</div>
+                        <div className="text-[10px] text-stone-400">{translate("dashboard.labels.location")}{" "}{(row.receivedWeightKg / 1000).toFixed(2)} {" "}{translate("shared.units.ton")}</div>
                       ) : (
-                        <div className="text-[10px] text-amber-600 font-bold">{translate("dashboard.labels.txt_11cccb")}</div>
+                        <div className="text-[10px] text-amber-400 font-bold">{translate("dashboard.labels.txt_11cccb")}</div>
                       )}
                     </td>
 
                     <td className="py-3 px-3 text-center font-mono">
                       {row.varianceKg !== null ? (
                         <span className={`font-bold ${
-                          Math.abs(row.variancePercent || 0) <= 1 ? 'text-emerald-700' : 'text-rose-700'
+                          Math.abs(row.variancePercent || 0) <= 1 ? 'text-emerald-300' : 'text-rose-300'
                         }`}>
                           {row.varianceKg > 0 ? `+${row.varianceKg}` : row.varianceKg} {" "}{translate("shared.units.kg")}<span className="text-[10px] block">({row.variancePercent}%)</span>
                         </span>
@@ -1337,16 +1337,16 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
                       )}
                     </td>
 
-                    <td className="py-3 px-3 text-left font-mono font-bold text-stone-900">
+                    <td className="py-3 px-3 text-left font-mono font-bold text-stone-50">
                       {row.settlementAmount > 0 ? (
                         <span>{row.settlementAmount.toLocaleString()} {row.currency}</span>
                       ) : (
-                        <span className="text-stone-400 text-xs">{translate("dashboard.labels.txt_5049eb")}</span>
+                        <span className="text-stone-500 text-xs">{translate("dashboard.labels.txt_5049eb")}</span>
                       )}
-                      <span className="text-[9px] block text-stone-400">{row.pricingType}</span>
+                      <span className="text-[9px] block text-stone-500">{row.pricingType}</span>
                     </td>
 
-                    <td className="py-3 px-3 text-center text-[11px] text-stone-500 font-mono">
+                    <td className="py-3 px-3 text-center text-[11px] text-stone-400 font-mono">
                       {row.eventTimeFormatted}
                     </td>
                   </tr>
@@ -1364,5 +1364,5 @@ const DashboardWorkspace:React.FC<{authContext:AuthUserContext;contextCurrent:()
 
 function DashboardValues({id,sources,state,children}:{id:string;sources:DashboardSources;state:ReturnType<typeof dashboardWidgetState>;children:React.ReactNode}){
  const {t}=useI18n();const visible=state!=='LOADING'&&state!=='UNAVAILABLE';
- return <section data-ui7-widget={id} data-state={state} className="min-w-0 space-y-2" aria-busy={state==='LOADING'}><p role="status" className="text-xs text-stone-600">{t(state==='RETAINED_LOCAL_SNAPSHOT'?'ui7.local_badge':dashboardStateLabels[state])}{visible&&state!=='RETAINED_LOCAL_SNAPSHOT'?' '+t('ui7.local_badge'):''}</p>{sources.TRIPS.availability==='UNAVAILABLE'&&sources.TRIPS.data.length>0&&<p role="status" className="text-xs">{t('ui7.retained')}</p>}{visible&&<div data-ui7-values>{children}</div>}</section>;
+ return <section data-ui7-widget={id} data-state={state} className="min-w-0 space-y-2" aria-busy={state==='LOADING'}><p role="status" className="text-xs text-stone-300">{t(state==='RETAINED_LOCAL_SNAPSHOT'?'ui7.local_badge':dashboardStateLabels[state])}{visible&&state!=='RETAINED_LOCAL_SNAPSHOT'?' '+t('ui7.local_badge'):''}</p>{sources.TRIPS.availability==='UNAVAILABLE'&&sources.TRIPS.data.length>0&&<p role="status" className="text-xs">{t('ui7.retained')}</p>}{visible&&<div data-ui7-values>{children}</div>}</section>;
 }

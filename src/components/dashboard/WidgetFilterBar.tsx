@@ -49,15 +49,15 @@ export const WidgetFilterBar: React.FC<WidgetFilterBarProps> = ({
   return (
     <div className={`rounded-xl border p-3 transition-all ${
       isCustomized 
-        ? 'bg-amber-500/5 border-amber-300' 
-        : 'bg-stone-50 border-stone-200'
+        ? 'bg-amber-500/5 border-amber-500/40' 
+        : 'bg-stone-950/60 border-stone-800'
     }`}>
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-2 pb-2 border-b border-stone-200/60 text-xs">
-        <div className="flex items-center gap-1.5 font-bold text-stone-700">
-          <Filter className="w-3.5 h-3.5 text-stone-500" />
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2 pb-2 border-b border-stone-800 text-xs">
+        <div className="flex items-center gap-1.5 font-bold text-stone-200">
+          <Filter className="w-3.5 h-3.5 text-stone-400" />
           <span>{translate("dashboard.labels.txt_19e345")}</span>
           {isCustomized && (
-            <span className="text-[10px] bg-amber-200 text-amber-900 px-1.5 py-0.2 rounded font-mono font-bold">
+            <span className="text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.2 rounded font-mono font-bold">
               {translate("dashboard.labels.txt_5b4092")}</span>
           )}
         </div>
@@ -65,7 +65,7 @@ export const WidgetFilterBar: React.FC<WidgetFilterBarProps> = ({
         {isCustomized && onResetToGlobal && (
           <button
             onClick={onResetToGlobal}
-            className="flex items-center gap-1 text-[11px] text-amber-800 hover:text-amber-950 font-bold underline cursor-pointer"
+            className="flex items-center gap-1 text-[11px] text-amber-300 hover:text-amber-300 font-bold underline cursor-pointer"
           >
             <RotateCcw className="w-3 h-3" />
             <span>{translate("dashboard.labels.txt_3563c6")}</span>
@@ -76,14 +76,14 @@ export const WidgetFilterBar: React.FC<WidgetFilterBarProps> = ({
       <div className={`grid gap-2 text-xs ${compact ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5' : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-5'}`}>
         {/* 1. Project Filter (Strictly limited to authorized projects) */}
         <div>
-          <label className="block text-[10px] font-bold text-stone-500 mb-0.5 flex items-center gap-1">
+          <label className="block text-[10px] font-bold text-stone-400 mb-0.5 flex items-center gap-1">
             <Building2 className="w-2.5 h-2.5" />
             <span>{translate("dashboard.labels.project")}</span>
           </label>
           <select
             value={filters.projectId}
             onChange={(e) => handleChange('projectId', e.target.value)}
-            className="w-full bg-white border border-stone-200 rounded-lg px-2 py-1 text-xs text-stone-800 focus:border-amber-500 outline-none"
+            className="w-full bg-stone-900 border border-stone-800 rounded-lg px-2 py-1 text-xs text-stone-100 focus:border-amber-500 outline-none"
           >
             {!userProfile.isRestricted && (
               <option value="ALL">{translate("dashboard.labels.projects_7")}</option>
@@ -98,7 +98,7 @@ export const WidgetFilterBar: React.FC<WidgetFilterBarProps> = ({
 
         {/* 2. Date Filter */}
         <div>
-          <label className="block text-[10px] font-bold text-stone-500 mb-0.5 flex items-center gap-1">
+          <label className="block text-[10px] font-bold text-stone-400 mb-0.5 flex items-center gap-1">
             <Calendar className="w-2.5 h-2.5" />
             <span>{translate("dashboard.labels.shift_date")}</span>
           </label>
@@ -106,20 +106,20 @@ export const WidgetFilterBar: React.FC<WidgetFilterBarProps> = ({
             type="date"
             value={filters.shiftDateFrom}
             onChange={(e) => handleChange('shiftDateFrom', e.target.value)}
-            className="w-full bg-white border border-stone-200 rounded-lg px-2 py-1 text-xs text-stone-800 focus:border-amber-500 outline-none"
+            className="w-full bg-stone-900 border border-stone-800 rounded-lg px-2 py-1 text-xs text-stone-100 focus:border-amber-500 outline-none"
           />
         </div>
 
         {/* 3. Carrier Filter */}
         <div>
-          <label className="block text-[10px] font-bold text-stone-500 mb-0.5 flex items-center gap-1">
+          <label className="block text-[10px] font-bold text-stone-400 mb-0.5 flex items-center gap-1">
             <Truck className="w-2.5 h-2.5" />
             <span>{translate("entityResolution.labels.carrier_3")}</span>
           </label>
           <select
             value={filters.carrierId}
             onChange={(e) => handleChange('carrierId', e.target.value)}
-            className="w-full bg-white border border-stone-200 rounded-lg px-2 py-1 text-xs text-stone-800 focus:border-amber-500 outline-none"
+            className="w-full bg-stone-900 border border-stone-800 rounded-lg px-2 py-1 text-xs text-stone-100 focus:border-amber-500 outline-none"
           >
             <option value="ALL">{translate("dashboard.labels.txt_553cd5")}</option>
             {filteredCarriers.map((c) => (
@@ -132,14 +132,14 @@ export const WidgetFilterBar: React.FC<WidgetFilterBarProps> = ({
 
         {/* 4. Material Filter */}
         <div>
-          <label className="block text-[10px] font-bold text-stone-500 mb-0.5 flex items-center gap-1">
+          <label className="block text-[10px] font-bold text-stone-400 mb-0.5 flex items-center gap-1">
             <Layers className="w-2.5 h-2.5" />
             <span>{translate("legacyMigration.labels.material_2")}</span>
           </label>
           <select
             value={filters.materialId}
             onChange={(e) => handleChange('materialId', e.target.value)}
-            className="w-full bg-white border border-stone-200 rounded-lg px-2 py-1 text-xs text-stone-800 focus:border-amber-500 outline-none"
+            className="w-full bg-stone-900 border border-stone-800 rounded-lg px-2 py-1 text-xs text-stone-100 focus:border-amber-500 outline-none"
           >
             <option value="ALL">{translate("dashboard.labels.materials_2")}</option>
             {filteredMaterials.map((m) => (
@@ -152,14 +152,14 @@ export const WidgetFilterBar: React.FC<WidgetFilterBarProps> = ({
 
         {/* 5. Pricing Type Filter */}
         <div>
-          <label className="block text-[10px] font-bold text-stone-500 mb-0.5 flex items-center gap-1">
+          <label className="block text-[10px] font-bold text-stone-400 mb-0.5 flex items-center gap-1">
             <Calculator className="w-2.5 h-2.5" />
             <span>{translate("dashboard.labels.pricing_2")}</span>
           </label>
           <select
             value={filters.pricingType}
             onChange={(e) => handleChange('pricingType', e.target.value)}
-            className="w-full bg-white border border-stone-200 rounded-lg px-2 py-1 text-xs text-stone-800 focus:border-amber-500 outline-none"
+            className="w-full bg-stone-900 border border-stone-800 rounded-lg px-2 py-1 text-xs text-stone-100 focus:border-amber-500 outline-none"
           >
             <option value="ALL">{translate("dashboard.labels.txt_6f8552")}</option>
             <option value="PER_TRIP">{translate("dashboard.labels.txt_176fe6")}</option>

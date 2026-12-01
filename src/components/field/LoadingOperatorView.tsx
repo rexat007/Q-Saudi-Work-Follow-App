@@ -1,4 +1,5 @@
 import {ProjectOperationalReadiness} from '../wizard/ProjectOperationalReadiness';
+import { statusLabel } from '../../ui/statusLabels';
 import { tripNames, shortId } from '../../ui/tripNames';
 import {isProjectOperationallyMutable} from '../../services/projectMutability.policy';
 import { pricingRuleRepository } from '../../repositories/pricingRule.repository';
@@ -62,7 +63,7 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
   onTripCreated,
   onNotification
 }) => {
-  const { t: translate, t, isRTL } = useI18n();
+  const { t: translate, t, isRTL, locale } = useI18n();
   const operationalMessage = (message: string) => tripCommandErrorKey(message) ? translate(tripCommandErrorKey(message)!) : presentOperationalMessage(message, translate);
   const { isOnline, isSimulatedOffline } = useOnlineStatus();
 
@@ -616,7 +617,7 @@ export const LoadingOperatorView: React.FC<LoadingOperatorViewProps> = ({
             </div>
           </div>
           <span className="bg-stone-900 text-emerald-300 text-xs font-black px-3 py-1.5 rounded-xl uppercase tracking-wider shrink-0">
-            {createdTrip.status}
+            {statusLabel('trip', createdTrip.status, locale).text}
           </span>
         </div>
 

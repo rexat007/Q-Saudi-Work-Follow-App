@@ -1,4 +1,5 @@
 import { tripCommandErrorKey } from '../../i18n/tripCommandErrors';
+import { statusLabel } from '../../ui/statusLabels';
 import { tripNames } from '../../ui/tripNames';
 import { operationalTripProjection } from '../../utils/operationalTripProjection';
 import { filterProjectScope } from '../../utils/projectScope';
@@ -17,7 +18,7 @@ export interface DriverViewProps {
 
 export const DriverView: React.FC<DriverViewProps> = ({ authContext }) => {
   const { isOnline, isSimulatedOffline } = useOnlineStatus();
-  const { t, isRTL } = useI18n();
+  const { t, isRTL, locale } = useI18n();
 
   const [actionError, setActionError] = useState('');
   const [storedActiveTrip, setActiveTrip] = useState<any | null>(null);
@@ -182,7 +183,7 @@ export const DriverView: React.FC<DriverViewProps> = ({ authContext }) => {
                 <span>{t("driver.current_trip_title")}</span>
               </h3>
               <span className="bg-sky-500/15 text-sky-300 text-[10px] font-bold px-2 py-1 rounded border border-sky-500/30">
-                {activeTrip.status === 'IN_TRANSIT' ? t("driver.status_in_transit") : activeTrip.status}
+                {activeTrip.status === 'IN_TRANSIT' ? t("driver.status_in_transit") : statusLabel('trip', activeTrip.status, locale).text}
               </span>
             </div>
 

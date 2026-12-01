@@ -600,7 +600,7 @@ export const UnloadingOperatorView: React.FC<UnloadingOperatorViewProps> = ({
             </div>
           </div>
           <span className="bg-stone-900 text-stone-50 text-xs font-black px-3 py-1.5 rounded-xl uppercase tracking-wider shrink-0">
-            {activeTrip.status}
+            {statusLabel('trip', activeTrip.status, locale).text}
           </span>
         </div>
 

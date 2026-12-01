@@ -35,8 +35,8 @@ describe('Block 75 P3 UI/UX Final Cleanup Test Suite', () => {
 
   // B75-T06: ReportsEngineView summary pill replaces physical mr-1 with direction-safe ms-1
   it('B75-T06: ReportsEngineView summary pill replaces physical mr-1 with direction-safe ms-1', () => {
-    expect(reportsEngineSource.includes('text-amber-700 font-bold mr-1')).toBe(false);
-    expect(reportsEngineSource.includes('text-amber-700 font-bold ms-1')).toBe(true);
+    expect(reportsEngineSource.includes('text-amber-300 font-bold mr-1')).toBe(false);
+    expect(reportsEngineSource.includes('text-amber-300 font-bold ms-1')).toBe(true);
   });
 
   // B75-T07: LoadingStation removes unconditional min-w-[700px] on mobile viewports

@@ -71,7 +71,7 @@ describe('BLOCK 83A UI/UX Final Minimal Fixes Test Suite', () => {
     const argument = captions[0].arguments[0];
     expect(ts.isStringLiteral(argument)).toBe(true);
     const key = (argument as ts.StringLiteral).text;
-    const expected = { ar: 'خيارات تصفية التقارير (Filters)', en: 'Report filter options', ur: 'رپورٹ فلٹر کے اختیارات' };
+    const expected = { ar: 'خيارات تصفية التقارير', en: 'Report filter options', ur: 'رپورٹ فلٹر کے اختیارات' };
     const dictionaries = { ar: arTranslations, en: enTranslations, ur: urTranslations };
     for (const locale of ['ar', 'en', 'ur'] as const) {
       expect(Object.hasOwn(dictionaries[locale], key), `${locale}: ${key}`).toBe(true);
