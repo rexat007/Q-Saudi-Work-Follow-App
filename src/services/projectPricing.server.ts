@@ -12,6 +12,7 @@ const policy = new PricingService();
 const fail = (code:string):never => {throw Object.assign(new Error(code),{code,status:400});};
 const id = (s:any) => typeof s==='string' && /^[A-Za-z0-9_-]{1,128}$/.test(s) && !['ALL','ALL_MATERIALS'].includes(s);
 const mapped = canonicalPricingRule;
+const usedRules=new WeakMap<object,Set<string>>();
 export class ProjectPricingServerService {
   constructor(private database?:any) {}
   private get db(){return this.database || adminDb;}
@@ -45,8 +46,20 @@ export class ProjectPricingServerService {
   /** Caller owns current-principal authorization and the shared transaction snapshot. */
   async listPricingRulesInTransaction(tx:any,p:string){
       const rules=await this.rules(tx,p);
-      const trips=await tx.get(this.db.collection('projects').doc(p).collection('trips'));
-      return rules.map((r:any)=>{const canonical=mapped(r);return {...r,status:canonical.status,isActive:canonical.status==='ACTIVE',pricingModel:canonical.pricingType,baseRateSAR:canonical.rate,hasHistoricalTrips:trips.docs.some((d:any)=>{const t=d.data();return t.pricingRuleId===r.pricingRuleId||t.pricingSnapshot?.pricingRuleId===r.pricingRuleId;})};});
+      const used=await Promise.all(rules.map((r:any)=>this.ruleHasTrips(tx,p,r.pricingRuleId)));
+      return rules.map((r:any,i:number)=>{const canonical=mapped(r);return {...r,status:canonical.status,isActive:canonical.status==='ACTIVE',pricingModel:canonical.pricingType,baseRateSAR:canonical.rate,hasHistoricalTrips:used[i]};});
+  }
+  /** Bounded usage probe: at most one trip per field instead of reading every trip of the Project.
+   * A rule that has trips keeps them (trips are never deleted), so a positive answer is remembered. */
+  async ruleHasTrips(tx:any,p:string,ruleId:string):Promise<boolean>{
+    const key=`${p}/${ruleId}`;let known=usedRules.get(this.db);if(!known){known=new Set();usedRules.set(this.db,known);}
+    if(known.has(key))return true;
+    const trips=this.db.collection('projects').doc(p).collection('trips');
+    for(const field of ['pricingRuleId','pricingSnapshot.pricingRuleId']){
+      const snap=await tx.get(trips.where(field,'==',ruleId).limit(1));
+      if(snap.docs.length){known.add(key);return true;}
+    }
+    return false;
   }
   /** Internal server query, composed inside the caller's transaction-backed database. */
   async resolvePricing(p:string,carrierId:string,materialId:string,date:string,requestedId?:string){
@@ -92,8 +105,7 @@ export class ProjectPricingServerService {
       const rule:any=sanitizeUndefined({pricingRuleId:ruleId,projectId:p,carrierId:input.carrierId,materialId,name:input.name?.trim() || ruleId,pricingModel:model,baseRateSAR:rate,currency:input.currency || 'SAR',effectiveFrom:from,effectiveTo:to,notes:input.notes?.trim() || undefined,minimumBillableWeightKg:input.minimumBillableWeightKg,demurrageRatePerHourSAR:input.demurrageRatePerHourSAR ?? (old ? undefined:50),freeTimeHours:input.freeTimeHours ?? (old ? undefined:2),vatApplicable:input.vatApplicable ?? (old ? undefined:true),vatRatePercent:input.vatRatePercent ?? 15,parentRuleId:old?.parentRuleId,supersededByRuleId:old?.supersededByRuleId,supersededFrom:old?.supersededFrom,status,isActive:status==='ACTIVE',version:(old?.version || 0)+1,createdAt:old?.createdAt || now,createdBy:old?.createdBy || actor.userId,updatedAt:now,updatedBy:actor.userId});
       const valid=PricingRuleValidator.validate(rule);if(!valid.isValid)fail('INVALID_PRICING_RULE');
       const all=await this.rules(tx,p);
-      const trips=old ? await tx.get(this.db.collection('projects').doc(p).collection('trips')):null;
-      const linked=trips?.docs.some((d:any)=>{const t=d.data();return t.pricingRuleId===ruleId||t.pricingSnapshot?.pricingRuleId===ruleId;});
+      const linked=old ? await this.ruleHasTrips(tx,p,ruleId):false;
       const commercial=['carrierId','materialId','pricingModel','baseRateSAR','currency','effectiveFrom','effectiveTo','minimumBillableWeightKg','demurrageRatePerHourSAR','freeTimeHours','vatApplicable','vatRatePercent'];
       const normalizedOld=old ? {...old,materialId:canonicalOld!.materialId,pricingModel:canonicalOld!.pricingType,baseRateSAR:canonicalOld!.rate,currency:old.currency || 'SAR',effectiveFrom:canonicalPricingDate(old.effectiveFrom),effectiveTo:old.effectiveTo ? canonicalPricingDate(old.effectiveTo):undefined,vatRatePercent:old.vatRatePercent ?? 15}:null;
       const changed=old && commercial.some(k=>JSON.stringify(normalizedOld[k] ?? null)!==JSON.stringify(rule[k] ?? null));

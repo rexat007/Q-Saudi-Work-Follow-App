@@ -9,6 +9,7 @@ import { relationshipContextFromFleet } from '../utils/relationshipContextProjec
 import { ProjectFleetReadModelAdminReadContext } from './projectFleetReadModel.server';
 import { projectFleetReadModelService, isFleetRowDefect, decodeFleetGlobal } from './projectFleetReadModel.service';
 import { withTxCache } from '../utils/txReadCache';
+import { mirroredTransaction } from './foundationReadMirror.server';
 /** Retains participation even if display identity is missing/ineligible; never caches or writes. */
 export async function readProjectMasterList(ctx: ProjectFleetReadModelAdminReadContext, p: string, kind: GlobalKind) {
   const memberships = await ctx.listActiveMemberships(kind, p), spec = GLOBAL_IDENTITIES[kind];
@@ -45,7 +46,7 @@ export class ProjectFleetQueryService {
     const {ProjectPricingServerService}=await import('./projectPricing.server');
     return this.database.runTransaction(async(tx:any)=>{
       const principal=await this.authorize(tx,p,identity);
-      tx = withTxCache(tx);
+      tx = withTxCache(await mirroredTransaction(this.database, tx, p));
       if(!['PROJECT_ADMIN','SUPER_ADMIN','FINANCE_AUDITOR'].includes(principal.role))throw new GlobalIdentityError('FORBIDDEN_PROJECT_ACCESS','',403);
       const reads=new ProjectFleetReadModelAdminReadContext(this.database,ref=>tx.get(ref));
       const provisioning=new ProjectProvisioningAdminService();
@@ -63,14 +64,15 @@ export class ProjectFleetQueryService {
   async fleet(p: string, actor: { userId: string; email?: string }) {
     return this.database.runTransaction(async (tx: any) => {
       await this.authorize(tx, p, actor);
-      return projectFleetReadModelService.getProjectFleetReadModel(p, new ProjectFleetReadModelAdminReadContext(this.database, ref => tx.get(ref)));
+      const reads = withTxCache(await mirroredTransaction(this.database, tx, p));
+      return projectFleetReadModelService.getProjectFleetReadModel(p, new ProjectFleetReadModelAdminReadContext(this.database, ref => reads.get(ref)));
     });
   }
   async context(p: string, actor: { userId: string; email?: string }, options?: ImportResolutionReadOptions) {
     return this.database.runTransaction(async (tx: any) => {
       const principal = await this.authorize(tx, p, actor);
       if (options?.resolution && !['PROJECT_ADMIN','SUPER_ADMIN','DISPATCHER','SUPERVISOR','SITE_SUPERVISOR'].includes(principal.role)) throw new GlobalIdentityError('FORBIDDEN_PROJECT_ACCESS','',403);
-      return this.contextInTransaction(tx, p, actor, principal, options);
+      return this.contextInTransaction(await mirroredTransaction(this.database, tx, p), p, actor, principal, options);
     });
   }
   /** Internal read composition; outer authority owns the transaction and current actor. */
