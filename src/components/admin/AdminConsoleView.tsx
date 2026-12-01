@@ -388,7 +388,7 @@ function AdminAccountWorkspace({isCurrent}:{isCurrent:()=>boolean}) {
             <span>{t('admin_console.tab_audit')}</span>
           </button>
         </div>
-        <div className="px-3 py-1 bg-stone-800 border border-stone-700 rounded-lg text-[11px] font-mono font-bold text-stone-300">
+        <div className="px-3 py-1 bg-stone-800 border border-stone-700 rounded-lg text-xs font-bold text-stone-300">
           {t('admin_console.project_admin_console')}
         </div>
       </div>
@@ -462,10 +462,9 @@ function AdminAccountWorkspace({isCurrent}:{isCurrent:()=>boolean}) {
                       <tr key={u.userId} className="hover:bg-stone-800/60">
                         <td className="py-3.5 px-4">
                           <span className="font-bold text-stone-50 block">{u.fullName || t('admin_console.new_user')}</span><button type="button" className="my-1 block rounded-lg border border-emerald-800 px-3 py-2 font-semibold text-emerald-300" data-review-user={u.userId} onClick={()=>{chooseUser(u);setActiveSection('SECURITY_ACCESS');}}>{t('ui5.select')}</button>
-                          <span className="font-mono text-[10px] text-stone-300"><bdi>{u.userId}</bdi></span>
                         </td>
-                        <td className="py-3.5 px-4 font-mono text-stone-300"><bdi>{u.email}</bdi></td>
-                        <td className="py-3.5 px-4 font-mono font-bold text-stone-200">{u.role || 'PENDING'}</td>
+                        <td className="py-3.5 px-4 text-stone-300"><bdi>{u.email}</bdi></td>
+                        <td className="py-3.5 px-4 font-bold text-stone-200">{u.role ? t(`navigation.roles.${String(u.role).toLowerCase()}`) : '—'}</td>
                         <td className="py-3.5 px-4 text-stone-300">
                           {u.assignedProjectIds && u.assignedProjectIds.length > 0 
                             ? u.assignedProjectIds.join(', ') 
@@ -574,8 +573,8 @@ function AdminAccountWorkspace({isCurrent}:{isCurrent:()=>boolean}) {
                     <span className="font-bold text-xs">{u.fullName || t('admin_console.unnamed_user')}</span>
                     <span className="text-[10px] font-mono opacity-80">{u.email}</span>
                     <div className="flex items-center gap-2 mt-1">
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-stone-800 text-stone-300">
-                        {u.role || 'VIEWER'}
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-stone-800 text-stone-300">
+                        {u.role ? t(`navigation.roles.${String(u.role).toLowerCase()}`) : '—'}
                       </span>
                       <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
                         u.status === 'ACTIVE' ? 'bg-emerald-500/10 text-emerald-300' : 'bg-amber-500/10 text-amber-300'
@@ -597,9 +596,6 @@ function AdminAccountWorkspace({isCurrent}:{isCurrent:()=>boolean}) {
                     <h3 className="text-base font-bold text-stone-50">{t('admin_console.security_policy_editor')}</h3>
                     <p className="text-xs text-stone-300 mt-1">{t('admin_console.selected_user')} <strong className="text-stone-200">{selectedUserForSecurity.fullName}</strong> ({selectedUserForSecurity.email})</p>
                   </div>
-                  <span className="px-3 py-1 bg-stone-800 border border-stone-800 text-stone-100 font-mono font-bold text-[11px] rounded-lg">
-                    {selectedUserForSecurity.userId}
-                  </span>
                 </div>
 
                 {canManageUsers && selectedUserForSecurity.userId !== currentUser?.uid ? <>
@@ -811,7 +807,7 @@ function AdminAccountWorkspace({isCurrent}:{isCurrent:()=>boolean}) {
                             </td>
                             <td className="py-3.5 px-4">
                               <span className="font-bold text-stone-100 block">{log.actor.email || log.actor.userId}</span>
-                              <span className="text-[10px] text-stone-300 font-mono">{log.actor.role}</span>
+                              <span className="text-[10px] text-stone-300">{log.actor.role ? t(`navigation.roles.${String(log.actor.role).toLowerCase()}`) : '—'}</span>
                             </td>
                             <td className="py-3.5 px-4 font-semibold text-stone-200">
                               {log.entityType} ({log.entityId})

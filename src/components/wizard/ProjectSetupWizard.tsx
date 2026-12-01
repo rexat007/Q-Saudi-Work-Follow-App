@@ -1293,6 +1293,13 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
   }, [editingProjectId, activeSetupLayer, projectScopeKey]);
 
   const [statusFilter, setStatusFilter] = useState<ProjectFilter>('all');
+  const stageMenuRef = useRef<HTMLDetailsElement>(null);
+  const stageContentRef = useRef<HTMLDivElement>(null);
+  // After choosing a stage: fold the phone menu and bring the stage content into view.
+  const revealStageContent = useCallback(() => {
+    if (stageMenuRef.current && typeof window !== 'undefined' && typeof window.matchMedia === 'function' && !window.matchMedia('(min-width: 1024px)').matches) stageMenuRef.current.open = false;
+    stageContentRef.current?.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
+  }, []);
   const [isLargeScreen, setIsLargeScreen] = useState(() => typeof window === 'undefined' || typeof window.matchMedia !== 'function' || window.matchMedia('(min-width: 1024px)').matches);
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
@@ -4252,7 +4259,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
         // 2. Active Staged Workspace View (phases 1 to 5)
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Main workspace Sidebar (Phases Indicator) */}
-          <div className="lg:col-span-3 bg-stone-900 border border-stone-800 p-4 rounded-2xl space-y-4">
+          <nav aria-label={t('projects.batch4.stage_navigation')} className="lg:col-span-3 lg:sticky lg:top-0 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto bg-stone-900 border border-stone-800 p-4 rounded-2xl space-y-4">
             <div className="p-3 border-b border-stone-800 space-y-1 text-center lg:text-start">
               <button
                 onClick={() => {
@@ -4271,18 +4278,9 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
             </div>
 
             {project&&<OpenProjectOperations project={project} actor={authContext} ready={!isLoadingReadiness&&!readinessError&&!projectDataLoadError&&loadedProjectId===project.projectId} onOpen={id=>{if(projectContext.isCurrent(renderedContext,id))onOpenProjectOperations?.(id);}}/>}
-            {project&&<ProjectMaintenancePanel key={`${project.projectId}:${renderedContext.generation}`} project={project} readiness={serverReadiness} canManage={canPresentProjectAction(authContext,project.projectId)} isCurrent={()=>projectContext.isCurrent(renderedContext,project.projectId)} apply={snapshot=>applyCanonicalSnapshot(project.projectId,snapshot,renderedContext.generation)}/>}
-            <SetupJourneySummary current={activeSetupLayer} projectId={project?.projectId} statusLabel={project?t(PROJECT_STATUS_KEYS[project.status]):t('ui3.pending')} result={serverReadiness} pending={isProjectDataLoading||isLoadingReadiness||foundationNeedsRefresh||isSavingFoundation||loadedProjectId!==project?.projectId} unavailable={Boolean(projectDataLoadError||readinessError)} accessVisible={canPresentProjectAction(authContext,project?.projectId||'')}/>
-            {/* Locked setup alert */}
-            {isCoreSetupLocked && (
-              <div className="p-3 bg-emerald-950/40 border border-emerald-800 rounded-xl text-emerald-400 text-[10px] font-bold flex items-center gap-2">
-                <Lock className="w-4 h-4 shrink-0" />
-                <span>{ACTIVE_PROJECT_OPERATIONAL_NOTICE_AR}</span>
-              </div>
-            )}
 
             {/* Layer Selector Stack: a one-line summary on phones that opens the full list. */}
-            <details open={isLargeScreen || undefined} className="group">
+            <details ref={stageMenuRef} open={isLargeScreen || undefined} className="group">
             <summary className="lg:hidden flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 rounded-xl border border-stone-800 bg-stone-950 px-3 text-sm font-bold text-stone-100">
               <span>{t('ui3.position',{current:visibleLayerIndex+1,total:visibleSetupLayers.length})} · {batch4LayerLabel(t, activeSetupLayer, '')}</span>
               <ChevronDown className="h-4 w-4 text-stone-400 transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -4300,7 +4298,7 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                     aria-label={batch4LayerLabel(t,layer.id,layer.labelAr)}
                     aria-describedby={`ui3-layer-${layer.id}`}
                     data-setup-state={stepState}
-                    onClick={() => attemptProjectSetupLayerNavigation(layer.id)}
+                    onClick={() => { if (attemptProjectSetupLayerNavigation(layer.id) !== false) revealStageContent(); }}
                     className={`w-full min-h-12 px-3 py-2 rounded-xl text-start flex items-center gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
                       isActive 
                         ? 'bg-stone-800 text-stone-50 font-bold' 
@@ -4326,10 +4324,10 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                 <span>{presentBatch4Message(navigationError, t)}</span>
               </div>
             )}
-          </div>
+          </nav>
 
           {/* Staged Panel Content */}
-          <div className="lg:col-span-9 min-w-0 bg-stone-900 border border-stone-800 rounded-3xl p-6 shadow-xl space-y-6 min-h-[500px]">
+          <div ref={stageContentRef} className="lg:col-span-9 min-w-0 scroll-mt-4 bg-stone-900 border border-stone-800 rounded-3xl p-4 sm:p-6 shadow-xl space-y-6 min-h-[500px]">
             {/* Panel Phase Header */}
             <div className="border-b border-stone-800 pb-4 flex justify-between items-center">
               <div>
@@ -4357,6 +4355,28 @@ export const ProjectSetupWizard: React.FC<ProjectSetupWizardProps> = ({
                 </span>
               )}
             </div>
+
+            {/* Operational info lives here, folded, so the stage menu stays short and always reachable. */}
+            {project&&<details className="group rounded-2xl border border-stone-800 bg-stone-950" data-testid="project-status-strip">
+              <summary className="flex min-h-12 cursor-pointer list-none flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 text-sm">
+                <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-stone-300">
+                  <span>{t('rb2.project_status')}: <strong className="text-stone-50">{t(PROJECT_STATUS_KEYS[project.status])}</strong></span>
+                  <span>{t('rb2.operational_readiness')}: <strong className={serverReadiness?.operational?.ready?'text-emerald-300':'text-amber-300'}>{t(!serverReadiness?'readiness.unavailable':serverReadiness.operational?.ready?'readiness.ready':'readiness.notReady')}</strong></span>
+                </span>
+                <span className="flex items-center gap-1 text-xs font-bold text-amber-400">{t('projects.batch4.status_details')}<ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" /></span>
+              </summary>
+              <div className="grid gap-3 border-t border-stone-800 p-3 md:grid-cols-2">
+                {project&&<ProjectMaintenancePanel key={`${project.projectId}:${renderedContext.generation}`} project={project} readiness={serverReadiness} canManage={canPresentProjectAction(authContext,project.projectId)} isCurrent={()=>projectContext.isCurrent(renderedContext,project.projectId)} apply={snapshot=>applyCanonicalSnapshot(project.projectId,snapshot,renderedContext.generation)}/>}
+                <SetupJourneySummary current={activeSetupLayer} projectId={project?.projectId} statusLabel={project?t(PROJECT_STATUS_KEYS[project.status]):t('ui3.pending')} result={serverReadiness} pending={isProjectDataLoading||isLoadingReadiness||foundationNeedsRefresh||isSavingFoundation||loadedProjectId!==project?.projectId} unavailable={Boolean(projectDataLoadError||readinessError)} accessVisible={canPresentProjectAction(authContext,project?.projectId||'')}/>
+                {/* Locked setup alert */}
+            {isCoreSetupLocked && (
+              <div className="p-3 bg-emerald-950/40 border border-emerald-800 rounded-xl text-emerald-400 text-[10px] font-bold flex items-center gap-2">
+                <Lock className="w-4 h-4 shrink-0" />
+                <span>{ACTIVE_PROJECT_OPERATIONAL_NOTICE_AR}</span>
+              </div>
+            )}
+              </div>
+            </details>}
 
             {/* Lightweight loading state for project data */}
             {isProjectDataLoading && activeSetupLayer !== 'FOUNDATION' && (
