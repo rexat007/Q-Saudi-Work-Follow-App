@@ -3,6 +3,38 @@ import { buildPrincipal, PrincipalError } from '../src/utils/principal';
 import { Request, Response, NextFunction } from 'express';
 import { adminConsoleService } from '../src/services/adminConsole.service';
 import { adminAuth, adminDb } from '../src/firebase/admin';
+import { onCommittedPaths } from '../src/firebase/foundationRevisionHook';
+
+/**
+ * Account documents change only through server commands (Firestore rules deny client
+ * updates), so the server keeps each account for up to ten minutes instead of reading it
+ * on every API request. A committed write to users/{uid} drops it at once. Active only
+ * when the commit hook is installed (it is what reports those writes).
+ */
+export const ACCOUNT_CACHE_MS = 10 * 60_000;
+const accountCache = new Map<string, { at: number; data: any }>();
+const accountGenerations = new Map<string, number>();
+onCommittedPaths(paths => {
+  for (const path of paths) {
+    const segments = path.split('/');
+    if (segments.length === 2 && segments[0] === 'users') { accountCache.delete(segments[1]); accountGenerations.set(segments[1], (accountGenerations.get(segments[1]) || 0) + 1); }
+  }
+});
+async function readAccount(uid: string): Promise<{ exists: boolean; data: () => any }> {
+  const cacheable = Boolean((adminDb as any).__foundationRevisionTracked);
+  if (cacheable) {
+    const hit = accountCache.get(uid);
+    if (hit && Date.now() - hit.at < ACCOUNT_CACHE_MS) return { exists: true, data: () => hit.data };
+  }
+  const generation = accountGenerations.get(uid) || 0;
+  const snapshot = await adminDb.collection('users').doc(uid).get();
+  const data = snapshot.exists ? snapshot.data() : undefined;
+  if (cacheable && data && (accountGenerations.get(uid) || 0) === generation) {
+    if (accountCache.size > 5000) accountCache.clear();
+    accountCache.set(uid, { at: Date.now(), data });
+  }
+  return { exists: snapshot.exists, data: () => data };
+}
 
 export interface AuthenticatedUser {
   userId: string;
@@ -148,7 +180,7 @@ export async function authenticateUser(req: Request, res: Response, next: NextFu
     }
 
     // E. Load the canonical user account from Firestore
-    const userDoc = await adminDb.collection('users').doc(uid).get();
+    const userDoc = await readAccount(uid);
 
     // F. Reject if user document does not exist
     if (!userDoc.exists) {

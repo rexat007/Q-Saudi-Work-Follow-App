@@ -98,7 +98,8 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
 
         // Realtime bounded to targetProjectId
         // Two bounded listeners instead of every trip in the project:
-        // active trips + the most recent completed trips (for "completed today").
+        // active trips + trips completed since the start of today (for "completed today").
+        const startOfToday = new Date(); startOfToday.setHours(0, 0, 0, 0);
         let activeRows: any[] = [], completedRows: any[] = [];
         const publish = (changed: any[]) => {
           if (!isMounted) return;
@@ -107,7 +108,7 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
           void indexedDBService.putMany('trips', changed,authContext.userId).catch(() => {});
         };
         unsubs.push(tripRepository.subscribeActiveByProject(targetProjectId, (data) => { activeRows = data; publish(data); }));
-        unsubs.push(tripRepository.subscribeRecentCompletedByProject(targetProjectId, (data) => { completedRows = data; publish(data); }));
+        unsubs.push(tripRepository.subscribeRecentCompletedByProject(targetProjectId, (data) => { completedRows = data; publish(data); }, undefined, 200, startOfToday.toISOString()));
 
       } catch (err) {
         console.warn('FieldSupervisionView: Error setting up realtime trips:', err);

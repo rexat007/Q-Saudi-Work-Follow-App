@@ -1,6 +1,11 @@
 import { FieldValue } from 'firebase-admin/firestore';
 import { revisionTargets, foundationMirrorFor } from '../services/foundationReadMirror.server';
 
+type CommittedPathsListener = (paths: string[]) => void;
+const committedListeners = new Set<CommittedPathsListener>();
+/** Called with the written document paths after each successful commit (hooked databases only). */
+export function onCommittedPaths(listener: CommittedPathsListener) { committedListeners.add(listener); return () => { committedListeners.delete(listener); }; }
+
 /**
  * Adds a revision increment to every commit (batch, transaction or direct write)
  * that writes a mirrored foundation document, in the same atomic commit, and tells
@@ -24,6 +29,7 @@ export function installFoundationRevisionHook(database: any, WriteBatch: any) {
     } catch { targets = []; }
     return original.call(this, options).then((result: any) => {
       try { if (targets.length || paths.length) foundationMirrorFor(this._firestore)?.noteCommitted(paths, targets); } catch { /* mirror resets on revision mismatch */ }
+      for (const listener of committedListeners) { try { listener(paths); } catch { /* listeners are caches only */ } }
       return result;
     });
   };

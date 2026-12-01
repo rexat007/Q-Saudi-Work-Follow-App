@@ -1608,6 +1608,19 @@ const executeTripCommand = tripCommandHandler();
 app.post('/api/projects/:projectId/trips/commands', (req, res) => executeTripCommand(req, res, req.body));
 const recoverTripCommand = tripCommandHandler(undefined, true);
 app.post('/api/projects/:projectId/trips/commands/receipt', (req, res) => recoverTripCommand(req, res, req.body));
+// Active trips of a project from one server listener (instead of one Firestore listener per device).
+app.get('/api/projects/:projectId/trips/active', enforceProjectIsolation, async (req, res) => {
+  try {
+    const { activeTripFeedFor } = await import('../src/services/activeTripFeed.server');
+    const since = typeof req.query.since === 'string' && req.query.since.length <= 64 ? req.query.since : undefined;
+    res.set('Cache-Control', 'no-store');
+    res.json({ success: true, data: await activeTripFeedFor(adminDb).read(req.params.projectId, since) });
+  } catch (error: any) {
+    const { isFirestoreQuotaError } = await import('./security.middleware');
+    if (error?.code === 'INVALID_PROJECT') return res.status(400).json({ success: false, code: 'INVALID_PROJECT' });
+    res.status(503).json({ success: false, code: isFirestoreQuotaError(error) ? 'FIRESTORE_QUOTA_EXHAUSTED' : 'ACTIVE_TRIP_FEED_UNAVAILABLE' });
+  }
+});
 app.post('/api/projects/:projectId/trips/:tripId/exceptions/:exceptionId/commands',async(req:any,res)=>{
   try{res.json({success:true,...await new ExceptionCommandsServerService().execute(req.params.projectId,req.params.tripId,req.params.exceptionId,req.body,req.user)});}
   catch(error:any){res.status(error.status||503).json({success:false,code:error.status?error.code:'EXCEPTION_DECISION_UNAVAILABLE'});}

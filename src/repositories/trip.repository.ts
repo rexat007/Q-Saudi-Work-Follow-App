@@ -25,12 +25,9 @@ import { db, auth } from '../firebase/config';
 import { handleFirestoreError, OperationType } from '../firebase/errors';
 import { TripEntity, TripStatus } from '../types/entities';
 
-/** Trip statuses that still need field work. Includes legacy status names
- * still used by field screens (LOADED, ARRIVED, UNLOADING). Max 30 values for `in`. */
-export const ACTIVE_TRIP_STATUSES = [
-  'DRAFT', 'DISPATCHED', 'AT_ORIGIN', 'LOADING', 'LOADED', 'WEIGHED_ORIGIN',
-  'IN_TRANSIT', 'ARRIVED', 'AT_DESTINATION', 'UNLOADING', 'WEIGHED_DESTINATION', 'OFFLOADED',
-] as const;
+import { ACTIVE_TRIP_STATUSES } from '../types/activeTrips';
+import { subscribeActiveTripFeed } from '../services/activeTripFeedClient';
+export { ACTIVE_TRIP_STATUSES };
 
 export const REPORT_CACHE_TTL_MS = 5 * 60 * 1000;
 const reportReadCache = new Map<string, { at: number; trips: TripEntity[] }>();
@@ -220,13 +217,23 @@ export class TripRepository {
     }
   }
 
-  /** Realtime listener on active trips only. Completed/cancelled history is not re-read. */
+  /** Active trips only (completed/cancelled history is not re-read), served by the server feed. */
   subscribeActiveByProject(
     projectId: string,
     onData: (trips: TripEntity[]) => void,
     onError?: (error: Error) => void
   ) {
-    return this.subscribeQuery(projectId, [where('status', 'in', [...ACTIVE_TRIP_STATUSES])], onData, onError);
+    const listen = () => this.subscribeQuery(projectId, [where('status', 'in', [...ACTIVE_TRIP_STATUSES])], onData, onError);
+    const principal = auth.currentUser?.uid;
+    if (!principal || typeof window === 'undefined') return listen();
+    // One server listener per project serves every device (see activeTripFeed.server.ts).
+    return subscribeActiveTripFeed({
+      projectId, principal,
+      currentPrincipal: () => auth.currentUser?.uid,
+      getToken: async () => auth.currentUser?.getIdToken(),
+      onRows: rows => onData(rows.map(row => decodeTrip<TripEntity>(decodeStored(row.data), row.id, projectId))),
+      fallback: listen,
+    });
   }
 
   /** Realtime listener on the most recently updated completed trips (bounded).
@@ -235,9 +242,11 @@ export class TripRepository {
     projectId: string,
     onData: (trips: TripEntity[]) => void,
     onError?: (error: Error) => void,
-    maxRows = 200
+    maxRows = 200,
+    sinceIso?: string
   ) {
-    return this.subscribeQuery(projectId, [where('status', '==', 'COMPLETED'), orderBy('updatedAt', 'desc'), limit(maxRows)], onData, onError);
+    // `sinceIso` (e.g. start of today) keeps the listener to trips completed since then.
+    return this.subscribeQuery(projectId, [where('status', '==', 'COMPLETED'), ...(sinceIso ? [where('updatedAt', '>=', sinceIso)] : []), orderBy('updatedAt', 'desc'), limit(maxRows)], onData, onError);
   }
 
   private subscribeQuery(

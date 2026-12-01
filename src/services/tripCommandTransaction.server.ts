@@ -13,7 +13,9 @@ export function tripTransactionDatabase(database: any, transaction: any) {
   const read = async (reference: any) => {
     const ref = raw(reference), pending = writes.get(ref.path);
     if (pending?.method === 'set' && !pending.options?.merge) return { id: ref.id, exists: true, data: () => ({ ...pending.value }) };
-    const key = typeof ref.where === 'function' ? ref : (ref.path || ref);
+    // Documents (even path segment count) are memoized by path; queries by reference.
+    const isDocument = typeof ref.path === 'string' && ref.path.split('/').filter(Boolean).length % 2 === 0 && !ref._queryOptions && !(Array.isArray(ref.filters) && ref.filters.length);
+    const key = isDocument ? ref.path : ref;
     if (!reads.has(key)) reads.set(key, await transaction.get(ref));
     const snapshot = reads.get(key);
     if (!pending) return snapshot;
