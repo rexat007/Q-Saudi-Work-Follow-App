@@ -18,6 +18,10 @@ import { strictWorkspaceProject, WorkspaceStorageBoundary, projectStorage, norma
 import express from 'express';
 import path from 'path';
 import { adminDb } from '../src/firebase/admin';
+import { WriteBatch } from 'firebase-admin/firestore';
+import { installFoundationRevisionHook } from '../src/firebase/foundationRevisionHook';
+// Foundation writes bump a revision in the same commit so foundation reads can be served from server memory.
+if (process.env.NODE_ENV !== 'test') installFoundationRevisionHook(adminDb, WriteBatch);
 import { serverWorkspaceService } from './workspace.service';
 import { driverTruckIntakeService } from '../src/services/driverTruckIntake.service';
 import { projectWorkspaceInitialProjectionServer } from '../src/services/projectWorkspaceInitialProjection.server';

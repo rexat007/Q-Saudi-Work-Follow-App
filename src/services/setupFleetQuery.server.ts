@@ -5,6 +5,8 @@ import { decodeParticipation } from './projectParticipationAuthority.server';
 import { decodeFleetGlobal, isFleetRowDefect, projectFleetReadModelService } from './projectFleetReadModel.service';
 import { ProjectFleetReadModelAdminReadContext } from './projectFleetReadModel.server';
 import { GLOBAL_IDENTITIES, evaluateGlobalEligibility, type GlobalKind } from '../utils/globalIdentityPolicy';
+import { mirroredTransaction } from './foundationReadMirror.server';
+import { withTxCache } from '../utils/txReadCache';
 import type { SetupFleetContext, SetupParticipant } from '../types/setupFleet';
 
 /** Read-only composition of B1/B2 metadata and the B4 Fleet projection, for administrators. */
@@ -30,7 +32,8 @@ export class SetupFleetQuery {
   async read(projectId: string, identity: { userId: string; email?: string }): Promise<SetupFleetContext> {
     return this.db.runTransaction(async (tx: any) => {
       await authorizeGlobalCommand(tx, this.db, identity, projectId);
-      return this.readProjection(projectId, ref => tx.get(ref),true);
+      const reads = withTxCache(await mirroredTransaction(this.db, tx, projectId));
+      return this.readProjection(projectId, ref => reads.get(ref),true);
     });
   }
   /** Internal composition: caller owns current-principal authorization and read consistency. */
