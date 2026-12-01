@@ -445,38 +445,38 @@ export default function FirestoreArchitectureView() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Top Banner: Firebase Environment & Connection Health */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs">
+      <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0">
-              <Database className="w-5 h-5 text-amber-600" />
+            <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center shrink-0">
+              <Database className="w-5 h-5 text-amber-400" />
             </div>
             <div>
               <div className="flex items-center gap-2.5 flex-wrap">
-                <h2 className="text-base font-bold text-stone-900">
+                <h2 className="text-base font-bold text-stone-50">
                   {t("other.labels.txt_259961")}</h2>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
                   {t('batch4.architecture.active_deployed')}
                 </span>
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono bg-stone-100 text-stone-700">
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono bg-stone-800 text-stone-200">
                   Region: europe-west2
                 </span>
               </div>
-              <p className="text-xs text-stone-600 mt-1">
+              <p className="text-xs text-stone-300 mt-1">
                 {t("other.labels.txt_1ea1ac")}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3 self-start md:self-auto">
-            <div className="text-left font-mono text-[11px] bg-stone-50 px-3 py-1.5 rounded-lg border border-stone-200">
-              <span className="text-stone-400 block text-[10px]">{t('batch4.architecture.database_instance')}</span>
-              <span className="font-semibold text-stone-800">ai-studio-qsaudiworkfollow...</span>
+            <div className="text-left font-mono text-[11px] bg-stone-950/60 px-3 py-1.5 rounded-lg border border-stone-800">
+              <span className="text-stone-500 block text-[10px]">{t('batch4.architecture.database_instance')}</span>
+              <span className="font-semibold text-stone-100">ai-studio-qsaudiworkfollow...</span>
             </div>
             <button
               onClick={checkConnection}
               disabled={isCheckingConnection}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-stone-200 bg-stone-800 hover:bg-stone-700 rounded-lg transition-colors"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isCheckingConnection ? 'animate-spin' : ''}`} />
               <span>{t("other.labels.txt_4c37e4")}</span>
@@ -485,33 +485,33 @@ export default function FirestoreArchitectureView() {
         </div>
 
         {/* Auditing Fields Guarantee Banner */}
-        <div className="mt-4 pt-4 border-t border-stone-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="flex items-center gap-2 bg-stone-50 p-2.5 rounded-xl border border-stone-200/60">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+        <div className="mt-4 pt-4 border-t border-stone-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="flex items-center gap-2 bg-stone-950/60 p-2.5 rounded-xl border border-stone-800">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             <div>
-              <span className="text-[11px] font-mono font-bold text-stone-800 block">createdAt & createdBy</span>
-              <span className="text-[10px] text-stone-500">{t("other.labels.txt_109310")}</span>
+              <span className="text-[11px] font-mono font-bold text-stone-100 block">createdAt & createdBy</span>
+              <span className="text-[10px] text-stone-400">{t("other.labels.txt_109310")}</span>
             </div>
           </div>
-          <div className="flex items-center gap-2 bg-stone-50 p-2.5 rounded-xl border border-stone-200/60">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="flex items-center gap-2 bg-stone-950/60 p-2.5 rounded-xl border border-stone-800">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             <div>
-              <span className="text-[11px] font-mono font-bold text-stone-800 block">updatedAt & updatedBy</span>
-              <span className="text-[10px] text-stone-500">{t("other.labels.txt_68176b")}</span>
+              <span className="text-[11px] font-mono font-bold text-stone-100 block">updatedAt & updatedBy</span>
+              <span className="text-[10px] text-stone-400">{t("other.labels.txt_68176b")}</span>
             </div>
           </div>
-          <div className="flex items-center gap-2 bg-stone-50 p-2.5 rounded-xl border border-stone-200/60">
-            <Lock className="w-4 h-4 text-amber-600 shrink-0" />
+          <div className="flex items-center gap-2 bg-stone-950/60 p-2.5 rounded-xl border border-stone-800">
+            <Lock className="w-4 h-4 text-amber-400 shrink-0" />
             <div>
-              <span className="text-[11px] font-bold text-stone-800 block">{t('batch4.architecture.no_react_writes')}</span>
-              <span className="text-[10px] text-stone-500">{t("other.labels.txt_1b9b40")}</span>
+              <span className="text-[11px] font-bold text-stone-100 block">{t('batch4.architecture.no_react_writes')}</span>
+              <span className="text-[10px] text-stone-400">{t("other.labels.txt_1b9b40")}</span>
             </div>
           </div>
-          <div className="flex items-center gap-2 bg-stone-50 p-2.5 rounded-xl border border-stone-200/60">
-            <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0" />
+          <div className="flex items-center gap-2 bg-stone-950/60 p-2.5 rounded-xl border border-stone-800">
+            <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
             <div>
-              <span className="text-[11px] font-bold text-stone-800 block">{t('batch4.architecture.repository_service_count')}</span>
-              <span className="text-[10px] text-stone-500">{t("other.labels.txt_38f4aa")}</span>
+              <span className="text-[11px] font-bold text-stone-100 block">{t('batch4.architecture.repository_service_count')}</span>
+              <span className="text-[10px] text-stone-400">{t("other.labels.txt_38f4aa")}</span>
             </div>
           </div>
         </div>
@@ -521,10 +521,10 @@ export default function FirestoreArchitectureView() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left List of 13 Domains */}
         <div className="lg:col-span-4 space-y-2">
-          <div className="bg-white rounded-2xl border border-stone-200 p-3 shadow-xs">
-            <div className="px-3 py-2 border-b border-stone-100 flex items-center justify-between">
-              <span className="text-xs font-bold text-stone-800">{t("other.labels.txt_6aaf22")}</span>
-              <span className="text-[10px] bg-stone-100 font-mono text-stone-600 px-2 py-0.5 rounded-full font-bold">{t('batch4.architecture.module_count')}</span>
+          <div className="bg-stone-900 rounded-2xl border border-stone-800 p-3 shadow-xs">
+            <div className="px-3 py-2 border-b border-stone-800 flex items-center justify-between">
+              <span className="text-xs font-bold text-stone-100">{t("other.labels.txt_6aaf22")}</span>
+              <span className="text-[10px] bg-stone-800 font-mono text-stone-300 px-2 py-0.5 rounded-full font-bold">{t('batch4.architecture.module_count')}</span>
             </div>
 
             <div className="mt-2 space-y-1 max-h-[600px] overflow-y-auto pr-1">
@@ -538,24 +538,24 @@ export default function FirestoreArchitectureView() {
                     className={`w-full flex items-center justify-between p-2.5 rounded-xl text-right transition-all ${
                       isSelected 
                         ? 'bg-stone-900 text-white shadow-xs' 
-                        : 'hover:bg-stone-100 text-stone-700'
+                        : 'hover:bg-stone-800 text-stone-200'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                        isSelected ? 'bg-stone-800 text-amber-400' : 'bg-stone-100 text-stone-600'
+                        isSelected ? 'bg-stone-800 text-amber-400' : 'bg-stone-800 text-stone-300'
                       }`}>
                         <Icon className="w-4 h-4" />
                       </div>
                       <div className="truncate">
                         <div className="text-xs font-bold truncate">{batch4ArchitectureText(t, domain.key, 'nameAr', domain.nameAr)}</div>
-                        <div className={`text-[10px] font-mono truncate ${isSelected ? 'text-stone-300' : 'text-stone-400'}`}>
+                        <div className={`text-[10px] font-mono truncate ${isSelected ? 'text-stone-300' : 'text-stone-500'}`}>
                           {domain.nameEn}
                         </div>
                       </div>
                     </div>
                     <span className={`text-[10px] font-mono px-2 py-0.5 rounded ${
-                      isSelected ? 'bg-stone-800 text-amber-300' : 'bg-stone-100 text-stone-500'
+                      isSelected ? 'bg-stone-800 text-amber-300' : 'bg-stone-800 text-stone-400'
                     }`}>
                       {domain.idField}
                     </span>
@@ -569,20 +569,20 @@ export default function FirestoreArchitectureView() {
         {/* Right Detail Pane: Validator, Repository, Service Breakdown */}
         <div className="lg:col-span-8 space-y-6">
           {/* Domain Header Card */}
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 shadow-xs">
+          <div className="bg-stone-900 rounded-2xl border border-stone-800 p-6 shadow-xs">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-start gap-3">
-                <div className="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center shrink-0">
-                  <SelectedIcon className="w-6 h-6 text-indigo-600" />
+                <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center shrink-0">
+                  <SelectedIcon className="w-6 h-6 text-amber-400" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-lg font-bold text-stone-900">{batch4ArchitectureText(t, selectedDomain.key, 'nameAr', selectedDomain.nameAr)} ({selectedDomain.nameEn})</h3>
-                    <span className="text-xs font-mono font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">
+                    <h3 className="text-lg font-bold text-stone-50">{batch4ArchitectureText(t, selectedDomain.key, 'nameAr', selectedDomain.nameAr)} ({selectedDomain.nameEn})</h3>
+                    <span className="text-xs font-mono font-bold bg-amber-500/15 text-amber-300 px-2.5 py-0.5 rounded-full">
                       ID: {selectedDomain.idField}
                     </span>
                   </div>
-                  <p className="text-xs text-stone-600 mt-1">{batch4ArchitectureText(t, selectedDomain.key, 'descriptionAr', selectedDomain.descriptionAr)}</p>
+                  <p className="text-xs text-stone-300 mt-1">{batch4ArchitectureText(t, selectedDomain.key, 'descriptionAr', selectedDomain.descriptionAr)}</p>
                 </div>
               </div>
             </div>
@@ -590,7 +590,7 @@ export default function FirestoreArchitectureView() {
             {/* Path in Firestore */}
             <div className="mt-4 p-3 bg-stone-900 text-emerald-400 rounded-xl font-mono text-xs flex items-center justify-between">
               <div>
-                <span className="text-stone-400 text-[10px] block">{t("other.labels.txt_54bf89")}</span>
+                <span className="text-stone-500 text-[10px] block">{t("other.labels.txt_54bf89")}</span>
                 <span>{selectedDomain.pathPattern}</span>
               </div>
               <span className="text-[10px] bg-stone-800 text-stone-300 px-2 py-1 rounded">
@@ -601,70 +601,70 @@ export default function FirestoreArchitectureView() {
             {/* Architecture Triple Stack: Validator, Repository, Service */}
             <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* 1. Validator Box */}
-              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 flex flex-col justify-between">
+              <div className="p-4 rounded-xl bg-stone-950/60 border border-stone-800 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <FileCheck className="w-4 h-4 text-emerald-600" />
-                    <span className="text-xs font-bold text-stone-800">{t("other.labels.txt_2168d6")}</span>
+                    <FileCheck className="w-4 h-4 text-emerald-400" />
+                    <span className="text-xs font-bold text-stone-100">{t("other.labels.txt_2168d6")}</span>
                   </div>
-                  <div className="font-mono text-xs font-bold text-emerald-800 mb-2">
+                  <div className="font-mono text-xs font-bold text-emerald-300 mb-2">
                     {selectedDomain.validatorName}
                   </div>
-                  <p className="text-[11px] text-stone-600 leading-relaxed">
+                  <p className="text-[11px] text-stone-300 leading-relaxed">
                     {t("other.labels.save")}</p>
                 </div>
-                <div className="mt-3 pt-2 border-t border-stone-200/60 text-[10px] text-stone-500">
+                <div className="mt-3 pt-2 border-t border-stone-800 text-[10px] text-stone-400">
                   Output: ValidationResult (isValid, errors)
                 </div>
               </div>
 
               {/* 2. Service Box */}
-              <div className="p-4 rounded-xl bg-amber-50/50 border border-amber-200/80 flex flex-col justify-between">
+              <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <Cpu className="w-4 h-4 text-amber-600" />
-                    <span className="text-xs font-bold text-stone-800">{t("other.labels.txt_9d8db2")}</span>
+                    <Cpu className="w-4 h-4 text-amber-400" />
+                    <span className="text-xs font-bold text-stone-100">{t("other.labels.txt_9d8db2")}</span>
                   </div>
-                  <div className="font-mono text-xs font-bold text-amber-800 mb-2">
+                  <div className="font-mono text-xs font-bold text-amber-300 mb-2">
                     {selectedDomain.serviceName}
                   </div>
-                  <p className="text-[11px] text-stone-600 leading-relaxed">
+                  <p className="text-[11px] text-stone-300 leading-relaxed">
                     {t("other.labels.txt_2bbe99")}</p>
                 </div>
-                <div className="mt-3 pt-2 border-t border-amber-200/60 text-[10px] text-stone-500">
+                <div className="mt-3 pt-2 border-t border-amber-500/30 text-[10px] text-stone-400">
                   {t('batch4.architecture.secured_audit_stamped')}
                 </div>
               </div>
 
               {/* 3. Repository Box */}
-              <div className="p-4 rounded-xl bg-indigo-50/50 border border-indigo-200/80 flex flex-col justify-between">
+              <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <Database className="w-4 h-4 text-indigo-600" />
-                    <span className="text-xs font-bold text-stone-800">{t("other.labels.txt_3c30da")}</span>
+                    <Database className="w-4 h-4 text-amber-400" />
+                    <span className="text-xs font-bold text-stone-100">{t("other.labels.txt_3c30da")}</span>
                   </div>
-                  <div className="font-mono text-xs font-bold text-indigo-800 mb-2">
+                  <div className="font-mono text-xs font-bold text-amber-300 mb-2">
                     {selectedDomain.repositoryName}
                   </div>
-                  <p className="text-[11px] text-stone-600 leading-relaxed">
+                  <p className="text-[11px] text-stone-300 leading-relaxed">
                     {t("other.labels.refresh")}</p>
                 </div>
-                <div className="mt-3 pt-2 border-t border-indigo-200/60 text-[10px] text-stone-500">
+                <div className="mt-3 pt-2 border-t border-amber-500/30 text-[10px] text-stone-400">
                   {t('batch4.architecture.enforces_timestamps')}
                 </div>
               </div>
             </div>
 
             {/* Validation Rules Checklist */}
-            <div className="mt-6 pt-5 border-t border-stone-100">
-              <h4 className="text-xs font-bold text-stone-800 mb-3 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <div className="mt-6 pt-5 border-t border-stone-800">
+              <h4 className="text-xs font-bold text-stone-100 mb-3 flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 <span>{t('batch4.architecture.domain_validation_rules', { domain: batch4ArchitectureText(t, selectedDomain.key, 'nameAr', selectedDomain.nameAr) })}</span>
               </h4>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 {selectedDomain.sampleValidationRules.map((rule, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-stone-700 bg-stone-50 p-2.5 rounded-lg border border-stone-200/60">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0" />
+                  <li key={idx} className="flex items-start gap-2 text-stone-200 bg-stone-950/60 p-2.5 rounded-lg border border-stone-800">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0" />
                     <span>{batch4ArchitectureText(t, selectedDomain.key, 'rule:' + idx, rule)}</span>
                   </li>
                 ))}
@@ -673,24 +673,24 @@ export default function FirestoreArchitectureView() {
           </div>
 
           {/* Interactive Architectural Simulator Card */}
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 shadow-xs">
+          <div className="bg-stone-900 rounded-2xl border border-stone-800 p-6 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
               <div>
-                <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-indigo-600" />
+                <h3 className="text-sm font-bold text-stone-50 flex items-center gap-2">
+                  <Terminal className="w-4 h-4 text-amber-400" />
                   <span>{t("other.labels.txt_20e3e1")}</span>
                 </h3>
-                <p className="text-xs text-stone-500 mt-0.5">
+                <p className="text-xs text-stone-400 mt-0.5">
                   {t("other.labels.txt_139e03")}</p>
               </div>
 
               {/* Actor Role Picker */}
               <div className="flex items-center gap-2 text-xs">
-                <span className="text-stone-500">{t("other.labels.user_4")}</span>
+                <span className="text-stone-400">{t("other.labels.user_4")}</span>
                 <select 
                   value={simulatedRole} 
                   onChange={(e) => setSimulatedRole(e.target.value as any)}
-                  className="bg-stone-100 border border-stone-300 rounded-lg px-2.5 py-1 text-xs font-semibold text-stone-800 focus:outline-none"
+                  className="bg-stone-800 border border-stone-700 rounded-lg px-2.5 py-1 text-xs font-semibold text-stone-100 focus:outline-none"
                 >
                   <option value="PROJECT_ADMIN">{t("other.labels.txt_158f99")}</option>
                   <option value="DISPATCHER">{t("other.labels.txt_265a70")}</option>
@@ -714,18 +714,18 @@ export default function FirestoreArchitectureView() {
               <button
                 onClick={() => runArchitecturalSimulation('INVALID_DRIVER_ID')}
                 disabled={isSimulating}
-                className="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition-all flex items-center gap-2"
+                className="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-500/10 text-rose-300 border border-rose-500/30 hover:bg-rose-500/15 transition-all flex items-center gap-2"
               >
-                <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
+                <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
                 <span>{t("other.labels.txt_72168c")}</span>
               </button>
 
               <button
                 onClick={() => runArchitecturalSimulation('INVALID_WEIGHT')}
                 disabled={isSimulating}
-                className="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-all flex items-center gap-2"
+                className="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/15 transition-all flex items-center gap-2"
               >
-                <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
+                <AlertCircle className="w-3.5 h-3.5 text-amber-400" />
                 <span>{t('batch4.architecture.physics_test')}</span>
               </button>
             </div>
@@ -740,7 +740,7 @@ export default function FirestoreArchitectureView() {
                       log.startsWith('❌') ? 'text-rose-400' :
                       log.startsWith('✅') ? 'text-emerald-400 font-bold' :
                       log.startsWith('[1.') ? 'text-amber-300 font-bold' :
-                      log.startsWith('[2.') ? 'text-indigo-300' :
+                      log.startsWith('[2.') ? 'text-amber-300' :
                       'text-stone-300'
                     }
                   >
@@ -752,19 +752,19 @@ export default function FirestoreArchitectureView() {
 
             {/* Result Object inspection */}
             {simulationOutput?.success && (
-              <div className="mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs">
-                <div className="font-bold text-emerald-900 mb-1 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <div className="mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs">
+                <div className="font-bold text-emerald-300 mb-1 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <span>{t("other.labels.txt_633e2d")}</span>
                 </div>
-                <div className="text-[11px] text-emerald-800 space-y-1 font-mono mt-2 bg-white/70 p-3 rounded-lg border border-emerald-200/60">
+                <div className="text-[11px] text-emerald-300 space-y-1 font-mono mt-2 bg-stone-950/60 p-3 rounded-lg border border-emerald-500/30">
                   <div>tripId: <span className="font-bold">{simulationOutput.payload.tripId}</span></div>
-                  <div>createdAt: <span className="text-stone-600">{simulationOutput.payload.createdAt}</span></div>
-                  <div>createdBy: <span className="text-stone-600">{simulationOutput.payload.createdBy}</span></div>
-                  <div>updatedAt: <span className="text-stone-600">{simulationOutput.payload.updatedAt}</span></div>
-                  <div>updatedBy: <span className="text-stone-600">{simulationOutput.payload.updatedBy}</span></div>
-                  <div>carrierSnapshot: <span className="text-stone-700">{JSON.stringify(simulationOutput.payload.carrierSnapshot)}</span></div>
-                  <div>truckSnapshot: <span className="text-stone-700">{JSON.stringify(simulationOutput.payload.truckSnapshot)}</span></div>
+                  <div>createdAt: <span className="text-stone-300">{simulationOutput.payload.createdAt}</span></div>
+                  <div>createdBy: <span className="text-stone-300">{simulationOutput.payload.createdBy}</span></div>
+                  <div>updatedAt: <span className="text-stone-300">{simulationOutput.payload.updatedAt}</span></div>
+                  <div>updatedBy: <span className="text-stone-300">{simulationOutput.payload.updatedBy}</span></div>
+                  <div>carrierSnapshot: <span className="text-stone-200">{JSON.stringify(simulationOutput.payload.carrierSnapshot)}</span></div>
+                  <div>truckSnapshot: <span className="text-stone-200">{JSON.stringify(simulationOutput.payload.truckSnapshot)}</span></div>
                 </div>
               </div>
             )}
