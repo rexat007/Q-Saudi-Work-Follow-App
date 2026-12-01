@@ -259,6 +259,15 @@ export default function App() {
     return () => clearInterval(interval);
   }, []);
 
+  // Primary navigation: the Projects entry always lands on the projects board, never inside a project.
+  const selectNavTab = (tabId: NavTabId) => {
+    if (tabId === 'WIZARD') {
+      setSelectedProjectId('');
+      setSetupEntry(undefined);
+    }
+    setActiveTab(tabId);
+  };
+
   // Handle role change and route guard check
   const handleRoleChange = (newRole: UserRole) => {
     // Prevent role mutation for authenticated users
@@ -455,7 +464,7 @@ export default function App() {
         {/* Primary Vertical Sidebar */}
         <Sidebar
           activeTab={activeTab}
-          onSelectTab={setActiveTab}
+          onSelectTab={selectNavTab}
           currentRole={presentationRole}
           onChangeRole={handleRoleChange}
           projects={projects}
@@ -482,6 +491,13 @@ export default function App() {
               />
             ) : (
               <>
+                {/* System Tools screens: show where you are and a way back to the tools list. */}
+                {navigationService.isSystemToolTab(activeTab) && (
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-800 bg-stone-900 px-3 py-2 text-sm" data-testid="system-tool-header">
+                    <span className="min-w-0 text-stone-400">{t('navigation.labels.system_tools')} <ChevronLeft aria-hidden="true" className="inline h-4 w-4 ltr:rotate-180" /> <strong className="text-stone-50">{t(`navigation.tabs.${activeTab.toLowerCase()}`)}</strong></span>
+                    <button type="button" onClick={() => setIsSystemToolsOpen(true)} className="inline-flex min-h-11 items-center rounded-lg border border-stone-700 px-3 font-bold text-amber-400 hover:bg-stone-800">{t('navigation.system_tools.all_tools')}</button>
+                  </div>
+                )}
                 {/* ================= TAB: OPERATIONS DASHBOARD (STRICT AUTHORIZATION, 7 LAYERS) ================= */}
                 {activeTab === 'OPERATIONS_DASHBOARD' && (
                   operationalProject?.operationalConfiguration ? <AdaptiveOperationalReports key={selectedProjectId} projectId={selectedProjectId} configuration={operationalProject?.operationalConfiguration}/> : <OperationsDashboardView
@@ -897,7 +913,7 @@ export default function App() {
 
       <MobileBottomNav
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={selectNavTab}
         currentRole={presentationRole}
         onOpenMore={() => setIsMobileNavOpen(true)}
       />
@@ -916,9 +932,7 @@ export default function App() {
         isOpen={isSystemToolsOpen}
         onClose={() => setIsSystemToolsOpen(false)}
         activeTab={activeTab}
-        onSelectTab={(tabId) => {
-          setActiveTab(tabId);
-        }}
+        onSelectTab={selectNavTab}
         currentRole={presentationRole}
       />
 
@@ -927,9 +941,7 @@ export default function App() {
         isOpen={isMobileNavOpen}
         onClose={() => setIsMobileNavOpen(false)}
         activeTab={activeTab}
-        onSelectTab={(tabId) => {
-          setActiveTab(tabId);
-        }}
+        onSelectTab={selectNavTab}
         currentRole={presentationRole}
         onChangeRole={handleRoleChange}
         onOpenSystemTools={() => setIsSystemToolsOpen(true)}

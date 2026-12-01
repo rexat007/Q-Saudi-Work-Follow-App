@@ -422,6 +422,13 @@ class NavigationService {
   }
 
   /**
+   * True when the tab is one of the System Tools screens (opened from the tools drawer).
+   */
+  public isSystemToolTab(tab: NavTabId): boolean {
+    return [...NAV_ITEMS_REGISTRY, ...DEVELOPER_TOOLS_REGISTRY].some(item => item.id === tab && item.area === 'SYSTEM_TOOLS');
+  }
+
+  /**
    * Returns default tab for a role.
    */
   public getDefaultTabForRole(role: UserRole): NavTabId {

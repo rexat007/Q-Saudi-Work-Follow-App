@@ -249,8 +249,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       id="sidebar-project-quick-selector"
                       value={selectedProjectId}
                       onChange={(e) => {
-                        setSelectedProjectId(e.target.value);
-                        handleSelectTab('WIZARD'); // Go to project setup tab to view workspace
+                        handleSelectTab('WIZARD'); // Go to project setup tab (lands on the board)...
+                        setSelectedProjectId(e.target.value); // ...then open the chosen project directly
                       }}
                       className="w-full h-11 bg-stone-950 border border-stone-700 rounded-xl px-2 text-sm font-semibold text-stone-100 focus:outline-hidden focus:border-amber-500 mb-2"
                     >
@@ -284,7 +284,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
               type="button"
               id="sidebar-btn-system-tools"
               onClick={onOpenSystemTools}
-              className={`w-full min-h-11 flex items-center rounded-xl text-stone-300 hover:text-stone-50 hover:bg-stone-800/60 transition-colors ${
+              aria-current={navigationService.isSystemToolTab(activeTab) ? 'page' : undefined}
+              className={`w-full min-h-11 flex items-center rounded-xl transition-colors ${
+                navigationService.isSystemToolTab(activeTab) ? 'bg-stone-800 text-amber-400 font-bold' : 'text-stone-300 hover:text-stone-50 hover:bg-stone-800/60'
+              } ${
                 isCollapsed ? 'justify-center p-2.5' : 'justify-between px-3 py-2 text-sm'
               }`}
               title={isCollapsed ? t('navigation.labels.system_tools') : undefined}
