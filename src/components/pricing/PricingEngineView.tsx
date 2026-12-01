@@ -298,19 +298,19 @@ export const PricingEngineView: React.FC = () => {
   return (
     <div className="space-y-6 pb-16" dir={direction} id="pricing-engine-container">
       {/* Top Banner Header */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-6 shadow-xs" id="pricing-header-card">
-        <p role="note" className="mb-3 text-sm text-amber-800">{t('pricing.diagnostic_only')}</p>
+      <div className="bg-stone-900 rounded-2xl border border-stone-800 p-6 shadow-xs" id="pricing-header-card">
+        <p role="note" className="mb-3 text-sm text-amber-300">{t('pricing.diagnostic_only')}</p>
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-amber-600 mb-1">
+            <div className="flex items-center gap-2 text-xs font-semibold text-amber-400 mb-1">
               <Calculator className="w-4 h-4" />
               <span>{t('batch4.pricing.suite_heading')}</span>
             </div>
-            <h1 className="text-xl font-black text-stone-900">
+            <h1 className="text-xl font-black text-stone-50">
               {t('batch4.pricing.title')}
             </h1>
-            <p className="text-sm text-stone-600 mt-1 max-w-3xl leading-relaxed">
-              {t('batch4.pricing.intro_no_guess')}<strong className="text-stone-900">No-Guess Pricing</strong>{t('batch4.pricing.intro_relationships')}<strong className="text-stone-900">Copy-on-Write Versioning</strong>{t('batch4.pricing.intro_snapshot')} <strong className="text-stone-900">Trip Pricing Snapshot</strong> {t('batch4.pricing.intro_history')}
+            <p className="text-sm text-stone-300 mt-1 max-w-3xl leading-relaxed">
+              {t('batch4.pricing.intro_no_guess')}<strong className="text-stone-50">No-Guess Pricing</strong>{t('batch4.pricing.intro_relationships')}<strong className="text-stone-50">Copy-on-Write Versioning</strong>{t('batch4.pricing.intro_snapshot')} <strong className="text-stone-50">Trip Pricing Snapshot</strong> {t('batch4.pricing.intro_history')}
             </p>
           </div>
 
@@ -319,28 +319,28 @@ export const PricingEngineView: React.FC = () => {
               id="btn-run-all-pricing-tests"
               onClick={handleRunTests}
               disabled={isRunningTests}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-stone-950 rounded-xl text-xs font-bold transition-all shadow-xs disabled:opacity-50 cursor-pointer"
             >
               <Play className={`w-4 h-4 ${isRunningTests ? 'animate-spin' : ''}`} />
               <span>{isRunningTests ? t('batch4.pricing.running_checks') : t('batch4.pricing.run_all_checks')}</span>
             </button>
-            <div className="px-3.5 py-2 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-              <span className="text-xs font-bold text-emerald-800">
+            <div className="px-3.5 py-2 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <span className="text-xs font-bold text-emerald-300">
                 {t('batch4.pricing.checks_summary', { passed: passedCount, total: testResults.length })}</span>
             </div>
           </div>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-stone-200 mt-6 pt-2 gap-2">
+        <div className="flex border-b border-stone-800 mt-6 pt-2 gap-2">
           <button
             id="tab-btn-simulator"
             onClick={() => setActiveTab('SIMULATOR')}
             className={`pb-3 px-4 text-xs font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
               activeTab === 'SIMULATOR'
-                ? 'border-amber-600 text-amber-900 bg-amber-50/50 rounded-t-lg'
-                : 'border-transparent text-stone-500 hover:text-stone-800'
+                ? 'border-amber-600 text-amber-300 bg-amber-500/10 rounded-t-lg'
+                : 'border-transparent text-stone-400 hover:text-stone-100'
             }`}
           >
             <Scale className="w-4 h-4" />
@@ -351,8 +351,8 @@ export const PricingEngineView: React.FC = () => {
             onClick={() => setActiveTab('RULES')}
             className={`pb-3 px-4 text-xs font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
               activeTab === 'RULES'
-                ? 'border-amber-600 text-amber-900 bg-amber-50/50 rounded-t-lg'
-                : 'border-transparent text-stone-500 hover:text-stone-800'
+                ? 'border-amber-600 text-amber-300 bg-amber-500/10 rounded-t-lg'
+                : 'border-transparent text-stone-400 hover:text-stone-100'
             }`}
           >
             <FileText className="w-4 h-4" />
@@ -363,8 +363,8 @@ export const PricingEngineView: React.FC = () => {
             onClick={() => setActiveTab('TESTS')}
             className={`pb-3 px-4 text-xs font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
               activeTab === 'TESTS'
-                ? 'border-amber-600 text-amber-900 bg-amber-50/50 rounded-t-lg'
-                : 'border-transparent text-stone-500 hover:text-stone-800'
+                ? 'border-amber-600 text-amber-300 bg-amber-500/10 rounded-t-lg'
+                : 'border-transparent text-stone-400 hover:text-stone-100'
             }`}
           >
             <ShieldCheck className="w-4 h-4" />
@@ -379,13 +379,13 @@ export const PricingEngineView: React.FC = () => {
           
           {/* Left Column: Interactive Simulation Inputs (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs">
-              <div className="flex items-center justify-between mb-4 border-b border-stone-100 pb-3">
-                <h2 className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                  <Scale className="w-4 h-4 text-amber-600" />
+            <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs">
+              <div className="flex items-center justify-between mb-4 border-b border-stone-800 pb-3">
+                <h2 className="text-sm font-bold text-stone-50 flex items-center gap-2">
+                  <Scale className="w-4 h-4 text-amber-400" />
                   <span>{t('batch4.pricing.simulator_title')}</span>
                 </h2>
-                <span className="text-[11px] font-medium text-stone-500 bg-stone-100 px-2 py-0.5 rounded">
+                <span className="text-[11px] font-medium text-stone-400 bg-stone-800 px-2 py-0.5 rounded">
                   {t('batch4.pricing.deterministic_server_resolution')}
                 </span>
               </div>
@@ -393,8 +393,8 @@ export const PricingEngineView: React.FC = () => {
               <div className="space-y-4">
                 {/* Carrier Selection */}
                 <div>
-                  <label className="block text-xs font-bold text-stone-700 mb-1.5 flex items-center gap-1.5">
-                    <Truck className="w-3.5 h-3.5 text-stone-400" />
+                  <label className="block text-xs font-bold text-stone-200 mb-1.5 flex items-center gap-1.5">
+                    <Truck className="w-3.5 h-3.5 text-stone-500" />
                     <span>{t('batch4.pricing.approved_carrier')}</span>
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -411,13 +411,13 @@ export const PricingEngineView: React.FC = () => {
                         onClick={() => setSelectedCarrier(c.id)}
                         className={`text-right p-2.5 rounded-xl border text-xs transition-all flex flex-col justify-between cursor-pointer ${
                           selectedCarrier === c.id 
-                            ? 'border-amber-600 bg-amber-50/70 text-amber-950 font-bold shadow-xs' 
-                            : 'border-stone-200 hover:bg-stone-50 text-stone-700'
+                            ? 'border-amber-600 bg-amber-500/10 text-amber-300 font-bold shadow-xs' 
+                            : 'border-stone-800 hover:bg-stone-800 text-stone-200'
                         }`}
                       >
                         <span>{c.label}</span>
                         <span className={`self-start mt-1 text-[10px] px-1.5 py-0.5 rounded font-mono ${
-                          selectedCarrier === c.id ? 'bg-amber-200 text-amber-900 font-bold' : 'bg-stone-100 text-stone-600'
+                          selectedCarrier === c.id ? 'bg-amber-200 text-amber-300 font-bold' : 'bg-stone-800 text-stone-300'
                         }`}>
                           {c.badge}
                         </span>
@@ -429,14 +429,14 @@ export const PricingEngineView: React.FC = () => {
                 {/* Material & Date row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-stone-700 mb-1.5 flex items-center gap-1.5">
-                      <Layers className="w-3.5 h-3.5 text-stone-400" />
+                    <label className="block text-xs font-bold text-stone-200 mb-1.5 flex items-center gap-1.5">
+                      <Layers className="w-3.5 h-3.5 text-stone-500" />
                       <span>{t('batch4.pricing.supply_material_id')}</span>
                     </label>
                     <select
                       value={selectedMaterial}
                       onChange={(e) => setSelectedMaterial(e.target.value)}
-                      className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2.5 focus:bg-white focus:border-amber-600 focus:outline-none"
+                      className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2.5 focus:bg-stone-900 focus:border-amber-600 focus:outline-none"
                     >
                       <option value="MAT-SUBBASE">{t('batch4.pricing.subbase_example')}</option>
                       <option value="MAT-SAND">{t('batch4.pricing.sand_example')}</option>
@@ -446,28 +446,28 @@ export const PricingEngineView: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-stone-700 mb-1.5 flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-stone-400" />
+                    <label className="block text-xs font-bold text-stone-200 mb-1.5 flex items-center gap-1.5">
+                      <Calendar className="w-3.5 h-3.5 text-stone-500" />
                       <span>{t('batch4.pricing.actual_trip_date')}</span>
                     </label>
                     <input
                       type="date"
                       value={tripDate}
                       onChange={(e) => setTripDate(e.target.value)}
-                      className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2.5 focus:bg-white focus:border-amber-600 focus:outline-none font-mono"
+                      className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2.5 focus:bg-stone-900 focus:border-amber-600 focus:outline-none font-mono"
                     />
                     <div className="flex gap-1.5 mt-1.5">
                       <button
                         type="button"
                         onClick={() => setTripDate('2026-09-09')}
-                        className="text-[10px] text-stone-500 hover:text-amber-700 bg-stone-100 hover:bg-stone-200 px-2 py-0.5 rounded cursor-pointer"
+                        className="text-[10px] text-stone-400 hover:text-amber-300 bg-stone-800 hover:bg-stone-700 px-2 py-0.5 rounded cursor-pointer"
                       >
                         {t('batch4.pricing.active_date_example')}
                       </button>
                       <button
                         type="button"
                         onClick={() => setTripDate('2027-02-15')}
-                        className="text-[10px] text-rose-600 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 px-2 py-0.5 rounded cursor-pointer"
+                        className="text-[10px] text-rose-400 hover:text-rose-300 bg-rose-500/10 hover:bg-rose-500/15 px-2 py-0.5 rounded cursor-pointer"
                       >
                         {t('batch4.pricing.expired_date_example')}
                       </button>
@@ -476,13 +476,13 @@ export const PricingEngineView: React.FC = () => {
                 </div>
 
                 {/* Weight Input */}
-                <div className="bg-stone-50 p-3.5 rounded-xl border border-stone-200/80">
+                <div className="bg-stone-950/60 p-3.5 rounded-xl border border-stone-800">
                   <div className="flex items-center justify-between mb-2">
-                    <label className="text-xs font-bold text-stone-800 flex items-center gap-1.5">
-                      <Scale className="w-3.5 h-3.5 text-amber-600" />
+                    <label className="text-xs font-bold text-stone-100 flex items-center gap-1.5">
+                      <Scale className="w-3.5 h-3.5 text-amber-400" />
                       <span>{t('batch4.pricing.approved_net_tons')}</span>
                     </label>
-                    <span className="text-xs font-mono font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">
+                    <span className="text-xs font-mono font-bold text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded">
                       {t('batch4.pricing.weight_tons_kg', { tons: netWeightTon, kg: Math.round(netWeightTon * 1000).toLocaleString(locale) })}</span>
                   </div>
                   <input
@@ -494,7 +494,7 @@ export const PricingEngineView: React.FC = () => {
                     onChange={(e) => setNetWeightTon(parseFloat(e.target.value))}
                     className="w-full accent-amber-600 cursor-pointer"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-400 mt-1 font-mono">
+                  <div className="flex justify-between text-[10px] text-stone-500 mt-1 font-mono">
                     <span>{t('batch4.pricing.five_tons_example')}</span>
                     <span>{t('batch4.pricing.thirty_two_tons_example')}</span>
                     <span>{t('batch4.pricing.sixty_tons_example')}</span>
@@ -502,15 +502,15 @@ export const PricingEngineView: React.FC = () => {
                 </div>
 
                 {/* Security Test: Simulate Client Tampering */}
-                <div className="border border-stone-200 rounded-xl p-3.5 bg-white">
+                <div className="border border-stone-800 rounded-xl p-3.5 bg-stone-900">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Lock className="w-4 h-4 text-rose-600" />
+                      <Lock className="w-4 h-4 text-rose-400" />
                       <div>
-                        <p className="text-xs font-bold text-stone-900">
+                        <p className="text-xs font-bold text-stone-50">
                           {t('batch4.pricing.tamper_test_title')}
                         </p>
-                        <p className="text-[11px] text-stone-500">
+                        <p className="text-[11px] text-stone-400">
                           {t('batch4.pricing.tamper_test_description')}
                         </p>
                       </div>
@@ -522,20 +522,20 @@ export const PricingEngineView: React.FC = () => {
                         onChange={(e) => setSimulateClientTamper(e.target.checked)}
                         className="sr-only peer"
                       />
-                      <div className="w-9 h-5 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-rose-600"></div>
+                      <div className="w-9 h-5 bg-stone-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-stone-900 after:border-stone-700 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-rose-600"></div>
                     </label>
                   </div>
 
                   {simulateClientTamper && (
-                    <div className="mt-3 pt-3 border-t border-stone-100 flex items-center gap-3">
-                      <span className="text-xs text-stone-600 shrink-0">{t('batch4.pricing.tampered_browser_amount')}</span>
+                    <div className="mt-3 pt-3 border-t border-stone-800 flex items-center gap-3">
+                      <span className="text-xs text-stone-300 shrink-0">{t('batch4.pricing.tampered_browser_amount')}</span>
                       <input
                         type="number"
                         value={tamperedAmount}
                         onChange={(e) => setTamperedAmount(parseFloat(e.target.value) || 0)}
-                        className="w-28 text-xs bg-rose-50 border border-rose-300 rounded p-1.5 font-mono text-rose-700 font-bold"
+                        className="w-28 text-xs bg-rose-500/10 border border-rose-500/40 rounded p-1.5 font-mono text-rose-300 font-bold"
                       />
-                      <span className="text-[10px] text-rose-600">
+                      <span className="text-[10px] text-rose-400">
                         {t('batch4.pricing.tampered_amount_ignored')}
                       </span>
                     </div>
@@ -549,43 +549,43 @@ export const PricingEngineView: React.FC = () => {
           <div className="lg:col-span-5 space-y-6">
             
             {/* Resolved Rule Card */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs">
-              <h3 className="text-xs font-bold text-stone-900 flex items-center gap-1.5 mb-3">
-                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+            <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs">
+              <h3 className="text-xs font-bold text-stone-50 flex items-center gap-1.5 mb-3">
+                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                 <span>{t('batch4.pricing.resolved_rule')}</span>
               </h3>
 
               {interactiveResolution.rule ? (
                 <div className="space-y-3">
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 text-xs space-y-2">
+                  <div className="p-3 bg-stone-950/60 rounded-xl border border-stone-800 text-xs space-y-2">
                     <div className="flex justify-between items-center">
-                      <span className="text-stone-500">{t('batch4.pricing.rule_id')}</span>
-                      <span className="font-mono font-bold text-stone-900">{interactiveResolution.rule.pricingRuleId}</span>
+                      <span className="text-stone-400">{t('batch4.pricing.rule_id')}</span>
+                      <span className="font-mono font-bold text-stone-50">{interactiveResolution.rule.pricingRuleId}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-stone-500">{`${t('field_operations.pricing_type_label')} (pricingType):`}</span>
+                      <span className="text-stone-400">{`${t('field_operations.pricing_type_label')} (pricingType):`}</span>
                       <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                        interactiveResolution.rule.pricingType === 'PER_TRIP' ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'
+                        interactiveResolution.rule.pricingType === 'PER_TRIP' ? 'bg-amber-500/15 text-amber-300' : 'bg-emerald-500/15 text-emerald-300'
                       }`}>
                         {interactiveResolution.rule.pricingType}
                       </span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-stone-500">{`${t('field_operations.agreed_rate_label')} (rate):`}</span>
-                      <span className="font-bold text-amber-700 font-mono text-sm">
+                      <span className="text-stone-400">{`${t('field_operations.agreed_rate_label')} (rate):`}</span>
+                      <span className="font-bold text-amber-300 font-mono text-sm">
                         {interactiveResolution.rule.rate} {interactiveResolution.rule.currency}
                         {interactiveResolution.rule.pricingType === 'PER_TON' ? ` / ${t('shared.units.ton')}` : ` / ${t('operations.trip')}`}
                       </span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-stone-500">{t('batch4.pricing.effective_period_field')}</span>
-                      <span className="font-mono text-[11px] text-stone-700">
+                      <span className="text-stone-400">{t('batch4.pricing.effective_period_field')}</span>
+                      <span className="font-mono text-[11px] text-stone-200">
                         {interactiveResolution.rule.effectiveFrom} ➔ {interactiveResolution.rule.effectiveTo}
                       </span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-stone-500">{t('batch4.pricing.applied_material')}</span>
-                      <span className="text-stone-800 font-medium">
+                      <span className="text-stone-400">{t('batch4.pricing.applied_material')}</span>
+                      <span className="text-stone-100 font-medium">
                         {interactiveResolution.rule.materialId || t('batch4.pricing.all_materials_general')}
                       </span>
                     </div>
@@ -593,20 +593,20 @@ export const PricingEngineView: React.FC = () => {
 
                   {/* Final Settlement Result */}
                   {interactiveSettlement && (
-                    <div className="p-4 bg-amber-500/10 border border-amber-300 rounded-xl">
+                    <div className="p-4 bg-amber-500/10 border border-amber-500/40 rounded-xl">
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs font-bold text-amber-950">{t('batch4.pricing.final_server_settlement')}</span>
-                        <span className="text-lg font-black text-amber-900 font-mono">
+                        <span className="text-xs font-bold text-amber-300">{t('batch4.pricing.final_server_settlement')}</span>
+                        <span className="text-lg font-black text-amber-300 font-mono">
                           {interactiveSettlement.settlementAmount.toLocaleString(locale)} SAR
                         </span>
                       </div>
-                      <p className="text-[11px] text-amber-900 leading-relaxed font-medium">
+                      <p className="text-[11px] text-amber-300 leading-relaxed font-medium">
                         {presentBatch4Message(interactiveSettlement.calculationDetailsAr, t)}
                       </p>
 
                       {simulateClientTamper && (
-                        <div className="mt-2.5 p-2 bg-rose-100/80 border border-rose-300 rounded-lg text-[11px] text-rose-800 flex items-start gap-1.5">
-                          <AlertTriangle className="w-3.5 h-3.5 text-rose-600 shrink-0 mt-0.5" />
+                        <div className="mt-2.5 p-2 bg-rose-500/15 border border-rose-500/40 rounded-lg text-[11px] text-rose-300 flex items-start gap-1.5">
+                          <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
                           <span>
                             <strong>{t('batch4.pricing.tamper_blocked')}</strong> {t('batch4.pricing.tamper_enforced', { submitted: tamperedAmount, enforced: interactiveSettlement.settlementAmount })}</span>
                         </div>
@@ -615,12 +615,12 @@ export const PricingEngineView: React.FC = () => {
                   )}
                 </div>
               ) : (
-                <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs">
+                <div className="p-4 bg-rose-500/10 border border-rose-500/30 rounded-xl text-rose-300 text-xs">
                   <div className="flex items-center gap-2 font-bold mb-1">
-                    <XCircle className="w-4 h-4 text-rose-600" />
+                    <XCircle className="w-4 h-4 text-rose-400" />
                     <span>{t('batch4.pricing.unresolved_rate', { reason: interactiveResolution.reasonCode })}</span>
                   </div>
-                  <p className="text-[11px] text-rose-700">
+                  <p className="text-[11px] text-rose-300">
                     {presentBatch4Message(interactiveResolution.reasonAr || '', t)}
                   </p>
                 </div>
@@ -635,9 +635,9 @@ export const PricingEngineView: React.FC = () => {
                     <Lock className="w-3.5 h-3.5 text-amber-400" />
                     <span>{t('batch4.pricing.frozen_snapshot')}</span>
                   </h3>
-                  <span className="text-[10px] text-stone-400 font-mono">{t('batch4.pricing.immutable_cow_snapshot')}</span>
+                  <span className="text-[10px] text-stone-500 font-mono">{t('batch4.pricing.immutable_cow_snapshot')}</span>
                 </div>
-                <p className="text-[11px] text-stone-400 mb-3">
+                <p className="text-[11px] text-stone-500 mb-3">
                   {t('batch4.pricing.snapshot_description')}
                 </p>
                 <pre className="text-[11px] font-mono bg-stone-950 p-3 rounded-xl border border-stone-800 text-amber-300 overflow-x-auto">
@@ -653,20 +653,20 @@ export const PricingEngineView: React.FC = () => {
       {/* ================= TAB 2: CONTRACTUAL AGREEMENTS & COW ================= */}
       {activeTab === 'RULES' && (
         <div className="space-y-6" id="rules-view">
-          <div className="flex items-center justify-between bg-white rounded-2xl border border-stone-200 p-5">
+          <div className="flex items-center justify-between bg-stone-900 rounded-2xl border border-stone-800 p-5">
             <div>
-              <h2 className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                <FileText className="w-4 h-4 text-amber-600" />
+              <h2 className="text-sm font-bold text-stone-50 flex items-center gap-2">
+                <FileText className="w-4 h-4 text-amber-400" />
                 <span>{t('batch4.pricing.agreements_register')}</span>
               </h2>
-              <p className="text-xs text-stone-500 mt-1">
+              <p className="text-xs text-stone-400 mt-1">
                 {t('batch4.pricing.cow_register_description')}
               </p>
             </div>
             <button
               id="btn-add-contract-rule"
               onClick={() => setShowAddModal(true)}
-              className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-stone-950 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>{t('batch4.pricing.add_agreement')}</span>
@@ -674,10 +674,10 @@ export const PricingEngineView: React.FC = () => {
           </div>
 
           {/* Rules Table */}
-          <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs">
+          <div className="bg-stone-900 rounded-2xl border border-stone-800 overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-right rtl:text-right ltr:text-left text-xs">
-                <thead className="bg-stone-50 border-b border-stone-200 text-stone-600 font-bold">
+                <thead className="bg-stone-950/60 border-b border-stone-800 text-stone-300 font-bold">
                   <tr>
                     <th className="p-3">{t('batch4.pricing.rule_id_version')}</th>
                     <th className="p-3">{t('legacyMigration.labels.carrier_2')}</th>
@@ -689,43 +689,43 @@ export const PricingEngineView: React.FC = () => {
                     <th className="p-3 text-center">{t('batch4.pricing.cow_actions')}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-100">
+                <tbody className="divide-y divide-stone-800">
                   {rules.map((rule) => (
-                    <tr key={rule.pricingRuleId} className={rule.status === 'INACTIVE' ? 'bg-stone-50/50 opacity-70' : 'hover:bg-amber-50/30'}>
-                      <td className="p-3 font-mono font-bold text-stone-900">
+                    <tr key={rule.pricingRuleId} className={rule.status === 'INACTIVE' ? 'bg-stone-950/60 opacity-70' : 'hover:bg-amber-500/10'}>
+                      <td className="p-3 font-mono font-bold text-stone-50">
                         <div className="flex items-center gap-1.5">
                           <span>{rule.pricingRuleId}</span>
-                          <span className="px-1.5 py-0.5 rounded text-[10px] bg-amber-100 text-amber-900 font-bold font-mono">
+                          <span className="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/15 text-amber-300 font-bold font-mono">
                             v{rule.version || 1}
                           </span>
                         </div>
                       </td>
-                      <td className="p-3 font-medium text-stone-800">{rule.carrierId}</td>
-                      <td className="p-3 text-stone-600">
+                      <td className="p-3 font-medium text-stone-100">{rule.carrierId}</td>
+                      <td className="p-3 text-stone-300">
                         {rule.materialId ? (
-                          <span className="px-2 py-0.5 rounded text-[10px] bg-stone-100 text-stone-800 font-mono">
+                          <span className="px-2 py-0.5 rounded text-[10px] bg-stone-800 text-stone-100 font-mono">
                             {rule.materialId}
                           </span>
                         ) : (
-                          <span className="text-stone-400">{t('batch4.pricing.all_materials_short')}</span>
+                          <span className="text-stone-500">{t('batch4.pricing.all_materials_short')}</span>
                         )}
                       </td>
                       <td className="p-3">
                         <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                          rule.pricingType === 'PER_TRIP' ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'
+                          rule.pricingType === 'PER_TRIP' ? 'bg-amber-500/15 text-amber-300' : 'bg-emerald-500/15 text-emerald-300'
                         }`}>
                           {rule.pricingType}
                         </span>
                       </td>
-                      <td className="p-3 font-bold text-amber-800 font-mono text-sm">
+                      <td className="p-3 font-bold text-amber-300 font-mono text-sm">
                         {rule.rate} {rule.currency}
                       </td>
-                      <td className="p-3 font-mono text-[11px] text-stone-600">
+                      <td className="p-3 font-mono text-[11px] text-stone-300">
                         {rule.effectiveFrom} ➔ {rule.effectiveTo}
                       </td>
                       <td className="p-3">
                         <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                          rule.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-700'
+                          rule.status === 'ACTIVE' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-stone-700 text-stone-200'
                         }`}>
                           {rule.status === 'ACTIVE' ? t('batch4.pricing.active_valid') : t('batch4.pricing.historically_archived')}
                         </span>
@@ -737,14 +737,14 @@ export const PricingEngineView: React.FC = () => {
                               setVersioningRule(rule);
                               setUpdatedRate(rule.rate);
                             }}
-                            className="px-2.5 py-1 bg-stone-100 hover:bg-amber-100 hover:text-amber-900 border border-stone-200 rounded-lg text-[11px] font-bold text-stone-700 transition-all flex items-center gap-1 mx-auto cursor-pointer"
+                            className="px-2.5 py-1 bg-stone-800 hover:bg-amber-500/15 hover:text-amber-300 border border-stone-800 rounded-lg text-[11px] font-bold text-stone-200 transition-all flex items-center gap-1 mx-auto cursor-pointer"
                             title={t('batch4.pricing.cow_tooltip')}
                           >
-                            <History className="w-3.5 h-3.5 text-amber-600" />
+                            <History className="w-3.5 h-3.5 text-amber-400" />
                             <span>{t('batch4.pricing.update_cow')}</span>
                           </button>
                         ) : (
-                          <span className="text-[10px] text-stone-400">{t('batch4.pricing.historically_protected')}</span>
+                          <span className="text-[10px] text-stone-500">{t('batch4.pricing.historically_protected')}</span>
                         )}
                       </td>
                     </tr>
@@ -758,14 +758,14 @@ export const PricingEngineView: React.FC = () => {
 
       {/* ================= TAB 3: 34 TEST SUITE MATRIX ================= */}
       {activeTab === 'TESTS' && (
-        <div className="bg-white rounded-2xl border border-stone-200 p-6 shadow-xs" id="tests-matrix-view">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 border-b border-stone-100 pb-4">
+        <div className="bg-stone-900 rounded-2xl border border-stone-800 p-6 shadow-xs" id="tests-matrix-view">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 border-b border-stone-800 pb-4">
             <div>
-              <h2 className="text-base font-black text-stone-900 flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-emerald-600" />
+              <h2 className="text-base font-black text-stone-50 flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-emerald-400" />
                 <span>{t('batch4.pricing.architecture_test_matrix')}</span>
               </h2>
-              <p className="text-xs text-stone-500 mt-1">
+              <p className="text-xs text-stone-400 mt-1">
                 {t('batch4.pricing.matrix_description')}
               </p>
             </div>
@@ -778,14 +778,14 @@ export const PricingEngineView: React.FC = () => {
                   placeholder={t('batch4.pricing.search_tests')}
                   value={testSearch}
                   onChange={(e) => setTestSearch(e.target.value)}
-                  className="text-xs bg-stone-50 border border-stone-200 rounded-lg pr-8 pl-3 rtl:pr-8 rtl:pl-3 ltr:pl-8 ltr:pr-3 py-1.5 focus:bg-white focus:outline-none"
+                  className="text-xs bg-stone-950/60 border border-stone-800 rounded-lg pr-8 pl-3 rtl:pr-8 rtl:pl-3 ltr:pl-8 ltr:pr-3 py-1.5 focus:bg-stone-900 focus:outline-none"
                 />
-                <Search className="w-3.5 h-3.5 text-stone-400 absolute right-2.5 rtl:right-2.5 ltr:left-2.5 ltr:right-auto top-2.5" />
+                <Search className="w-3.5 h-3.5 text-stone-500 absolute right-2.5 rtl:right-2.5 ltr:left-2.5 ltr:right-auto top-2.5" />
               </div>
               <button
                 onClick={handleRunTests}
                 disabled={isRunningTests}
-                className="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-stone-950 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isRunningTests ? 'animate-spin' : ''}`} />
                 <span>{t('batch4.pricing.recheck')}</span>
@@ -794,7 +794,7 @@ export const PricingEngineView: React.FC = () => {
           </div>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-3 mb-4 border-b border-stone-100">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-3 mb-4 border-b border-stone-800">
             {[
               { key: 'ALL', label: t('batch4.pricing.all_tests') },
               { key: 'RESOLUTION', label: t('batch4.pricing.filter_resolution') },
@@ -817,8 +817,8 @@ export const PricingEngineView: React.FC = () => {
                 onClick={() => setFilterCategory(f.key)}
                 className={`px-3 py-2 sm:px-2.5 sm:py-1 min-h-[44px] sm:min-h-0 rounded-lg text-xs sm:text-[11px] font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center justify-center ${
                   filterCategory === f.key 
-                    ? 'bg-amber-600 text-white font-bold' 
-                    : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                    ? 'bg-amber-500 text-stone-950 font-bold' 
+                    : 'bg-stone-800 text-stone-300 hover:bg-stone-700'
                 }`}
               >
                 {f.label}
@@ -833,40 +833,40 @@ export const PricingEngineView: React.FC = () => {
                 key={test.id}
                 className={`p-3.5 rounded-xl border transition-all ${
                   test.passed 
-                    ? 'bg-white border-stone-200 hover:border-emerald-300 hover:shadow-xs' 
-                    : 'bg-rose-50 border-rose-200'
+                    ? 'bg-stone-900 border-stone-800 hover:border-emerald-500/40 hover:shadow-xs' 
+                    : 'bg-rose-500/10 border-rose-500/30'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex items-center gap-2">
                     {test.passed ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                     ) : (
-                      <XCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                      <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
                     )}
                     <div>
-                      <span className="text-[10px] font-mono font-bold text-amber-700 ml-1.5">[{test.id}]</span>
-                      <strong className="text-xs text-stone-900">{batch4DiagnosticText(t, test.id, 'titleAr', test.titleAr)}</strong>
+                      <span className="text-[10px] font-mono font-bold text-amber-300 ml-1.5">[{test.id}]</span>
+                      <strong className="text-xs text-stone-50">{batch4DiagnosticText(t, test.id, 'titleAr', test.titleAr)}</strong>
                     </div>
                   </div>
-                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-stone-100 text-stone-600 font-bold shrink-0">
+                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-stone-800 text-stone-300 font-bold shrink-0">
                     {test.category}
                   </span>
                 </div>
 
-                <div className="space-y-1 text-[10px] bg-stone-50 p-2 rounded-lg border border-stone-100 font-mono">
+                <div className="space-y-1 text-[10px] bg-stone-950/60 p-2 rounded-lg border border-stone-800 font-mono">
                   <div>
-                    <span className="text-stone-400">{t('legacyMigration.labels.expected')} </span>
-                    <span className="text-stone-700">{String(test.expected)}</span>
+                    <span className="text-stone-500">{t('legacyMigration.labels.expected')} </span>
+                    <span className="text-stone-200">{String(test.expected)}</span>
                   </div>
                   <div>
-                    <span className="text-stone-400">{t('legacyMigration.labels.actual')} </span>
-                    <span className="text-emerald-700 font-bold">{String(test.actual)}</span>
+                    <span className="text-stone-500">{t('legacyMigration.labels.actual')} </span>
+                    <span className="text-emerald-300 font-bold">{String(test.actual)}</span>
                   </div>
                 </div>
 
-                <p className="text-[11px] text-stone-600 mt-2 flex items-center gap-1.5">
-                  <Info className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+                <p className="text-[11px] text-stone-300 mt-2 flex items-center gap-1.5">
+                  <Info className="w-3.5 h-3.5 text-stone-500 shrink-0" />
                   <span>{test.details}</span>
                 </p>
               </div>
@@ -877,53 +877,53 @@ export const PricingEngineView: React.FC = () => {
 
       {/* ================= MODAL: ADD CONTRACTUAL RULE ================= */}
       {showAddModal && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center z-50 p-4" dir={direction}>
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-stone-200">
-            <h3 className="text-base font-bold text-stone-900 mb-2 flex items-center gap-2">
-              <Plus className="w-5 h-5 text-amber-600" />
+        <div className="fixed inset-0 bg-stone-700/40 backdrop-blur-xs flex items-center justify-center z-50 p-4" dir={direction}>
+          <div className="bg-stone-900 rounded-2xl max-w-lg w-full p-6 shadow-xl border border-stone-800">
+            <h3 className="text-base font-bold text-stone-50 mb-2 flex items-center gap-2">
+              <Plus className="w-5 h-5 text-amber-400" />
               <span>{t('batch4.pricing.register_agreement')}</span>
             </h3>
-            <p className="text-xs text-stone-500 mb-4">
+            <p className="text-xs text-stone-400 mb-4">
               {t('batch4.pricing.agreement_terms_description')}
             </p>
 
             {formError && (
-              <div className="mb-4 p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <div className="mb-4 p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-rose-300 text-xs flex items-start gap-2">
+                <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                 <span>{presentBatch4Message(formError, t)}</span>
               </div>
             )}
 
             <form onSubmit={handleAddRule} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">{t('batch4.pricing.carrier_id')}</label>
+                <label className="block text-xs font-bold text-stone-200 mb-1">{t('batch4.pricing.carrier_id')}</label>
                 <input
                   type="text"
                   required
                   value={newCarrierId}
                   onChange={(e) => setNewCarrierId(e.target.value)}
-                  className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2.5 focus:bg-white focus:outline-none font-mono"
+                  className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2.5 focus:bg-stone-900 focus:outline-none font-mono"
                   placeholder={t('shared.labels.example_value', { value: 'CARRIER-ALMAJDOUIE' })}
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-stone-700 mb-1">{t('batch4.pricing.material_optional')}</label>
+                  <label className="block text-xs font-bold text-stone-200 mb-1">{t('batch4.pricing.material_optional')}</label>
                   <input
                     type="text"
                     value={newMaterialId}
                     onChange={(e) => setNewMaterialId(e.target.value)}
-                    className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2.5 focus:bg-white focus:outline-none font-mono"
+                    className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2.5 focus:bg-stone-900 focus:outline-none font-mono"
                     placeholder={t('batch4.pricing.all_materials_blank_hint')}
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-stone-700 mb-1">{`${t('field_operations.pricing_type_label')}:`}</label>
+                  <label className="block text-xs font-bold text-stone-200 mb-1">{`${t('field_operations.pricing_type_label')}:`}</label>
                   <select
                     value={newPricingType}
                     onChange={(e) => setNewPricingType(e.target.value as any)}
-                    className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2.5 focus:bg-white focus:outline-none"
+                    className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2.5 focus:bg-stone-900 focus:outline-none"
                   >
                     <option value="PER_TON">{t('batch4.pricing.per_ton_option')}</option>
                     <option value="PER_TRIP">{t('batch4.pricing.per_trip_option')}</option>
@@ -932,7 +932,7 @@ export const PricingEngineView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">{`${t('field_operations.agreed_rate_label')} (SAR):`}</label>
+                <label className="block text-xs font-bold text-stone-200 mb-1">{`${t('field_operations.agreed_rate_label')} (SAR):`}</label>
                 <input
                   type="number"
                   step="0.25"
@@ -940,43 +940,43 @@ export const PricingEngineView: React.FC = () => {
                   min="0.01"
                   value={newRate}
                   onChange={(e) => setNewRate(parseFloat(e.target.value) || 0)}
-                  className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2.5 focus:bg-white focus:outline-none font-mono font-bold"
+                  className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2.5 focus:bg-stone-900 focus:outline-none font-mono font-bold"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-stone-700 mb-1">{t('operations.valid_from')}</label>
+                  <label className="block text-xs font-bold text-stone-200 mb-1">{t('operations.valid_from')}</label>
                   <input
                     type="date"
                     required
                     value={newEffectiveFrom}
                     onChange={(e) => setNewEffectiveFrom(e.target.value)}
-                    className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2.5 focus:bg-white focus:outline-none font-mono"
+                    className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2.5 focus:bg-stone-900 focus:outline-none font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-stone-700 mb-1">{t('projects.batch4.valid_until')}</label>
+                  <label className="block text-xs font-bold text-stone-200 mb-1">{t('projects.batch4.valid_until')}</label>
                   <input
                     type="date"
                     required
                     value={newEffectiveTo}
                     onChange={(e) => setNewEffectiveTo(e.target.value)}
-                    className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2.5 focus:bg-white focus:outline-none font-mono"
+                    className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2.5 focus:bg-stone-900 focus:outline-none font-mono"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-stone-100">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-stone-800">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-stone-600 hover:bg-stone-100 cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-stone-300 hover:bg-stone-800 cursor-pointer"
                 >
                   {t("shared.actions.cancel")}</button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                  className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-stone-950 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
                 >
                   {t('batch4.pricing.approve_save_agreement')}
                 </button>
@@ -988,34 +988,34 @@ export const PricingEngineView: React.FC = () => {
 
       {/* ================= MODAL: COPY-ON-WRITE VERSIONING ================= */}
       {versioningRule && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center z-50 p-4" dir={direction}>
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-stone-200">
-            <h3 className="text-base font-bold text-stone-900 mb-2 flex items-center gap-2">
-              <History className="w-5 h-5 text-amber-600" />
+        <div className="fixed inset-0 bg-stone-700/40 backdrop-blur-xs flex items-center justify-center z-50 p-4" dir={direction}>
+          <div className="bg-stone-900 rounded-2xl max-w-lg w-full p-6 shadow-xl border border-stone-800">
+            <h3 className="text-base font-bold text-stone-50 mb-2 flex items-center gap-2">
+              <History className="w-5 h-5 text-amber-400" />
               <span>{t('batch4.pricing.cow_update_title')}</span>
             </h3>
-            <p className="text-xs text-stone-500 mb-4 leading-relaxed">
-              {t('batch4.pricing.cow_update_description')} <strong className="text-stone-900">v{versioningRule.version || 1}</strong> {t('batch4.pricing.cow_create_next')} <strong className="text-amber-700">v{(versioningRule.version || 1) + 1}</strong>.
+            <p className="text-xs text-stone-400 mb-4 leading-relaxed">
+              {t('batch4.pricing.cow_update_description')} <strong className="text-stone-50">v{versioningRule.version || 1}</strong> {t('batch4.pricing.cow_create_next')} <strong className="text-amber-300">v{(versioningRule.version || 1) + 1}</strong>.
             </p>
 
-            <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 text-xs mb-4 space-y-1.5">
+            <div className="p-3 bg-stone-950/60 rounded-xl border border-stone-800 text-xs mb-4 space-y-1.5">
               <div className="flex justify-between">
-                <span className="text-stone-500">{t('batch4.pricing.current_rule')}</span>
+                <span className="text-stone-400">{t('batch4.pricing.current_rule')}</span>
                 <span className="font-mono font-bold">{versioningRule.pricingRuleId}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-500">{t('operations.carrier')}</span>
+                <span className="text-stone-400">{t('operations.carrier')}</span>
                 <span className="font-bold">{versioningRule.carrierId}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-500">{t('batch4.pricing.old_rate')}</span>
-                <span className="font-mono font-bold text-stone-700">{versioningRule.rate} SAR</span>
+                <span className="text-stone-400">{t('batch4.pricing.old_rate')}</span>
+                <span className="font-mono font-bold text-stone-200">{versioningRule.rate} SAR</span>
               </div>
             </div>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">{t('batch4.pricing.approved_new_rate')}</label>
+                <label className="block text-xs font-bold text-stone-200 mb-1">{t('batch4.pricing.approved_new_rate')}</label>
                 <input
                   type="number"
                   step="0.25"
@@ -1023,32 +1023,32 @@ export const PricingEngineView: React.FC = () => {
                   min="0.01"
                   value={updatedRate}
                   onChange={(e) => setUpdatedRate(parseFloat(e.target.value) || 0)}
-                  className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2.5 focus:bg-white focus:outline-none font-mono font-bold text-amber-800"
+                  className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2.5 focus:bg-stone-900 focus:outline-none font-mono font-bold text-amber-300"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">{t('batch4.pricing.update_audit_reason')}</label>
+                <label className="block text-xs font-bold text-stone-200 mb-1">{t('batch4.pricing.update_audit_reason')}</label>
                 <textarea
                   rows={2}
                   value={versionReason}
                   onChange={(e) => setVersionReason(e.target.value)}
-                  className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2.5 focus:bg-white focus:outline-none"
+                  className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2.5 focus:bg-stone-900 focus:outline-none"
                   placeholder={t('batch4.pricing.update_reason_placeholder')}
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-stone-100">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-stone-800">
                 <button
                   type="button"
                   onClick={() => setVersioningRule(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-stone-600 hover:bg-stone-100 cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-stone-300 hover:bg-stone-800 cursor-pointer"
                 >
                   {t("shared.actions.cancel")}</button>
                 <button
                   type="button"
                   onClick={handleApplyCowVersioning}
-                  className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                  className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-stone-950 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
                 >
                   {t('batch4.pricing.activate_version', { version: (versioningRule.version || 1) + 1 })}</button>
               </div>

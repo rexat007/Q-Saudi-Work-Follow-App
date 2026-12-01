@@ -80,14 +80,14 @@ describe('BLOCK 83A UI/UX Final Minimal Fixes Test Suite', () => {
   });
 
   // Test 4: P3-04 System Tools Drawer Badge Styling (Semantically Reconciled - Option B)
-  it('FIX-04: SystemToolsDrawer standardizes badge variants to slate neutral visual treatment', () => {
+  it('FIX-04: SystemToolsDrawer standardizes badge variants to stone neutral visual treatment', () => {
     const filePath = path.join(process.cwd(), 'src/components/navigation/SystemToolsDrawer.tsx');
     const content = fs.readFileSync(filePath, 'utf-8');
 
     // Neutral slate badge treatment invariants
-    expect(content.includes('bg-slate-800')).toBe(true);
-    expect(content.includes('text-slate-200')).toBe(true);
-    expect(content.includes('border-slate-700')).toBe(true);
+    expect(content.includes('bg-stone-800')).toBe(true);
+    expect(content.includes('text-stone-200')).toBe(true);
+    expect(content.includes('border-stone-700')).toBe(true);
   });
 
   // Test 5: I18N Parity Verification
