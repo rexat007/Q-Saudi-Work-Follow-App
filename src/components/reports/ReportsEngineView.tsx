@@ -395,20 +395,20 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
       <button type="button" className="min-h-11 rounded-lg border border-stone-600 px-4 py-2" disabled={isDataLoading} onClick={()=>{if(!scope.isCurrent())return;readGeneration.current++;setLoadedScope(null);setIsDataLoading(true);setIsPrintModalOpen(false);setReadRevision(v=>v+1);}}>{translate('ui4.reload_source')}</button>
       
       {/* 1. Header Banner & Authoritative Invariance Guarantee */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-6 shadow-xs">
+      <div className="bg-stone-900 rounded-2xl border border-stone-800 p-6 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-700">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-300">
                 <FileText className="w-5 h-5" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                <h1 className="text-xl font-bold text-stone-50 flex items-center gap-2">
                   <span>{translate("analytics.ui.logistics_and_financial_reports_engine")}</span>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold border border-emerald-200">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-bold border border-emerald-500/30">
                     {translate("analytics.ui.count_approved_reports", { count: Object.keys(OPERATIONAL_REPORTS_METADATA).length + Object.keys(PRICING_REPORTS_METADATA).length })}</span>
                 </h1>
-                <p className="text-xs text-stone-500 mt-0.5">
+                <p className="text-xs text-stone-400 mt-0.5">
                   {translate("analytics.ui.comprehensive_operational_and_financial_reporting_with_contractual_pricing_snapshot_in")}</p>
               </div>
             </div>
@@ -416,19 +416,19 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
             {/* Snapshot Invariance Badge */}
-            <div className="bg-amber-50 border border-amber-200/80 rounded-xl p-3 text-xs text-amber-950 flex items-start gap-2.5 max-w-md">
-              <ShieldCheck className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-300 flex items-start gap-2.5 max-w-md">
+              <ShieldCheck className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
               <div>
                 <span className="font-bold">{translate("analytics.ui.contractual_snapshot_invariance")}</span>
-                <p className="text-[11px] text-amber-900 mt-0.5 leading-relaxed">
-                  {translate("analytics.ui.reports_rely_exclusively_on")}{" "}<code className="bg-white px-1 py-0.2 rounded font-mono font-bold text-amber-950">settlementAmount</code> {" "}{translate("analytics.ui.stored_with_each_trip_historical_trips_are_never_repriced_using_current_rates")}</p>
+                <p className="text-[11px] text-amber-300 mt-0.5 leading-relaxed">
+                  {translate("analytics.ui.reports_rely_exclusively_on")}{" "}<code className="bg-stone-900 px-1 py-0.2 rounded font-mono font-bold text-amber-300">settlementAmount</code> {" "}{translate("analytics.ui.stored_with_each_trip_historical_trips_are_never_repriced_using_current_rates")}</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Category Switcher Tabs */}
-        <div className="flex flex-wrap items-center gap-2.5 mt-6 border-t border-stone-100 pt-4">
+        <div className="flex flex-wrap items-center gap-2.5 mt-6 border-t border-stone-800 pt-4">
           <button
             id="tab-operational-reports"
             onClick={() => {
@@ -438,12 +438,12 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
             className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeCategory === 'OPERATIONAL'
                 ? 'bg-stone-900 text-white shadow-xs'
-                : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                : 'bg-stone-800 text-stone-300 hover:bg-stone-700'
             }`}
           >
             <Truck className="w-4 h-4" />
             <span>{translate("analytics.ui.operational_reports_7_reports")}</span>
-            <span className={`px-1.5 py-0.2 rounded text-[10px] ${activeCategory === 'OPERATIONAL' ? 'bg-white/20 text-white' : 'bg-stone-200 text-stone-700'}`}>
+            <span className={`px-1.5 py-0.2 rounded text-[10px] ${activeCategory === 'OPERATIONAL' ? 'bg-white/20 text-white' : 'bg-stone-700 text-stone-200'}`}>
               {translate("analytics.ui.operational")}</span>
           </button>
 
@@ -455,13 +455,13 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
             }}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeCategory === 'WEIGHBRIDGE'
-                ? 'bg-cyan-700 text-white shadow-xs'
-                : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                ? 'bg-sky-700 text-white shadow-xs'
+                : 'bg-stone-800 text-stone-300 hover:bg-stone-700'
             }`}
           >
             <Scale className="w-4 h-4" />
             <span>{translate("analytics.ui.weighbridge_and_variance_reports")}</span>
-            <span className={`px-1.5 py-0.2 rounded text-[10px] ${activeCategory === 'WEIGHBRIDGE' ? 'bg-white/20 text-white' : 'bg-stone-200 text-stone-700'}`}>
+            <span className={`px-1.5 py-0.2 rounded text-[10px] ${activeCategory === 'WEIGHBRIDGE' ? 'bg-white/20 text-white' : 'bg-stone-700 text-stone-200'}`}>
               {translate("analytics.ui.weighbridge")}</span>
           </button>
 
@@ -473,13 +473,13 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
             }}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeCategory === 'PRICING' || activeCategory === 'SETTLEMENT'
-                ? 'bg-amber-600 text-white shadow-xs'
-                : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                ? 'bg-amber-500 text-stone-950 shadow-xs'
+                : 'bg-stone-800 text-stone-300 hover:bg-stone-700'
             }`}
           >
             <Banknote className="w-4 h-4" />
             <span>{translate("analytics.ui.financial_and_settlement_reports_7_reports")}</span>
-            <span className={`px-1.5 py-0.2 rounded text-[10px] ${activeCategory === 'PRICING' || activeCategory === 'SETTLEMENT' ? 'bg-white/20 text-white' : 'bg-stone-200 text-stone-700'}`}>
+            <span className={`px-1.5 py-0.2 rounded text-[10px] ${activeCategory === 'PRICING' || activeCategory === 'SETTLEMENT' ? 'bg-white/20 text-white' : 'bg-stone-700 text-stone-200'}`}>
               {translate("analytics.ui.financial")}</span>
           </button>
 
@@ -492,12 +492,12 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
             className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeCategory === 'INGESTION'
                 ? 'bg-rose-700 text-white shadow-xs'
-                : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                : 'bg-stone-800 text-stone-300 hover:bg-stone-700'
             }`}
           >
             <AlertTriangle className="w-4 h-4" />
             <span>{translate("analytics.ui.ingestion_and_exception_reports")}</span>
-            <span className={`px-1.5 py-0.2 rounded text-[10px] ${activeCategory === 'INGESTION' ? 'bg-white/20 text-white' : 'bg-stone-200 text-stone-700'}`}>
+            <span className={`px-1.5 py-0.2 rounded text-[10px] ${activeCategory === 'INGESTION' ? 'bg-white/20 text-white' : 'bg-stone-700 text-stone-200'}`}>
               {translate("analytics.ui.ingestion_exceptions")}</span>
           </button>
         </div>
@@ -515,11 +515,11 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
                   onClick={() => setSelectedReportType(rep.type)}
                   className={`flex flex-col items-center text-center p-2.5 rounded-xl border transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-amber-500/10 border-amber-500 text-amber-950 font-bold shadow-2xs'
-                      : 'bg-stone-50/70 border-stone-200 text-stone-700 hover:bg-stone-100 hover:border-stone-300'
+                      ? 'bg-amber-500/10 border-amber-500 text-amber-300 font-bold shadow-2xs'
+                      : 'bg-stone-950/60 border-stone-800 text-stone-200 hover:bg-stone-800 hover:border-stone-700'
                   }`}
                 >
-                  <div className={`p-1.5 rounded-lg mb-1.5 ${isSelected ? 'bg-amber-500 text-white' : 'bg-stone-200 text-stone-600'}`}>
+                  <div className={`p-1.5 rounded-lg mb-1.5 ${isSelected ? 'bg-amber-500 text-stone-950' : 'bg-stone-700 text-stone-300'}`}>
                     {renderReportIcon(rep.iconName, 'w-3.5 h-3.5')}
                   </div>
                   <span className="text-[11px] line-clamp-1">{presentAnalyticsText(rep.titleAr, translate)}</span>
@@ -530,13 +530,13 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
           {activeCategory === 'WEIGHBRIDGE' && (
             <button
               onClick={() => setSelectedReportType('WEIGHT_VARIANCE')}
-              className="flex flex-col items-center text-center p-2.5 rounded-xl border bg-cyan-500/10 border-cyan-500 text-cyan-950 font-bold shadow-2xs cursor-pointer col-span-full sm:col-span-2 md:col-span-3"
+              className="flex flex-col items-center text-center p-2.5 rounded-xl border bg-sky-500/10 border-sky-500 text-sky-200 font-bold shadow-2xs cursor-pointer col-span-full sm:col-span-2 md:col-span-3"
             >
-              <div className="p-1.5 rounded-lg mb-1.5 bg-cyan-600 text-white">
+              <div className="p-1.5 rounded-lg mb-1.5 bg-sky-600 text-white">
                 <Scale className="w-4 h-4" />
               </div>
               <span className="text-xs">{presentAnalyticsText(OPERATIONAL_REPORTS_METADATA.WEIGHT_VARIANCE.titleAr, translate)}</span>
-              <span className="text-[10px] text-cyan-800 font-normal mt-0.5">{presentAnalyticsText(OPERATIONAL_REPORTS_METADATA.WEIGHT_VARIANCE.descriptionAr, translate)}</span>
+              <span className="text-[10px] text-sky-300 font-normal mt-0.5">{presentAnalyticsText(OPERATIONAL_REPORTS_METADATA.WEIGHT_VARIANCE.descriptionAr, translate)}</span>
             </button>
           )}
 
@@ -549,11 +549,11 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
                   onClick={() => setSelectedReportType(rep.type)}
                   className={`flex flex-col items-center text-center p-2.5 rounded-xl border transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-amber-500/10 border-amber-500 text-amber-950 font-bold shadow-2xs'
-                      : 'bg-stone-50/70 border-stone-200 text-stone-700 hover:bg-stone-100 hover:border-stone-300'
+                      ? 'bg-amber-500/10 border-amber-500 text-amber-300 font-bold shadow-2xs'
+                      : 'bg-stone-950/60 border-stone-800 text-stone-200 hover:bg-stone-800 hover:border-stone-700'
                   }`}
                 >
-                  <div className={`p-1.5 rounded-lg mb-1.5 ${isSelected ? 'bg-amber-600 text-white' : 'bg-stone-200 text-stone-600'}`}>
+                  <div className={`p-1.5 rounded-lg mb-1.5 ${isSelected ? 'bg-amber-500 text-stone-950' : 'bg-stone-700 text-stone-300'}`}>
                     {renderReportIcon(rep.iconName, 'w-3.5 h-3.5')}
                   </div>
                   <span className="text-[11px] line-clamp-1">{presentAnalyticsText(rep.titleAr, translate)}</span>
@@ -564,33 +564,33 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
           {activeCategory === 'INGESTION' && (
             <button
               onClick={() => setSelectedReportType('EXCEPTION_REPORT')}
-              className="flex flex-col items-center text-center p-2.5 rounded-xl border bg-rose-500/10 border-rose-500 text-rose-950 font-bold shadow-2xs cursor-pointer col-span-full sm:col-span-2 md:col-span-3"
+              className="flex flex-col items-center text-center p-2.5 rounded-xl border bg-rose-500/10 border-rose-500 text-rose-300 font-bold shadow-2xs cursor-pointer col-span-full sm:col-span-2 md:col-span-3"
             >
               <div className="p-1.5 rounded-lg mb-1.5 bg-rose-600 text-white">
                 <AlertTriangle className="w-4 h-4" />
               </div>
               <span className="text-xs">{presentAnalyticsText(OPERATIONAL_REPORTS_METADATA.EXCEPTION_REPORT.titleAr, translate)}</span>
-              <span className="text-[10px] text-rose-800 font-normal mt-0.5">{presentAnalyticsText(OPERATIONAL_REPORTS_METADATA.EXCEPTION_REPORT.descriptionAr, translate)}</span>
+              <span className="text-[10px] text-rose-300 font-normal mt-0.5">{presentAnalyticsText(OPERATIONAL_REPORTS_METADATA.EXCEPTION_REPORT.descriptionAr, translate)}</span>
             </button>
           )}
         </div>
       </div>
 
       {/* 2. Comprehensive Filter Engine Bar (Multi-Parameter Filter Engine) */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs space-y-4">
+      <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Filter className="w-4 h-4 text-stone-700" />
-            <h2 className="text-sm font-bold text-stone-900">{translate("analytics.ui.multi_criteria_report_filters")}</h2>
+            <Filter className="w-4 h-4 text-stone-200" />
+            <h2 className="text-sm font-bold text-stone-50">{translate("analytics.ui.multi_criteria_report_filters")}</h2>
             {activeFilterCount > 0 && (
-              <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
+              <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-bold">
                 {activeFilterCount} {" "}{translate("analytics.ui.active")}</span>
             )}
           </div>
           {activeFilterCount > 0 && (
             <button
               onClick={handleResetFilters}
-              className="flex items-center gap-1.5 text-xs text-rose-600 hover:text-rose-700 font-semibold cursor-pointer"
+              className="flex items-center gap-1.5 text-xs text-rose-400 hover:text-rose-300 font-semibold cursor-pointer"
             >
               <RotateCw className="w-3.5 h-3.5" />
               <span>{translate("analytics.ui.reset_filters")}</span>
@@ -603,33 +603,33 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
           <button
             type="button"
             onClick={() => setIsMobileFiltersOpen(!isMobileFiltersOpen)}
-            className="w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 bg-stone-100 border border-stone-200 rounded-xl text-xs font-bold text-stone-800 hover:bg-stone-200/80 transition-colors"
+            className="w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 bg-stone-800 border border-stone-800 rounded-xl text-xs font-bold text-stone-100 hover:bg-stone-700/80 transition-colors"
           >
             <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4 text-amber-600" />
+              <Filter className="w-4 h-4 text-amber-400" />
               <span>{translate("analytics.ui.report_filter_options")}</span>
               {activeFilterCount > 0 && (
-                <span className="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 text-[10px] font-bold">
                   {activeFilterCount}
                 </span>
               )}
             </div>
-            <div className="flex items-center gap-1 text-stone-500 text-[11px]">
+            <div className="flex items-center gap-1 text-stone-400 text-[11px]">
               <span>{isMobileFiltersOpen ? translate("navigation.hide") : translate("operations.showing")}</span>
               <ChevronDown className={`w-4 h-4 transition-transform ${isMobileFiltersOpen ? 'rotate-180' : ''}`} />
             </div>
           </button>
 
           {!isMobileFiltersOpen && (
-            <div className="flex flex-wrap gap-1.5 text-[10px] text-stone-600 mt-2 px-1">
-              <span className="px-2 py-0.5 bg-stone-100 border border-stone-200 rounded-md font-mono">
-                {translate("operations.project")}{" "}{filters.projectId === 'ALL' ? translate("admin_console.filter_all") : filters.projectId}
+            <div className="flex flex-wrap gap-1.5 text-[10px] text-stone-300 mt-2 px-1">
+              <span className="px-2 py-0.5 bg-stone-800 border border-stone-800 rounded-md">
+                {translate("operations.project")}{" "}{filters.projectId === 'ALL' ? translate("admin_console.filter_all") : (availableProjects.find(x => x.projectId === filters.projectId)?.nameAr || filters.projectId)}
               </span>
-              <span className="px-2 py-0.5 bg-stone-100 border border-stone-200 rounded-md font-mono">
-                {translate("operations.carrier")}{" "}{filters.carrierId === 'ALL' ? translate("admin_console.filter_all") : filters.carrierId}
+              <span className="px-2 py-0.5 bg-stone-800 border border-stone-800 rounded-md">
+                {translate("operations.carrier")}{" "}{filters.carrierId === 'ALL' ? translate("admin_console.filter_all") : (availableCarriers.find(x => x.carrierId === filters.carrierId)?.nameAr || filters.carrierId)}
               </span>
-              <span className="px-2 py-0.5 bg-stone-100 border border-stone-200 rounded-md font-mono">
-                {translate("loading.labels.material_2")}{" "}{filters.materialId === 'ALL' ? translate("admin_console.filter_all") : filters.materialId}
+              <span className="px-2 py-0.5 bg-stone-800 border border-stone-800 rounded-md">
+                {translate("loading.labels.material_2")}{" "}{filters.materialId === 'ALL' ? translate("admin_console.filter_all") : (availableMaterials.find(x => x.materialId === filters.materialId)?.nameAr || filters.materialId)}
               </span>
             </div>
           )}
@@ -640,11 +640,11 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
           
           {/* 1. Project */}
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1">{translate("analytics.ui.project")}</label>
+            <label className="block text-[11px] font-bold text-stone-300 mb-1">{translate("analytics.ui.project")}</label>
             <select
               value={filters.projectId}
               onChange={(e) => setFilters(prev => ({ ...prev, projectId: e.target.value }))}
-              className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-800"
+              className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-100"
             >
               <option value="ALL">{translate("analytics.ui.all_projects")}</option>
               {availableProjects.map(p => (
@@ -655,32 +655,32 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
 
           {/* 2. Shift Date From & To */}
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1">{translate("analytics.ui.operation_date_from")}</label>
+            <label className="block text-[11px] font-bold text-stone-300 mb-1">{translate("analytics.ui.operation_date_from")}</label>
             <input
               type="date"
               value={filters.shiftDateFrom || ''}
               onChange={(e) => setFilters(prev => ({ ...prev, shiftDateFrom: e.target.value }))}
-              className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-800"
+              className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-100"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1">{translate("analytics.ui.operation_date_to")}</label>
+            <label className="block text-[11px] font-bold text-stone-300 mb-1">{translate("analytics.ui.operation_date_to")}</label>
             <input
               type="date"
               value={filters.shiftDateTo || ''}
               onChange={(e) => setFilters(prev => ({ ...prev, shiftDateTo: e.target.value }))}
-              className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-800"
+              className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-100"
             />
           </div>
 
           {/* Shift Filter */}
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1">{translate("analytics.ui.shift")}</label>
+            <label className="block text-[11px] font-bold text-stone-300 mb-1">{translate("analytics.ui.shift")}</label>
             <select
               value={filters.shift || 'ALL'}
               onChange={(e) => setFilters(prev => ({ ...prev, shift: e.target.value as any }))}
-              className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-800"
+              className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-100"
             >
               <option value="ALL">{translate("analytics.ui.all_shifts")}</option>
               <option value="MORNING">{translate("analytics.ui.morning_06_00_14_00")}</option>
@@ -691,11 +691,11 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
 
           {/* 3. Carrier */}
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1">{translate("analytics.ui.carrier")}</label>
+            <label className="block text-[11px] font-bold text-stone-300 mb-1">{translate("analytics.ui.carrier")}</label>
             <select
               value={filters.carrierId}
               onChange={(e) => setFilters(prev => ({ ...prev, carrierId: e.target.value }))}
-              className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-800"
+              className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-100"
             >
               <option value="ALL">{translate("dashboard.labels.all_carriers")}</option>
               {availableCarriers.map(c => (
@@ -706,11 +706,11 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
 
           {/* 4. Material */}
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1">{translate("analytics.ui.material")}</label>
+            <label className="block text-[11px] font-bold text-stone-300 mb-1">{translate("analytics.ui.material")}</label>
             <select
               value={filters.materialId}
               onChange={(e) => setFilters(prev => ({ ...prev, materialId: e.target.value }))}
-              className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-800"
+              className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-100"
             >
               <option value="ALL">{translate("dashboard.labels.all_materials")}</option>
               {availableMaterials.map(m => (
@@ -721,11 +721,11 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
 
           {/* 5. Pricing Type */}
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1">{translate("loading.labels.pricing_2")}</label>
+            <label className="block text-[11px] font-bold text-stone-300 mb-1">{translate("loading.labels.pricing_2")}</label>
             <select
               value={filters.pricingType}
               onChange={(e) => setFilters(prev => ({ ...prev, pricingType: e.target.value as any }))}
-              className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-800 font-medium"
+              className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-100 font-medium"
             >
               <option value="ALL">{translate("analytics.ui.all_pricing_models")}</option>
               <option value="PER_TON">{translate("analytics.ui.per_weight_ton_per_ton")}</option>
@@ -735,11 +735,11 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
 
           {/* 6. Status */}
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1">{translate("analytics.ui.trip_status")}</label>
+            <label className="block text-[11px] font-bold text-stone-300 mb-1">{translate("analytics.ui.trip_status")}</label>
             <select
               value={filters.status}
               onChange={(e) => setFilters(prev => ({ ...prev, status: e.target.value as any }))}
-              className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-800"
+              className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-100"
             >
               <option value="ALL">{translate("analytics.ui.all_statuses")}</option>
               <option value="COMPLETED">{translate("dashboard.labels.status_completed")}</option>
@@ -755,11 +755,11 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
 
           {/* Source Type Filter */}
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1">{translate("analytics.ui.operation_source")}</label>
+            <label className="block text-[11px] font-bold text-stone-300 mb-1">{translate("analytics.ui.operation_source")}</label>
             <select
               value={filters.sourceType || 'ALL'}
               onChange={(e) => setFilters(prev => ({ ...prev, sourceType: e.target.value as any }))}
-              className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-800 font-medium"
+              className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-100 font-medium"
             >
               <option value="ALL">{translate("analytics.ui.all_sources")}</option>
               <option value="WEIGHBRIDGE">{translate("analytics.ui.electronic_weighbridge_weighbridge")}</option>
@@ -775,11 +775,11 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
 
           {/* 7. Truck */}
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1">{translate("other.labels.truck_5")}</label>
+            <label className="block text-[11px] font-bold text-stone-300 mb-1">{translate("other.labels.truck_5")}</label>
             <select
               value={filters.truckId}
               onChange={(e) => setFilters(prev => ({ ...prev, truckId: e.target.value }))}
-              className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-800"
+              className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-100"
             >
               <option value="ALL">{translate("analytics.ui.all_trucks")}</option>
               {availableTrucks.map(t => (
@@ -790,11 +790,11 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
 
           {/* 8. Driver */}
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1">{translate("analytics.ui.driver")}</label>
+            <label className="block text-[11px] font-bold text-stone-300 mb-1">{translate("analytics.ui.driver")}</label>
             <select
               value={filters.driverId}
               onChange={(e) => setFilters(prev => ({ ...prev, driverId: e.target.value }))}
-              className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-800"
+              className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-100"
             >
               <option value="ALL">{translate("analytics.ui.all_drivers")}</option>
               {availableDrivers.map(d => (
@@ -805,11 +805,11 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
 
           {/* 9. Supervisor */}
           <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-1">{translate("analytics.ui.supervisor_weighbridge_operator")}</label>
+            <label className="block text-[11px] font-bold text-stone-300 mb-1">{translate("analytics.ui.supervisor_weighbridge_operator")}</label>
             <select
               value={filters.supervisorId}
               onChange={(e) => setFilters(prev => ({ ...prev, supervisorId: e.target.value }))}
-              className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-800"
+              className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg p-2 focus:ring-1 focus:ring-amber-500 text-stone-100"
             >
               <option value="ALL">{translate("analytics.ui.all_supervisors")}</option>
               {availableSupervisors.map(s => (
@@ -822,19 +822,19 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
       </div>
 
       {(isDataLoading||!dataError&&loadedScope!==dataScope) && (
-        <div className="bg-white rounded-2xl border border-stone-200 p-12 text-center shadow-xs">
+        <div className="bg-stone-900 rounded-2xl border border-stone-800 p-12 text-center shadow-xs">
           <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-amber-600 mx-auto mb-4"></div>
-          <h3 className="text-sm font-bold text-stone-900">{translate("analytics.ui.loading_authorized_trip_data")}</h3>
-          <p className="text-xs text-stone-500 mt-1 font-sans">{translate("analytics.ui.please_wait_while_records_are_retrieved_and_access_permissions_are_securely_verified")}</p>
+          <h3 className="text-sm font-bold text-stone-50">{translate("analytics.ui.loading_authorized_trip_data")}</h3>
+          <p className="text-xs text-stone-400 mt-1 font-sans">{translate("analytics.ui.please_wait_while_records_are_retrieved_and_access_permissions_are_securely_verified")}</p>
         </div>
       )}
 
       {dataError && (
-        <div className="bg-rose-50 rounded-2xl border border-rose-200 p-8 text-center shadow-xs">
-          <ShieldAlert className="w-10 h-10 text-rose-600 mx-auto mb-3" />
-          <h3 className="text-sm font-bold text-rose-900">{translate("analytics.ui.data_loading_failed")}</h3>
-          <p className="text-xs text-rose-700 mt-1">{translate(dataError)}</p>
-          <p className="text-[11px] text-stone-500 mt-2 font-sans">{translate("analytics.ui.check_your_internet_connection_and_reload_the_page_or_contact_your_system_administrato")}</p>
+        <div className="bg-rose-500/10 rounded-2xl border border-rose-500/30 p-8 text-center shadow-xs">
+          <ShieldAlert className="w-10 h-10 text-rose-400 mx-auto mb-3" />
+          <h3 className="text-sm font-bold text-rose-300">{translate("analytics.ui.data_loading_failed")}</h3>
+          <p className="text-xs text-rose-300 mt-1">{translate(dataError)}</p>
+          <p className="text-[11px] text-stone-400 mt-2 font-sans">{translate("analytics.ui.check_your_internet_connection_and_reload_the_page_or_contact_your_system_administrato")}</p>
         </div>
       )}
 
@@ -844,90 +844,90 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
         
         {/* Gross Amount */}
-        <div className="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs">
-          <div className="text-[11px] font-bold text-stone-500">{translate("analytics.ui.original_gross_amount")}</div>
-          <div className="text-xl font-black text-stone-900 mt-1 font-mono">
+        <div className="bg-stone-900 p-4 rounded-2xl border border-stone-800 shadow-xs">
+          <div className="text-[11px] font-bold text-stone-400">{translate("analytics.ui.original_gross_amount")}</div>
+          <div className="text-xl font-black text-stone-50 mt-1 font-mono">
             {currentDataset.summary.grossAmountSAR.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </div>
-          <div className="text-[10px] text-stone-400 mt-0.5">{translate("analytics.ui.sar_pricing_snapshot")}</div>
+          <div className="text-[10px] text-stone-500 mt-0.5">{translate("analytics.ui.sar_pricing_snapshot")}</div>
         </div>
 
         {/* Adjustments */}
-        <div className="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-200 shadow-xs">
-          <div className="text-[11px] font-bold text-emerald-800">{translate("analytics.ui.adjustments")}</div>
-          <div className="text-xl font-black text-emerald-900 mt-1 font-mono">
+        <div className="bg-emerald-500/10 p-4 rounded-2xl border border-emerald-500/30 shadow-xs">
+          <div className="text-[11px] font-bold text-emerald-300">{translate("analytics.ui.adjustments")}</div>
+          <div className="text-xl font-black text-emerald-300 mt-1 font-mono">
             +{currentDataset.summary.adjustmentsSAR.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </div>
-          <div className="text-[10px] text-emerald-700 mt-0.5">{translate("analytics.ui.sar_allowances_and_weighbridge_tolerance")}</div>
+          <div className="text-[10px] text-emerald-300 mt-0.5">{translate("analytics.ui.sar_allowances_and_weighbridge_tolerance")}</div>
         </div>
 
         {/* Exceptions & Deductions */}
-        <div className="bg-rose-50/60 p-4 rounded-2xl border border-rose-200 shadow-xs">
-          <div className="text-[11px] font-bold text-rose-800">{translate("analytics.ui.exceptions_and_deductions")}</div>
-          <div className="text-xl font-black text-rose-900 mt-1 font-mono">
+        <div className="bg-rose-500/10 p-4 rounded-2xl border border-rose-500/30 shadow-xs">
+          <div className="text-[11px] font-bold text-rose-300">{translate("analytics.ui.exceptions_and_deductions")}</div>
+          <div className="text-xl font-black text-rose-300 mt-1 font-mono">
             -{currentDataset.summary.exceptionsSAR.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </div>
-          <div className="text-[10px] text-rose-700 mt-0.5">{translate("analytics.ui.sar_penalties_and_weight_shortages")}</div>
+          <div className="text-[10px] text-rose-300 mt-0.5">{translate("analytics.ui.sar_penalties_and_weight_shortages")}</div>
         </div>
 
         {/* Net Amount */}
         <div className="bg-amber-500/10 p-4 rounded-2xl border-2 border-amber-500 shadow-xs">
-          <div className="text-[11px] font-bold text-amber-900">{translate("analytics.ui.final_net_amount_payable")}</div>
-          <div className="text-2xl font-black text-amber-950 mt-1 font-mono">
+          <div className="text-[11px] font-bold text-amber-300">{translate("analytics.ui.final_net_amount_payable")}</div>
+          <div className="text-2xl font-black text-amber-300 mt-1 font-mono">
             {currentDataset.summary.netAmountSAR.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </div>
-          <div className="text-[10px] text-amber-800 font-bold mt-0.5">{translate("analytics.ui.sar_net_payable")}</div>
+          <div className="text-[10px] text-amber-300 font-bold mt-0.5">{translate("analytics.ui.sar_net_payable")}</div>
         </div>
 
         {/* Total Trips */}
-        <div className="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs">
-          <div className="text-[11px] font-bold text-stone-500">{translate("analytics.ui.total_trips")}</div>
-          <div className="text-xl font-black text-stone-900 mt-1 font-mono">
+        <div className="bg-stone-900 p-4 rounded-2xl border border-stone-800 shadow-xs">
+          <div className="text-[11px] font-bold text-stone-400">{translate("analytics.ui.total_trips")}</div>
+          <div className="text-xl font-black text-stone-50 mt-1 font-mono">
             {currentDataset.summary.totalTrips}
           </div>
-          <div className="text-[10px] text-stone-400 mt-0.5">
+          <div className="text-[10px] text-stone-500 mt-0.5">
             {currentDataset.summary.pricedTrips ?? currentDataset.summary.totalTrips} {" "}{translate("analytics.ui.approved")}{currentDataset.summary.pendingSettlementTrips ? (
-              <span className="text-amber-700 font-bold ms-1">• {currentDataset.summary.pendingSettlementTrips} {" "}{translate("dashboard.labels.pending_suffix")}</span>
+              <span className="text-amber-300 font-bold ms-1">• {currentDataset.summary.pendingSettlementTrips} {" "}{translate("dashboard.labels.pending_suffix")}</span>
             ) : ''}
           </div>
         </div>
 
         {/* Total Metric Tons */}
-        <div className="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs">
-          <div className="text-[11px] font-bold text-stone-500">{translate("analytics.ui.total_transported_weight")}</div>
-          <div className="text-xl font-black text-stone-900 mt-1 font-mono">
+        <div className="bg-stone-900 p-4 rounded-2xl border border-stone-800 shadow-xs">
+          <div className="text-[11px] font-bold text-stone-400">{translate("analytics.ui.total_transported_weight")}</div>
+          <div className="text-xl font-black text-stone-50 mt-1 font-mono">
             {currentDataset.summary.totalNetWeightTons.toLocaleString()}
           </div>
-          <div className="text-[10px] text-stone-400 mt-0.5">{translate("analytics.ui.metric_tons")}</div>
+          <div className="text-[10px] text-stone-500 mt-0.5">{translate("analytics.ui.metric_tons")}</div>
         </div>
 
       </div>
 
       {/* 3.1 Pending Settlement Isolation Banner */}
       {currentDataset.summary.pendingSettlementTrips > 0 && (
-        <div className="bg-amber-50 border border-amber-300 rounded-2xl p-4 text-amber-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
+        <div className="bg-amber-500/10 border border-amber-500/40 rounded-2xl p-4 text-amber-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
           <div className="flex items-start sm:items-center gap-2.5">
-            <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5 sm:mt-0" />
+            <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5 sm:mt-0" />
             <div>
               <div className="text-xs font-bold">{translate("analytics.ui.pending_settlement_isolation")}</div>
-              <div className="text-[11px] text-amber-900 mt-0.5 leading-relaxed">
+              <div className="text-[11px] text-amber-300 mt-0.5 leading-relaxed">
                 {translate("analytics.ui.there_are")}{" "}<strong className="font-mono">{currentDataset.summary.pendingSettlementTrips}</strong> {" "}{translate("analytics.ui.operationally_recorded_trips_awaiting_contract_approval_for_pricing_they_are_excluded_")}</div>
             </div>
           </div>
-          <div className="shrink-0 bg-amber-200/70 border border-amber-300 text-amber-950 text-xs px-3 py-1.5 rounded-xl font-bold font-mono">
+          <div className="shrink-0 bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs px-3 py-1.5 rounded-xl font-bold font-mono">
             {translate("analytics.ui.approved_final_settlement")}{" "}{currentDataset.summary.finalSettlementAmount.toLocaleString()} {" "}{translate("shared.units.sar")}</div>
         </div>
       )}
 
       {/* 4. Active Report Title & Actions Toolbar */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs space-y-4">
+      <div className="bg-stone-900 rounded-2xl border border-stone-800 p-5 shadow-xs space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
+            <h3 className="text-base font-bold text-stone-50 flex items-center gap-2">
               <span>{presentAnalyticsText(currentDataset.titleAr, translate)}</span>
-              <span className="text-xs text-stone-400 font-mono font-normal">({currentDataset.titleEn})</span>
+              <span className="text-xs text-stone-500 font-mono font-normal">({currentDataset.titleEn})</span>
             </h3>
-            <p className="text-xs text-stone-500 mt-0.5">{presentAnalyticsText(currentDataset.descriptionAr, translate)}</p>
+            <p className="text-xs text-stone-400 mt-0.5">{presentAnalyticsText(currentDataset.descriptionAr, translate)}</p>
           </div>
 
           {/* Export and Print Action Buttons */}
@@ -935,10 +935,10 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
             <button
               id="btn-export-csv"
               onClick={handleExportCSV}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-xl text-xs font-bold transition-all border border-stone-200 shadow-2xs cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-stone-800 hover:bg-stone-700 text-stone-100 rounded-xl text-xs font-bold transition-all border border-stone-800 shadow-2xs cursor-pointer"
               title={translate("analytics.ui.export_report_data_as_csv_with_utf_8_bom_support")}
             >
-              <Download className="w-3.5 h-3.5 text-stone-600" />
+              <Download className="w-3.5 h-3.5 text-stone-300" />
               <span>{translate("analytics.ui.export_csv")}</span>
             </button>
 
@@ -955,7 +955,7 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
             <button
               id="btn-print-pdf"
               onClick={() => {if(readReady&&scope.isCurrent())setIsPrintModalOpen(true);}}
-              className="flex items-center gap-1.5 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-stone-950 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2 bg-amber-500 hover:bg-amber-500 text-stone-50 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
               title={translate("analytics.ui.preview_and_print_the_official_document_or_save_it_as_pdf")}
             >
               <Printer className="w-4 h-4" />
@@ -964,12 +964,12 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
           </div>
         </div>
 
-        <p id="ui4-table-search-scope" className="text-sm text-stone-600">{translate('ui4.table_search_scope')}</p>
-        {sourceReadAt&&<p className="text-xs text-stone-600">{translate('ui4.source_read_at')}: <bdi dir="ltr">{sourceReadAt}</bdi> · {translate('ui4.generated_at')}: <bdi dir="ltr">{currentDataset.generatedAt}</bdi></p>}
+        <p id="ui4-table-search-scope" className="text-sm text-stone-300">{translate('ui4.table_search_scope')}</p>
+        {sourceReadAt&&<p className="text-xs text-stone-300">{translate('ui4.source_read_at')}: <bdi dir="ltr">{sourceReadAt}</bdi> · {translate('ui4.generated_at')}: <bdi dir="ltr">{currentDataset.generatedAt}</bdi></p>}
         {/* Quick Search Within Current Table */}
-        <div className="flex items-center justify-between gap-3 border-t border-stone-100 pt-3">
+        <div className="flex items-center justify-between gap-3 border-t border-stone-800 pt-3">
           <div className="relative w-full max-w-xs">
-            <Search className="w-3.5 h-3.5 absolute right-3 rtl:right-3 ltr:left-3 ltr:right-auto top-2.5 text-stone-400" />
+            <Search className="w-3.5 h-3.5 absolute right-3 rtl:right-3 ltr:left-3 ltr:right-auto top-2.5 text-stone-500" />
             <input
               type="text"
               aria-label={translate("analytics.ui.search_current_report_results")}
@@ -977,24 +977,24 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
               placeholder={translate("analytics.ui.search_current_report_results")}
               value={tableSearch}
               onChange={(e) => setTableSearch(e.target.value)}
-              className="w-full text-xs bg-stone-50 border border-stone-200 rounded-lg pr-8 pl-3 rtl:pr-8 rtl:pl-3 ltr:pl-8 ltr:pr-3 py-1.5 focus:ring-1 focus:ring-amber-500 text-stone-800"
+              className="w-full text-xs bg-stone-950/60 border border-stone-800 rounded-lg pr-8 pl-3 rtl:pr-8 rtl:pl-3 ltr:pl-8 ltr:pr-3 py-1.5 focus:ring-1 focus:ring-amber-500 text-stone-100"
             />
           </div>
 
-          <div className="text-xs text-stone-500 font-mono">
+          <div className="text-xs text-stone-400 font-mono">
             {translate("operations.showing")}{" "}{filteredRows.length} {" "}{translate("operations.of_2")}{" "}{currentDataset.rows.length} {" "}{translate("analytics.ui.records")}</div>
         </div>
 
         {/* Table Rendering */}
-        <div className="overflow-x-auto border border-stone-200 rounded-xl">
+        <div className="overflow-x-auto border border-stone-800 rounded-xl">
           <table className="w-full text-right rtl:text-right ltr:text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-stone-50 text-stone-700 font-bold border-b border-stone-200">
-                <th className="p-3 text-center w-12 text-stone-500">#</th>
+              <tr className="bg-stone-950/60 text-stone-200 font-bold border-b border-stone-800">
+                <th className="p-3 text-center w-12 text-stone-400">#</th>
                 {currentDataset.columns.map((c) => (
                   <th 
                     key={c.key} 
-                    className={`p-3 border-l rtl:border-l ltr:border-r border-stone-200/60 ${
+                    className={`p-3 border-l rtl:border-l ltr:border-r border-stone-800 ${
                       c.align === 'center' ? 'text-center' : c.align === 'left' ? 'text-left' : 'text-right rtl:text-right ltr:text-left'
                     }`}
                   >
@@ -1003,19 +1003,19 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-stone-800">
               {filteredRows.length === 0 ? (
                 <tr>
-                  <td colSpan={currentDataset.columns.length + 1} className="p-8 text-center text-stone-500">
+                  <td colSpan={currentDataset.columns.length + 1} className="p-8 text-center text-stone-400">
                     <AlertTriangle className="w-6 h-6 text-amber-500 mx-auto mb-2 opacity-80" />
                     <p className="font-semibold">{translate("analytics.ui.no_records_match_the_selected_filters")}</p>
-                    <p className="text-[11px] text-stone-400 mt-1">{translate("analytics.ui.change_the_filter_criteria_or_select_reset_filters")}</p>
+                    <p className="text-[11px] text-stone-500 mt-1">{translate("analytics.ui.change_the_filter_criteria_or_select_reset_filters")}</p>
                   </td>
                 </tr>
               ) : (
                 filteredRows.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-stone-50/80 transition-colors">
-                    <td className="p-3 text-center text-stone-400 font-mono text-[11px] border-l rtl:border-l ltr:border-r border-stone-100">
+                  <tr key={idx} className="hover:bg-stone-800/80 transition-colors">
+                    <td className="p-3 text-center text-stone-500 font-mono text-[11px] border-l rtl:border-l ltr:border-r border-stone-800">
                       {idx + 1}
                     </td>
                     {currentDataset.columns.map((col) => {
@@ -1023,32 +1023,32 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
                       return (
                         <td 
                           key={col.key} 
-                          className={`p-3 border-l rtl:border-l ltr:border-r border-stone-100 ${
+                          className={`p-3 border-l rtl:border-l ltr:border-r border-stone-800 ${
                             col.align === 'center' ? 'text-center' : col.align === 'left' ? 'text-left font-mono font-semibold' : 'text-right rtl:text-right ltr:text-left'
                           }`}
                         >
                           {col.format === 'currency' && typeof val === 'number' ? (
-                            <span className="text-stone-900 font-bold">
+                            <span className="text-stone-50 font-bold">
                               {val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </span>
                           ) : col.format === 'number' && typeof val === 'number' ? (
-                            <span className="font-semibold text-stone-800">
+                            <span className="font-semibold text-stone-100">
                               {val.toLocaleString()}
                             </span>
                           ) : col.format === 'badge' ? (
                             <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                              String(val).includes('مطابق') ? 'bg-emerald-100 text-emerald-800' :
-                              String(val).includes('عجز') || String(val).includes('CRITICAL') || String(val).includes('BLOCKING') ? 'bg-rose-100 text-rose-800' :
-                              'bg-amber-100 text-amber-800'
+                              String(val).includes('مطابق') ? 'bg-emerald-500/15 text-emerald-300' :
+                              String(val).includes('عجز') || String(val).includes('CRITICAL') || String(val).includes('BLOCKING') ? 'bg-rose-500/15 text-rose-300' :
+                              'bg-amber-500/15 text-amber-300'
                             }`}>
                               {presentReportCell(col.key, val, translate)}
                             </span>
                           ) : col.format === 'percent' ? (
-                            <span className="font-bold text-emerald-800">
+                            <span className="font-bold text-emerald-300">
                               {val}%
                             </span>
                           ) : (
-                            <span className="text-stone-800">
+                            <span className="text-stone-100">
                               {val !== undefined && val !== null ? presentReportCell(col.key, val, translate) : '-'}
                             </span>
                           )}
@@ -1064,8 +1064,8 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
 
         {/* Footer Notes */}
         {currentDataset.notes && (
-          <div className="flex items-center gap-2 text-xs text-stone-500 bg-stone-50 p-3 rounded-xl border border-stone-200">
-            <Info className="w-4 h-4 text-stone-400 shrink-0" />
+          <div className="flex items-center gap-2 text-xs text-stone-400 bg-stone-950/60 p-3 rounded-xl border border-stone-800">
+            <Info className="w-4 h-4 text-stone-500 shrink-0" />
             <span>{presentAnalyticsText(currentDataset.notes, translate)}</span>
           </div>
         )}
@@ -1077,6 +1077,8 @@ const LegacyReportsEngineView: React.FC<ReportsViewProps&{scope:ReturnType<typeo
       {isPrintModalOpen && readReady && (
         <PrintableReportModal
           dataset={currentDataset}
+          carrierLabel={availableCarriers.find(c => c.carrierId === currentDataset.filtersApplied.carrierId)?.nameAr}
+          materialLabel={availableMaterials.find(m => m.materialId === currentDataset.filtersApplied.materialId)?.nameAr}
           sourceReadAt={sourceReadAt||undefined}
           onClose={() => setIsPrintModalOpen(false)}
         />
