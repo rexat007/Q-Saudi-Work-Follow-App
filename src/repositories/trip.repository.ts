@@ -17,8 +17,10 @@ import {
   Transaction,
   documentId,
   startAfter,
+  Timestamp,
   type QueryConstraint
 } from 'firebase/firestore';
+import { syncReportTrips, indexedDbReportTripStore, type ReportTripDoc } from './reportTripSync';
 import { db, auth } from '../firebase/config';
 import { handleFirestoreError, OperationType } from '../firebase/errors';
 import { TripEntity, TripStatus } from '../types/entities';
@@ -32,6 +34,23 @@ export const ACTIVE_TRIP_STATUSES = [
 
 export const REPORT_CACHE_TTL_MS = 5 * 60 * 1000;
 const reportReadCache = new Map<string, { at: number; trips: TripEntity[] }>();
+const REPORT_PAGE = 500, REPORT_MAX_ROWS = 50000;
+
+/** Device storage keeps Firestore Timestamps as tagged values and restores them before decoding. */
+function encodeStored(value: any): any {
+  if (value instanceof Timestamp) return { __fsTimestamp: [value.seconds, value.nanoseconds] };
+  if (Array.isArray(value)) return value.map(encodeStored);
+  if (value && typeof value === 'object' && !(value instanceof Date)) { const out: any = {}; for (const [k, v] of Object.entries(value)) out[k] = encodeStored(v); return out; }
+  return value;
+}
+function decodeStored(value: any): any {
+  if (Array.isArray(value)) return value.map(decodeStored);
+  if (value && typeof value === 'object' && !(value instanceof Date)) {
+    if (Array.isArray(value.__fsTimestamp) && Object.keys(value).length === 1) return new Timestamp(value.__fsTimestamp[0], value.__fsTimestamp[1]);
+    const out: any = {}; for (const [k, v] of Object.entries(value)) out[k] = decodeStored(v); return out;
+  }
+  return value;
+}
 
 export class TripRepository {
   /** Complete bounded report read; reaching the safety bound is an error, never
@@ -44,11 +63,41 @@ export class TripRepository {
     if (!principal) throw new Error('UNAUTHENTICATED');
     const key = `${principal}:${projectId}`, hit = reportReadCache.get(key);
     if (!options.force && hit && Date.now() - hit.at < REPORT_CACHE_TTL_MS) return { trips: hit.trips, readAt: new Date(hit.at).toISOString() };
-    const at = Date.now(), trips = await this.listCompleteByProject(projectId);
+    const at = Date.now(), trips = await this.listReportTrips(projectId);
     if (auth.currentUser?.uid !== principal) throw new Error('AUTH_CONTEXT_CHANGED');
     for (const k of reportReadCache.keys()) if (!k.startsWith(`${principal}:`)) reportReadCache.delete(k);
     reportReadCache.set(key, { at, trips });
     return { trips, readAt: new Date(at).toISOString() };
+  }
+
+  /** Report trips from the device copy plus the trips changed since it was taken
+   * (see reportTripSync). Falls back to a complete read when no usable copy exists. */
+  async listReportTrips(projectId: string): Promise<TripEntity[]> {
+    const principal = auth.currentUser?.uid;
+    if (!principal) throw new Error('UNAUTHENTICATED');
+    const trips = collection(db, 'projects', projectId, 'trips');
+    const pages = async (build: (cursor: any) => QueryConstraint[]): Promise<ReportTripDoc[]> => {
+      const rows: ReportTripDoc[] = []; let cursor: any;
+      for (;;) {
+        if (auth.currentUser?.uid !== principal) throw new Error('AUTH_CONTEXT_CHANGED');
+        const snapshot = await getDocsFromServer(query(trips, ...build(cursor)));
+        if (rows.length + snapshot.docs.length > REPORT_MAX_ROWS) throw new Error('REPORT_DATASET_LIMIT');
+        rows.push(...snapshot.docs.map(d => ({ id: d.id, data: encodeStored(d.data()) })));
+        if (snapshot.docs.length < REPORT_PAGE) return rows;
+        cursor = snapshot.docs.at(-1);
+      }
+    };
+    void indexedDbReportTripStore.keepOnly(`${principal}|`);
+    const result = await syncReportTrips(`${principal}|${projectId}`, {
+      fetchAll: () => pages(cursor => [orderBy(documentId()), limit(REPORT_PAGE), ...(cursor ? [startAfter(cursor)] : [])]),
+      fetchChangedSince: since => pages(cursor => [where('updatedAt', '>=', since), orderBy('updatedAt'), limit(REPORT_PAGE), ...(cursor ? [startAfter(cursor)] : [])]),
+      load: key => indexedDbReportTripStore.load(key),
+      save: (key, snapshot) => indexedDbReportTripStore.save(key, snapshot),
+      now: () => Date.now(),
+    });
+    if (auth.currentUser?.uid !== principal) throw new Error('AUTH_CONTEXT_CHANGED');
+    if (result.docs.length > REPORT_MAX_ROWS) throw new Error('REPORT_DATASET_LIMIT');
+    return result.docs.map(d => decodeTrip<TripEntity>(decodeStored(d.data), d.id, projectId));
   }
 
   async listCompleteByProject(projectId: string, maxRows = 50000): Promise<TripEntity[]> {
