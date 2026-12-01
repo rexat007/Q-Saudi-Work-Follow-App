@@ -12,6 +12,7 @@ import { ServerTripPersistenceAdapter } from './canonicalTripPersistence.server'
 import { ExceptionService } from './exception.service';
 import { ServerExceptionPersistenceAdapter } from './canonicalTripPersistence.server';
 import { tripTransactionDatabase } from './tripCommandTransaction.server';
+import { mirroredTransaction } from './foundationReadMirror.server';
 
 export class TripCommandError extends Error { constructor(public code: string) { super(code); } }
 const deny = (code: string): never => { throw new TripCommandError(code); };
@@ -63,7 +64,9 @@ export class TripCommandsServerService {
       const actor = buildPrincipal(account.exists ? account.data() : null, authenticated.userId, { email: authenticated.email, name: authenticated.displayName });
       if (actor.role !== 'SUPER_ADMIN' && !actor.assignedProjectIds.includes(projectId)) return deny('FORBIDDEN_PROJECT_ACCESS');
       if (!canExecuteTripCommand(actor.role, command)) return deny('FORBIDDEN_TRIP_ACTION');
-      const transaction = tripTransactionDatabase(this.database, tx);
+      // Creation commands validate the foundation (memberships, affiliations, active
+      // assignments, pricing); serve those from the server mirror, checked by revision.
+      const transaction = tripTransactionDatabase(this.database, creation ? await mirroredTransaction(this.database, tx, projectId) : tx);
       const persistence = new ServerTripPersistenceAdapter(transaction.db);
       const tripService = new TripService(persistence);
       let current: TripEntity | null = creation ? null : await persistence.tripRepository.findById(projectId, raw.tripId);

@@ -1,4 +1,5 @@
 import { auth } from '../firebase/config';
+import { notifyTripsChanged } from './activeTripFeedClient';
 import { TRIP_COMMANDS, STATUS_COMMANDS, type TripCommandName } from '../types/tripCommands';
 export async function sendTripCommand(projectId: string, command: TripCommandName, payload: Record<string, unknown>, operationId: string, tripId?: string, expectedPrincipal?: string, expectedRevision?:number, recoverFirst=false) {
   const actor=auth.currentUser;
@@ -22,6 +23,7 @@ export async function sendTripCommand(projectId: string, command: TripCommandNam
   const result = await response.json();
   if(auth.currentUser?.uid!==actor.uid)throw new Error('AUTH_CONTEXT_CHANGED');
   if (!response.ok || !result.success) throw Object.assign(new Error(result.error || result.code || 'TRIP_COMMAND_FAILED'), { code: result.code, status:response.status });
+  notifyTripsChanged(projectId);
   return result;
 }
 // Compatibility is confined to translating queued business intent. It never
