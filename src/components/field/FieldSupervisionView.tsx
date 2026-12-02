@@ -191,31 +191,31 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
             </div>
           </div>
           
-          <div className="flex items-center gap-2 bg-stone-800 p-1 rounded-xl">
+          <div className="grid grid-cols-2 sm:flex sm:items-center gap-1 sm:gap-2 bg-stone-800 p-1 rounded-xl w-full md:w-auto">
             <button 
               onClick={() => setActiveTab('LIVE')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${activeTab === 'LIVE' ? 'bg-stone-900 shadow-sm text-amber-300' : 'text-stone-300 hover:bg-stone-700'}`}
+              className={`min-h-11 px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all inline-flex items-center justify-center gap-1.5 text-center ${activeTab === 'LIVE' ? 'bg-stone-900 shadow-sm text-amber-300' : 'text-stone-300 hover:bg-stone-700'}`}
             >
-              <Activity className="w-4 h-4 inline-block mr-1.5 ml-1.5" />
+              <Activity className="w-4 h-4 shrink-0" aria-hidden="true" />
               {t("field_supervision.tab_live")}</button>
             <button 
               onClick={() => setActiveTab('EXCEPTIONS')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${activeTab === 'EXCEPTIONS' ? 'bg-stone-900 shadow-sm text-rose-300' : 'text-stone-300 hover:bg-stone-700'}`}
+              className={`min-h-11 px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all inline-flex items-center justify-center gap-1.5 text-center ${activeTab === 'EXCEPTIONS' ? 'bg-stone-900 shadow-sm text-rose-300' : 'text-stone-300 hover:bg-stone-700'}`}
             >
-              <AlertOctagon className="w-4 h-4 inline-block mr-1.5 ml-1.5" />
-              {t("field_supervision.tab_exceptions")}{exceptions.length > 0 && `(${exceptions.length})`}
+              <AlertOctagon className="w-4 h-4 shrink-0" aria-hidden="true" />
+              {t("field_supervision.tab_exceptions")}{exceptions.length > 0 && ` (${exceptions.length})`}
             </button>
             <button 
               onClick={() => setActiveTab('UNRESOLVED')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${activeTab === 'UNRESOLVED' ? 'bg-stone-900 shadow-sm text-amber-300' : 'text-stone-300 hover:bg-stone-700'}`}
+              className={`min-h-11 px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all inline-flex items-center justify-center gap-1.5 text-center ${activeTab === 'UNRESOLVED' ? 'bg-stone-900 shadow-sm text-amber-300' : 'text-stone-300 hover:bg-stone-700'}`}
             >
-              <Users className="w-4 h-4 inline-block mr-1.5 ml-1.5" />
+              <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
               {t("field_supervision.tab_unresolved")}</button>
             <button 
               onClick={() => setActiveTab('IMPORTS')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${activeTab === 'IMPORTS' ? 'bg-stone-900 shadow-sm text-emerald-300' : 'text-stone-300 hover:bg-stone-700'}`}
+              className={`min-h-11 px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all inline-flex items-center justify-center gap-1.5 text-center ${activeTab === 'IMPORTS' ? 'bg-stone-900 shadow-sm text-emerald-300' : 'text-stone-300 hover:bg-stone-700'}`}
             >
-              <FileSpreadsheet className="w-4 h-4 inline-block mr-1.5 ml-1.5" />
+              <FileSpreadsheet className="w-4 h-4 shrink-0" aria-hidden="true" />
               {t("field_supervision.tab_imports")}</button>
           </div>
         </div>
@@ -264,7 +264,38 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
               <span className="text-xs text-stone-400 font-mono font-bold">
                 {t("operations.total")}{trips.length} {t("dashboard.labels.trip")}</span>
             </div>
-            <div className="overflow-x-auto">
+            {/* Phones: one compact row per trip (growable list rule). */}
+            <ul className="md:hidden divide-y divide-stone-800" aria-label={t("field_supervision.trip_monitoring_title")}>
+              {trips.length === 0 ? (
+                <li className="p-8 text-center text-stone-500">
+                  <Navigation className="w-8 h-8 mx-auto mb-2 text-stone-300" />
+                  <p className="font-bold text-sm text-stone-300">{t("field_supervision.no_active_trips")}</p>
+                  <p className="text-xs text-stone-500 mt-1">{t("field_supervision.no_active_trips_desc")}</p>
+                </li>
+              ) : trips.map(trip => {
+                const names = tripNames(trip);
+                const dest = trip.destNetWeight || trip.weights?.destinationNetKg;
+                return (
+                  <li key={trip.tripId} className="p-3 space-y-1 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-sm text-stone-50">{trip.tripSerial || trip.ticketId || '-'}</span>
+                      <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                        trip.status === 'COMPLETED' ? 'bg-emerald-500/15 text-emerald-300' :
+                        trip.status === 'IN_TRANSIT' || trip.status === 'LOADED' ? 'bg-sky-500/15 text-sky-300' :
+                        trip.status === 'EXCEPTION' ? 'bg-rose-500/15 text-rose-300' :
+                        'bg-stone-800 text-stone-100'
+                      }`}>{statusLabel('trip', trip.status, locale).text}</span>
+                    </div>
+                    <div className="text-stone-300 truncate">{names.carrier} · {names.truck} · {names.material}</div>
+                    <div className="flex items-center justify-between gap-2 text-stone-400">
+                      <span>{(trip.netWeight || trip.weights?.originNetKg || 0).toLocaleString()} {t("shared.units.kg")}{dest ? ` / ${dest.toLocaleString()} ${t("shared.units.kg")}` : ''}</span>
+                      <span className="inline-flex items-center gap-1"><Clock className="w-3 h-3" aria-hidden="true" />{formatTime(trip.createdAt)}</span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-right text-xs">
                 <thead className="bg-stone-950/60 text-stone-400 border-b border-stone-800">
                   <tr>
@@ -410,11 +441,11 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
                   </div>
 
                   {/* Source Choice Selector Button Group */}
-                  <div className="flex items-center gap-2 bg-stone-800 p-1 rounded-xl self-start md:self-auto">
+                  <div className="grid grid-cols-2 sm:flex sm:items-center gap-1 sm:gap-2 bg-stone-800 p-1 rounded-xl w-full sm:w-auto sm:self-start md:self-auto">
                     <button
                       type="button"
                       onClick={() => setImportSource('EXCEL_CSV')}
-                      className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
+                      className={`min-h-11 px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 ${
                         importSource === 'EXCEL_CSV'
                           ? 'bg-stone-900 shadow-xs text-amber-300'
                           : 'text-stone-300 hover:bg-stone-700'
@@ -426,7 +457,7 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setImportSource('GOOGLE_SHEETS')}
-                      className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
+                      className={`min-h-11 px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 ${
                         importSource === 'GOOGLE_SHEETS'
                           ? 'bg-stone-900 shadow-xs text-emerald-300'
                           : 'text-stone-300 hover:bg-stone-700'
@@ -439,15 +470,15 @@ export const FieldSupervisionView: React.FC<FieldSupervisionViewProps> = ({
                 </div>
 
                 {/* Project Context Isolation Scope Metadata Ribbon */}
-                <div className="mt-4 pt-3 border-t border-stone-800 flex items-center justify-between text-[11px] text-stone-400">
+                <div className="mt-4 pt-3 border-t border-stone-800 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-400">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-stone-500">{t("operations.active_project_scope")}</span>
-                    <span className="bg-stone-950/60 px-2 py-0.5 rounded-md border border-stone-800 font-mono text-stone-200">
+                    <span className="bg-stone-950/60 px-2 py-0.5 rounded-md border border-stone-800 text-stone-200">
                       {targetProjectId}
                     </span>
                   </div>
-                  <div className="font-mono text-stone-500">
-                    {t("operations.role")}{t(`navigation.roles.${String(authContext.role).toLowerCase()}`)}
+                  <div className="text-stone-500">
+                    {t("operations.role")} {t(`navigation.roles.${String(authContext.role).toLowerCase()}`)}
                   </div>
                 </div>
               </div>
