@@ -123,8 +123,6 @@ export const FieldOperationsView: React.FC<FieldOperationsViewProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-amber-400">{t("field_operations.suite_title")}</span>
-                <span className="text-stone-500">•</span>
-                <span className="text-xs text-stone-300 font-mono">{t("field_operations.suite_title")}</span>
               </div>
               <h1 className="text-base sm:text-lg font-black text-white mt-0.5">
                 {t("field_operations.subtitle")}
